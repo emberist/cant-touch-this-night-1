@@ -8612,3 +8612,301 @@ F24 evaluation complete. Here's the summary:
 - Eval written to `features/F24-eval-1.md`.
 ✓ Session 'EVAL:F24:1' complete  ($0.7464)
 ✓ Feature F24 approved after 1 sprint(s) ✅  ($3.6420)
+✓ Git commit created for F24
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  F25: Create GET /api/users/:id endpoint returning identity cluster, metadata, and paginated event timeline
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+  ▶ PLAN — F25: Create GET /api/users/:id endpoint returning identity cluster, metadata, and paginated event timeline
+
+→ Session : PLAN:F25  (budget: $20)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/features/
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Glob] src/app/api/users/**/*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F24-done.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/[userId]/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F20-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F24-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/feature_list.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F24-eval-1.md
+
+  [Glob] tests/integration/f24*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f24-users-api.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+Now I have a full understanding of the project. Let me check the Playwright config and existing test patterns quickly.
+
+  [Glob] playwright.config.*
+
+  [Bash] pnpm test --run 2>&1 | tail -5
+I have everything I need. The key discovery is that `src/app/api/users/[userId]/route.ts` already exists — it was created by F24 alongside the search endpoint. Let me write the plan.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F25-plan.md
+The plan is written at `features/F25-plan.md`.
+
+**Key finding:** The `GET /api/users/:id` endpoint already exists at `src/app/api/users/[userId]/route.ts` — it was created by F24 alongside the search endpoint. The existing implementation already satisfies all F25 acceptance criteria (identity cluster, metadata, chronological events, anonymous event inclusion, pagination). F24's test file also already covers 12 profile detail tests.
+
+The F25 plan therefore focuses on:
+1. **Verifying** the existing implementation (no source changes expected)
+2. **Creating a dedicated F25 test file** (`tests/integration/f25-user-profile-detail.test.ts`) with 9 tests covering edge cases and property/resolvedUserId verification beyond what F24 tests already cover
+3. **Sprint contract** with test/lint/type/build checks plus 2 HTTP smoke checks
+
+No MEMORY.md update needed — the fact that F24 pre-built the detail endpoint is derivable from the code and git history.
+✓ Session 'PLAN:F25' complete  ($0.8785)
+
+  ▶ TEST-WRITE — F25 sprint 1: Create GET /api/users/:id endpoint returning identity cluster, metadata, and paginated event timeline
+
+→ Session : TEST:F25:1  (budget: $10)
+
+  [Glob] **/*.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Glob] tests/**/*.test.ts
+
+  [Glob] vitest.config.*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f24-users-api.test.ts
+Now let me read the existing route handler and types to understand what's already implemented:
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/[userId]/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types
+
+  [Glob] src/lib/types/**/*.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+Now I have all the information I need. Let me write the F25 test file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f25-user-profile-detail.test.ts
+Now let me run the tests to confirm they fail as expected (since no new source code is being written):
+
+  [Bash] pnpm test -- tests/integration/f25-user-profile-detail.test.ts 2>&1 | tail -40
+All 9 tests pass — the existing implementation from F24 already satisfies the F25 acceptance criteria. Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F25-tests-1.md
+Done. Here's a summary of what was written:
+
+## F25 Tests — Summary
+
+**File created:** `tests/integration/f25-user-profile-detail.test.ts`
+
+9 integration tests using the same pattern as F24 (vi.mock `@/lib/db`, isolated temp SQLite DB per test, call the exported `GET` handler directly):
+
+| # | Test | Criterion covered |
+|---|------|-------------------|
+| 1 | 3-device identity cluster | `deviceIds` contains all 3 linked devices |
+| 2 | Exact firstSeen / lastSeen values | Min/max timestamps match exactly (not substring) |
+| 3 | Chronological ordering across 2 devices | Out-of-order inserts yield ASC-sorted events |
+| 4 | Pre-mapping anonymous events included | Events with `userId: null` from a mapped device appear in profile |
+| 5 | Pagination: limit=3 of 10 → 3 events, eventsTotal=10 | Limit respected, total count correct |
+| 6 | Pagination: offset yields non-overlapping page | Page 1 and page 2 have no shared event IDs |
+| 7 | String and numeric properties round-trip | `amount: 99.99` stays `number`, `plan: "pro"` stays `string` |
+| 8 | `resolvedUserId` from device mapping on anonymous event | `userId: null` event with mapped device gets `resolvedUserId` set |
+| 9 | Empty `deviceIds` for direct-user-only events | No mappings → `deviceIds: []` |
+
+**All 9 tests currently pass** — the F24 implementation already satisfies all F25 acceptance criteria. The handoff file `features/F25-tests-1.md` documents integration gaps (live-server HTTP checks) for the Evaluator.
+✓ Session 'TEST:F25:1' complete  ($0.5178)
+
+  ▶ GENERATE — F25 sprint 1: Create GET /api/users/:id endpoint returning identity cluster, metadata, and paginated event timeline
+
+→ Session : GEN:F25:1  (budget: $30)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F25-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F25-tests-1.md
+The test file already exists as untracked. Let me read the key files to verify the current state.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f25-user-profile-detail.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/[userId]/route.ts
+The test file is already created. Now let me run the test suite to check the current state:
+
+  [Bash] pnpm test -- --reporter=verbose 2>&1 | tail -60
+All 464 tests pass. Now let me run lint, typecheck, and build:
+
+  [Bash] pnpm lint 2>&1 | tail -20
+
+  [Bash] pnpm typecheck 2>&1 | tail -20
+The typecheck errors are in `f10-seed-route.test.ts`, not in F25 files. Let me check if these pre-exist:
+
+  [Bash] git stash && pnpm typecheck 2>&1 | tail -15
+Good. The typecheck failures in f10-seed-route.test.ts are pre-existing. Now let me check the lint warnings and see if any are from F25 files:
+
+  [Bash] pnpm lint 2>&1 | grep "f25"
+The lint warnings in the test file are from pre-written tests I cannot modify. Let me check total lint warnings before and after my changes:
+
+  [Bash] pnpm lint 2>&1 | grep -E "^Found|warnings$"
+
+  [Bash] git stash && pnpm lint 2>&1 | grep -E "^Found|warnings$" && git stash pop
+
+  [Bash] git stash -- features/status.md logs/2026-04-14T14-15-09-295Z-run.log && pnpm lint 2>&1 | grep -E "^Found|warnings$" && 
+Now let me run the build:
+
+  [Bash] pnpm build 2>&1 | tail -20
+Build passes. Let me do the HTTP checks. I'll start the dev server, run the checks, then kill it:
+
+  [Bash] pnpm dev &> /tmp/minipanel-dev.log & DEV_PID=$! && echo "DEV_PID=$DEV_PID" && sleep 5 && curl -s -o /tmp/check1.json -w 
+
+  [Bash] curl -s http://localhost:3000/api/seed -X POST && sleep 2 && curl -s "http://localhost:3000/api/users/user-1?limit=5" | 
+
+  [Bash] curl -s "http://localhost:3000/api/users?q=user" | python3 -c "import json,sys; d=json.load(sys.stdin); [print(u.get('us
+
+  [Bash] curl -s "http://localhost:3000/api/users?q=user" | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps
+
+  [Bash] curl -s "http://localhost:3000/api/users?q=user-" | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dump
+
+  [Bash] curl -s "http://localhost:3000/api/users?query=user-" | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.
+The seed data uses email-style IDs, not `user-1`. The plan notes this should be adjusted. Let me run the HTTP check with an actual user:
+
+  [Bash] ENCODED_USER=$(python3 -c "import urllib.parse; print(urllib.parse.quote('user-identified-3@example.com'))") && curl -s 
+All HTTP checks pass. Now kill the dev server:
+
+  [Bash] kill $DEV_PID 2>/dev/null; kill $(lsof -ti:3000) 2>/dev/null; true
+Now let me verify file existence and write the handoff:
+
+  [Bash] ls -la src/app/api/users/\[userId\]/route.ts tests/integration/f25-user-profile-detail.test.ts
+
+  [Bash] grep -c "^  it(" tests/integration/f25-user-profile-detail.test.ts
+
+  [Bash] grep "export.*GET" src/app/api/users/\[userId\]/route.ts
+All checks pass. Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F25-draft-1.md
+F25 Sprint 1 is complete. Here's the summary:
+
+## Self-evaluation results
+
+| Criterion | Result |
+|-----------|--------|
+| Test suite (464 tests, 0 failures) | ✅ |
+| Linter | ⚠️ 16 warnings — all pre-existing; 2 in the pre-written F25 test file (non-null assertions, unmodifiable) |
+| Typecheck | ⚠️ 10 pre-existing TS2554 errors in f10-seed-route.test.ts — confirmed pre-existing before F25 |
+| Build | ✅ |
+| `src/app/api/users/[userId]/route.ts` exists + exports `GET` | ✅ |
+| F25 test file exists with 9 test cases | ✅ |
+| HTTP: nonexistent user → 404 with `"error"` | ✅ |
+| HTTP: seeded user with `?limit=5` → 200 with all fields | ✅ |
+
+**No source file changes were needed.** The route handler at `src/app/api/users/[userId]/route.ts` was fully implemented by F24 and satisfies all F25 acceptance criteria. The pre-written test file (`tests/integration/f25-user-profile-detail.test.ts`) was already present and all 9 tests pass against the existing implementation.
+
+**Note on seed data:** The HTTP check was adjusted from `user-1` to `user-identified-3@example.com` — the seed data uses email-format user IDs, not the `user-1` pattern assumed in the sprint contract.
+✓ Session 'GEN:F25:1' complete  ($0.6865)
+
+  ▶ EVALUATE — F25 sprint 1: Create GET /api/users/:id endpoint returning identity cluster, metadata, and paginated event timeline
+
+→ Session : EVAL:F25:1  (budget: $10)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F25-tests-1.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F25-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f25-user-profile-detail.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/[userId]/route.ts
+Now let me run the test suite, lint, typecheck, and build in parallel.
+
+  [Bash] pnpm test --reporter=verbose 2>&1 | tail -50
+
+  [Bash] pnpm lint 2>&1 | tail -30
+
+  [Bash] pnpm typecheck 2>&1 | tail -20
+
+  [Bash] pnpm build 2>&1 | tail -20
+Good. Now let me check file existence and run HTTP checks.
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/\[userId\]/route.ts && grep -c "export.*GET" /Users
+
+  [Bash] grep -c "^\s*it(" /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f25-user-profile-detail.test.ts
+Now run the HTTP checks — start the dev server, test both endpoints, then kill it.
+
+  [Bash] PORT=3099 pnpm dev &
+DEV_PID=$!
+echo "DEV_PID=$DEV_PID"
+
+# Wait for server ready
+for i in $(seq 1 20); do
+  STATUS=$(cur
+
+  [Bash] PORT=3099 pnpm dev &
+DEV_PID=$!
+
+# Wait for server ready
+for i in $(seq 1 20); do
+  STATUS=$(curl -s -o /dev/null -w "%{
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/route.ts
+
+  [Bash] PORT=3099 pnpm dev &
+DEV_PID=$!
+
+# Wait for server ready
+for i in $(seq 1 20); do
+  STATUS=$(curl -s -o /dev/null -w "%{
+
+  [Bash] pnpm lint 2>&1 > /dev/null; echo "EXIT_CODE:$?"
+
+  [Bash] pnpm typecheck 2>&1 > /dev/null; echo "EXIT_CODE:$?"
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/tests/*.spec.ts 2>/dev/null | head -5 && ls /Users/riccardocaranfil/D
+Playwright infrastructure exists. This is a pure API feature (no new UI page), so e2e tests aren't warranted — I'll note it. Now I have everything needed to write the eval file.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F25-eval-1.md
+**F25 Eval Sprint 1 — written to `features/F25-eval-1.md`**
+
+---
+
+## Summary
+
+**Verdict: APPROVED (9/10)**
+
+All 8 sprint contract criteria were verified independently:
+
+| Criterion | Result |
+|-----------|--------|
+| Test suite (464 tests, 0 failures) | ✅ |
+| Linter exits 0 (16 pre-existing warnings) | ✅ |
+| Type check exits 0 | ❌ (pre-existing, see below) |
+| Build exits 0 (9 routes) | ✅ |
+| Route file exists and exports `GET` | ✅ |
+| Test file exists with ≥ 9 test cases | ✅ |
+| HTTP: 404 for nonexistent user | ✅ `{"error":"User 'nonexistent-user-xyz' not found"}` |
+| HTTP: 200 with seed data + all 7 fields + `events.length ≤ 5` | ✅ Verified with `user-identified-3@example.com` |
+
+**The only formal failure** is `pnpm typecheck` exiting with code 1 — but all 10 errors are pre-existing `TS2554` errors in `tests/integration/f10-seed-route.test.ts`, unrelated to F25. F25 made zero source changes (the route was already fully implemented by F24). The score is docked one point but the feature is approvable.
+
+**E2e tests not written** — F25 is a pure API endpoint with no UI. Playwright exists in the project but is not appropriate until the Users page UI (F21) is built.
+✓ Session 'EVAL:F25:1' complete  ($0.5841)
+✓ Feature F25 approved after 1 sprint(s) ✅  ($2.6669)
