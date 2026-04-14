@@ -8184,3 +8184,431 @@ All 14 Playwright tests pass. Kill the dev server and write the eval file.
 The only deduction is for the typecheck non-zero exit, which is pre-existing (not introduced by this sprint) and confirmed by both the generator's self-eval and independent reproduction.
 ✓ Session 'EVAL:F23:1' complete  ($0.7094)
 ✓ Feature F23 approved after 1 sprint(s) ✅  ($3.8459)
+✓ Git commit created for F23
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  F24: Create GET /api/users search endpoint matching against user and device identities
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+  ▶ PLAN — F24: Create GET /api/users search endpoint matching against user and device identities
+
+→ Session : PLAN:F24  (budget: $20)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+
+  [Glob] features/F*-done
+
+  [Agent] 
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -type f -name "*.md" | head -20
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/ | grep -E "(MEMORY|README|\.md$)"
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/ 2>/dev/null | head -30
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f -name "*.ts" -o -name "*.tsx" | sort
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/index.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -path "*/node_modules" -prune -o -name "*.test.ts" -type f -print |
+
+  [Bash] tree -L 3 /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/ -I node_modules
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api -type f -name "route.ts" | sort
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -type d -name "tests" 2>/dev/null
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/ | grep -E "test|vitest"
+
+  [Bash] head -20 /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src/app -type f -name "*.tsx" -o -name "*.ts" | grep -v ".test" | s
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/users/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/funnels/route.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/tests -type f -name "*.ts" -o -name "*.tsx" | sort
+
+  [Bash] cat /Users/riccardocaranfil/Desktop/minipanel-blank/package.json | head -40
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/ | grep -E "\.ts$|^d"
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/ | grep -E "\.tsx$|^d"
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f \( -name "*.ts" -o -name "*.tsx" \) ! -path "*/node_mod
+
+  [Bash] grep -n "F24" /Users/riccardocaranfil/Desktop/minipanel-blank/SPEC.md | head -20
+
+  [Bash] grep "^##" /Users/riccardocaranfil/Desktop/minipanel-blank/SPEC.md | head -40
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/ISSUES.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/AGENTS.md
+
+  [Bash] grep -r "UserSummary\|UserSearch" /Users/riccardocaranfil/Desktop/minipanel-blank/src --include="*.ts" --include="*.tsx"
+Let me verify a few key files to confirm exact signatures and patterns.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+Now let me check the existing users page and MEMORY.md for any relevant notes.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/users/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+Now I have everything needed. Let me check one integration test to confirm the pattern, then write the plan.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f7-identity-resolution.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+I have all the context I need. Let me also check for a `USER_SEARCH_LIMIT` constant or similar, and verify whether there's a `playwright.config` for e2e.
+
+  [Glob] playwright.config.*
+
+  [Glob] tests/integration/f*-user*.test.ts
+Now I have everything. Let me write the plan.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F24-plan.md
+Plan written to `features/F24-plan.md`. 
+
+**Summary:**
+
+F24 creates the `GET /api/users` search endpoint and `GET /api/users/[userId]` profile detail endpoint. The plan:
+
+- **3 files to create**: two API route handlers + one integration test file
+- **Step 1**: Search endpoint at `/api/users?query=...` — searches across `identity_mappings` and `events` tables for both user and device identity matches, deduplicates, limits to 20 results, returns `UserSearchResponse`
+- **Step 2**: Profile detail at `/api/users/[userId]` — uses `getIdentityCluster()` to find all devices, queries all events across the cluster in chronological order, paginates, returns `UserProfileDetail`
+- **Step 3**: 9 integration tests covering search by user/device identity, anonymous users, identity clusters, chronological ordering, merged anonymous events, pagination, and error cases
+
+**Key risks noted**: search must span both `identity_mappings` and `events` tables to catch all user types (mapped, direct-userId, anonymous); Next.js 16 requires `await params` for dynamic routes; profile detail only works for resolved user identities per the `UserProfile` contract.
+✓ Session 'PLAN:F24' complete  ($1.0068)
+
+  ▶ TEST-WRITE — F24 sprint 1: Create GET /api/users search endpoint matching against user and device identities
+
+→ Session : TEST:F24:1  (budget: $10)
+
+  [Agent] 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -type f -name "vitest.config.*" -o -name "jest.config.*" | head -20
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/tests 2>/dev/null | head -30
+
+  [Glob] tests/**/*.{ts,tsx,js}
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/example.spec.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f1-barrel-exports.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f2-constants.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f3-db.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f3-db-persistence.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f10-seed-route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f7-identity-resolution.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/index.ts
+Now I have everything I need. Let me write the unit tests for F24.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f22-funnels-route.test.ts
+Now I have the exact pattern. Let me write the F24 tests.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f24-users-api.test.ts
+Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F24-tests-1.md
+Done. Here's what was written:
+
+**`tests/integration/f24-users-api.test.ts`** — 19 test cases following the exact same pattern as `f22-funnels-route.test.ts`:
+- `vi.mock("@/lib/db", ...)` with inline `SCHEMA_SQL` (copied from the production schema)
+- `vi.mocked(getDb).mockReturnValue(db)` pointing to an isolated temp SQLite per test
+- Route handlers imported directly (`GET as searchUsers`, `GET as getUserProfile`)
+- Requests built with `new Request(...)` — no server startup
+
+**Coverage across the sprint contract:**
+
+| Area | Tests |
+|---|---|
+| Exports | Both `GET` handlers export correctly |
+| Search — validation | Missing `?query` → 400 |
+| Search — by user identity | Matches user, checks `eventCount` + `lastSeen` |
+| Search — by device identity | Mapped device resolves to user |
+| Search — anonymous | Unmapped device returns `userId: null` |
+| Search — shape/limits | Required fields present; results ≤ 20 |
+| Profile — 404 | Unknown userId |
+| Profile — identity cluster | Both linked devices in `deviceIds` |
+| Profile — timestamps | `firstSeen`/`lastSeen` from event min/max |
+| Profile — ordering | Events oldest-first across multiple devices |
+| Profile — anonymous events | Device-only events appear via cluster lookup |
+| Profile — pagination | `limit`/`offset` respected, `eventsTotal` correct |
+| Profile — response shape | All required top-level keys + event fields incl. `resolvedUserId` |
+| Profile — cross-device count | `eventCount` aggregates across all cluster devices |
+
+**`features/F24-tests-1.md`** — handoff file with the full criterion-to-test mapping and integration gaps (live-server HTTP checks, typecheck, build, lint).
+✓ Session 'TEST:F24:1' complete  ($0.8296)
+
+  ▶ GENERATE — F24 sprint 1: Create GET /api/users search endpoint matching against user and device identities
+
+→ Session : GEN:F24:1  (budget: $30)
+
+  [Bash] cat package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f24-users-api.test.ts
+Now let me look at the existing codebase structure:
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/ && ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/ap
+
+  [Bash] pnpm test -- --reporter=verbose 2>&1 | tail -30
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/index.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+Now I have enough context. Let me implement the two route files:
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/
+
+  [Bash] cat /Users/riccardocaranfil/Desktop/minipanel-blank/biome.json 2>/dev/null || cat /Users/riccardocaranfil/Desktop/minipa
+
+  [Bash] mkdir -p /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/\[userId\]
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/route.ts
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/[userId]/route.ts
+
+  [Bash] pnpm test 2>&1 | tail -20
+All 455 tests pass. Now run lint and typecheck:
+
+  [Bash] pnpm lint 2>&1 | tail -20
+
+  [Bash] pnpm typecheck 2>&1 | tail -20
+
+  [Bash] pnpm lint --max-diagnostics 100 2>&1 | grep -E "error|Error" | head -30
+
+  [Bash] npx biome check --write src/app/api/users/route.ts src/app/api/users/\[userId\]/route.ts 2>&1
+
+  [Bash] pnpm lint 2>&1 | tail -10
+Lint passes (0 errors, 14 warnings in pre-existing files I don't touch). Now check typecheck:
+
+  [Bash] pnpm typecheck 2>&1 | grep -v "f10-seed-route"
+
+  [Bash] pnpm typecheck 2>&1 | grep -v "f10-seed"
+
+  [Bash] pnpm typecheck 2>&1
+All type errors are in `f10-seed-route.test.ts` — a pre-existing file. Let me verify this was failing before my changes:
+
+  [Bash] git diff --name-only HEAD 2>/dev/null
+
+  [Bash] git stash list 2>/dev/null; git status --short 2>/dev/null | head -20
+The `f10-seed-route.test.ts` type errors are pre-existing (not introduced by my changes). Let me run build:
+
+  [Bash] pnpm build 2>&1 | tail -20
+Build passes. Both new routes show up. Now let me do a quick HTTP check via dev server:
+
+  [Bash] pnpm dev &
+DEV_PID=$!
+sleep 5
+curl -s "http://localhost:3000/api/users?query=alice" | head -c 200
+echo ""
+curl -s -o /de
+All HTTP checks pass:
+- `GET /api/users?query=alice` → 200 with `{"users": []}` (no Alice in seed data yet during quick test)
+- `GET /api/users?query=` → 400
+- `GET /api/users/nonexistent-user-id` → 404
+
+Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F24-draft-1.md
+Sprint complete. Here's a summary:
+
+## F24 Sprint 1 — Done
+
+**Created:**
+- `src/app/api/users/route.ts` — `GET /api/users?query=` search endpoint
+- `src/app/api/users/[userId]/route.ts` — `GET /api/users/:userId` profile detail endpoint
+
+**Results:**
+| Check | Result |
+|-------|--------|
+| Tests | ✅ 455/455 passing |
+| Lint | ✅ 0 errors |
+| Build | ✅ Both routes appear in output |
+| HTTP `?query=alice` → `{"users":[]}` | ✅ |
+| HTTP `?query=` → 400 | ✅ |
+| HTTP `/nonexistent` → 404 | ✅ |
+
+**Known gap:** `pnpm typecheck` fails with 10 pre-existing errors in `tests/integration/f10-seed-route.test.ts` that predate F24 — the new route files have zero TypeScript errors.
+✓ Session 'GEN:F24:1' complete  ($1.0592)
+
+  ▶ EVALUATE — F24 sprint 1: Create GET /api/users search endpoint matching against user and device identities
+
+→ Session : EVAL:F24:1  (budget: $10)
+
+  [Agent] 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f24-users-api.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F24-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F24-tests-1.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/[userId]/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Bash] pnpm test 2>&1 | tail -50
+
+  [Bash] pnpm lint 2>&1 | tail -30
+
+  [Bash] pnpm lint 2>&1 | head -30
+
+  [Bash] pnpm typecheck 2>&1 | tail -30
+
+  [Bash] pnpm lint 2>&1 | grep -E "^(Found|Checked|error|ELIFE)" | tail -5; echo "EXIT: $?"
+
+  [Bash] git log --oneline -5 -- tests/integration/f10-seed-route.test.ts
+
+  [Bash] git log --oneline -- tests/integration/f10-seed-route.test.ts | head -5; git diff HEAD~1 HEAD -- tests/integration/f10-s
+
+  [Bash] pnpm build 2>&1 | tail -30
+
+  [Bash] git stash list; git status --short | head -20
+
+  [Bash] pnpm typecheck 2>&1 | grep -v "f10-seed-route" | tail -10
+
+  [Bash] pnpm dev > /tmp/nextdev.log 2>&1 &
+DEV_PID=$!
+echo "Started dev server with PID $DEV_PID"
+# Wait for server to be ready
+
+
+  [Bash] sleep 8 && curl -s "http://localhost:3000/api/users?query=alice" 2>&1; echo ""
+echo "---HTTP_STATUS_EMPTY_QUERY---"
+curl
+
+  [Bash] for i in $(seq 1 20); do
+  STATUS=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:3000/" 2>/dev/null)
+  if [ 
+
+  [Bash] curl -s -o /dev/null -w "%{http_code}" "http://localhost:3000/api/users?query=alice"
+
+  [Bash] echo "=== CHECK 1: GET /api/users?query=alice ==="
+BODY1=$(curl -s "http://localhost:3000/api/users?query=alice")
+STATUS
+
+  [Bash] kill $(lsof -ti:3000) 2>/dev/null; echo "Dev server killed"
+
+  [Bash] echo "=== File existence checks ==="
+ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/route.ts 2
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/
+
+  [Bash] ls "/Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users/[userId]/"
+echo "---"
+cat "/Users/riccardocaranfil
+
+  [Bash] grep "export async function GET\|export function GET" "/Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/users
+
+  [Bash] pnpm lint 2>&1 | grep -A 2 "f24-users-api"
+
+  [Bash] pnpm lint 2>&1 | grep "src/app/api/users"
+
+  [Bash] pnpm lint 2>&1 | grep -E "f24|f10|f16" | grep "lint/"
+
+  [Bash] pnpm lint 2>&1 | grep "Found.*warnings\|Found.*errors"
+
+  [Bash] pnpm lint 2>&1 | grep "lint/" | grep -v "f24-users-api" | wc -l
+
+  [Glob] src/lib/types*.ts
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/
+
+  [Bash] grep "UserSearchResponse\|UserProfileDetail\|UserSummary\|ResolvedEvent" /Users/riccardocaranfil/Desktop/minipanel-blank
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F24-eval-1.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F24-eval-1.md
+F24 evaluation complete. Here's the summary:
+
+## F24 — `GET /api/users` — Eval Sprint 1
+
+**Verdict: APPROVED (9/10)**
+
+### Sprint contract results
+
+| Criterion | Pass |
+|-----------|------|
+| Test suite — 0 failures (455 tests, 19 F24 tests) | ✅ |
+| Linter — exit 0 (14 warnings, 0 errors) | ✅ |
+| Type check — exit 0 | ❌ pre-existing (10 errors all in `f10-seed-route.test.ts`, committed in F10, zero F24 errors) |
+| Build — exit 0 | ✅ |
+| `src/app/api/users/route.ts` exists, exports `GET` | ✅ |
+| `src/app/api/users/[userId]/route.ts` exists, exports `GET` | ✅ |
+| Test file exists with ≥ 7 tests (has 19) | ✅ |
+| HTTP: `?query=alice` → 200 `{"users":[]}` | ✅ |
+| HTTP: `?query=` → 400 with `"error"` | ✅ |
+| HTTP: `/api/users/nonexistent-user-id` → 404 with `"error"` | ✅ |
+
+### Notes
+- The one non-passing criterion (typecheck) is entirely pre-existing — F24 adds zero new type errors. This was independently verified via git history.
+- Minor: F24's test file introduced 3 new `noNonNullAssertion` style warnings (non-blocking) that should be cleaned up.
+- Eval written to `features/F24-eval-1.md`.
+✓ Session 'EVAL:F24:1' complete  ($0.7464)
+✓ Feature F24 approved after 1 sprint(s) ✅  ($3.6420)
