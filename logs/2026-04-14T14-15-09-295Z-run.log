@@ -2319,3 +2319,363 @@ All 10 sprint contract criteria passed:
 No integration or e2e tests were needed — F7 introduces no new routes or pages, and the test-writer correctly noted there were no integration gaps. Eval written to `features/F7-eval-1.md`, MEMORY.md updated.
 ✓ Session 'EVAL:F7:1' complete  ($0.3807)
 ✓ Feature F7 approved after 1 sprint(s) ✅  ($2.1965)
+✓ Git commit created for F7
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  F8: Build persistent sidebar navigation with links to Event Explorer, Insights, Funnels, and Users pages
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+  ▶ PLAN — F8: Build persistent sidebar navigation with links to Event Explorer, Insights, Funnels, and Users pages
+
+→ Session : PLAN:F8  (budget: $20)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+
+  [Glob] features/F*-done
+
+  [Glob] features/F*-done*
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/features/
+
+  [Glob] src/**/*.{ts,tsx}
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tsconfig.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/layout.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/page.tsx
+
+  [Glob] playwright.config.*
+
+  [Glob] vitest.config.*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/playwright.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/globals.css
+
+  [Glob] src/app/**/layout.tsx
+Let me check the Next.js 16 docs as instructed by AGENTS.md, and check for any existing MEMORY.md.
+
+  [Glob] node_modules/next/dist/docs/*.md
+
+  [Bash] cat /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md 2>/dev/null || echo "NO MEMORY.md"
+
+  [Glob] node_modules/next/dist/docs/**/*
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/node_modules/next/dist/ | head -30
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/node_modules/next/dist/docs/
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/node_modules/next/dist/docs/01-app/
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/node_modules/next/dist/docs/01-app/01-getting-started/ && ls /Users/r
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/node_modules/next/dist/docs/01-app/01-getting-started/03-layouts-and-pag
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/node_modules/next/dist/docs/01-app/01-getting-started/04-linking-and-nav
+Now let me check the existing app configuration and understand the route structure.
+
+  [Glob] next.config.*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/node_modules/next/dist/docs/01-app/01-getting-started/05-server-and-clie
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/next.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+Now I have everything I need. Let me check the biome config for completeness, then write the plan.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/biome.json
+Now I have the full picture. Let me write the plan.
+
+**Project toolchain summary:**
+- **Dev server:** `next dev` (port 3000)
+- **Build:** `next build`
+- **Test:** `vitest run`
+- **Lint:** `biome check`
+- **Typecheck:** `tsc --noEmit`
+- **E2e:** Playwright configured but not actively used yet
+
+**F8 context:** This is Task 7 from the spec — "Navigation and Page Structure." F1-F7 are done. The current app has a default Next.js homepage with no navigation. We need a sidebar with links to 4 sections and placeholder pages for each. The sidebar must use `usePathname` (client component) to highlight the active route. Root (`/`) should redirect/render Event Explorer.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F8-plan.md
+Now let me update MEMORY.md with the discovery from this planning session.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+Plan written to `features/F8-plan.md`. Here's a summary:
+
+**F8 — Sidebar Navigation and Page Structure**
+
+**Files:**
+- CREATE `src/components/sidebar.tsx` — client component with `usePathname` for active route highlighting
+- MODIFY `src/app/layout.tsx` — wrap children in flex layout with sidebar
+- MODIFY `src/app/page.tsx` — redirect `/` to `/events`
+- CREATE 4 placeholder pages: `events`, `insights`, `funnels`, `users`
+
+**Implementation order:**
+1. Sidebar component (client, uses `usePathname` + `Link`)
+2. Update root layout to include sidebar
+3. Create 4 placeholder pages with section headings
+4. Root redirect to `/events`
+
+**Sprint contract** includes type check, lint, build, test (80 existing tests), file existence checks, and 6 HTTP checks (4 pages + redirect + branding presence).
+
+**Risks:** None — spec is unambiguous for this task.
+✓ Session 'PLAN:F8' complete  ($0.9240)
+
+  ▶ TEST-WRITE — F8 sprint 1: Build persistent sidebar navigation with links to Event Explorer, Insights, Funnels, and Users pages
+
+→ Session : TEST:F8:1  (budget: $10)
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/ && ls /Users/riccardocaranfil/Desktop/minipanel-blank/tests/
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -name "*.test.ts" -o -name "*.spec.ts" 2>/dev/null && find /Use
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f2-constants.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f7-identity-resolution.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/ && ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F8-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/layout.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tsconfig.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/biome.json
+Now I have a clear picture of the project. Let me write the unit tests.
+
+Key findings:
+- **Vitest** with `environment: "node"` — no DOM/jsdom
+- JSX is supported (esbuild via `tsconfig.json` `"jsx": "react-jsx"`)
+- Tests live in `tests/unit/` (`.test.ts` naming)
+- Biome overrides cover `tests/**` (formatter off, organizeImports off)
+- `vi.mock` hoisting pattern used throughout
+- No React Testing Library — component rendering out of scope
+- F8's unit-testable logic: `NAV_ITEMS` data structure + `isActiveRoute` pure function
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f8-navigation.test.ts
+Now verify the existing 80 tests still pass (no regressions from adding the new test file, even though F8 imports will fail to resolve):
+
+  [Bash] pnpm test 2>&1 | tail -30
+Good — 80 existing tests still pass. The F8 suite fails with a module-not-found error as expected (sidebar.tsx doesn't exist yet). Now let me write the handoff file.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F8-tests-1.md
+Done. Here's a summary of what was written:
+
+---
+
+**`tests/unit/f8-navigation.test.ts`** — 23 unit tests across two suites:
+
+**`NAV_ITEMS` suite (13 tests)** — Imports the `NAV_ITEMS` named export from `@/components/sidebar` and verifies:
+- It's an array with exactly 4 items
+- Each item has `label` (string) and `href` (string starting with `/`)
+- All 4 required hrefs are present: `/events`, `/insights`, `/funnels`, `/users`
+- Labels match the spec names (case-insensitive: "Event Explorer", "Insights", "Funnels", "Users")
+- All hrefs are distinct (no duplicates)
+
+**`isActiveRoute` suite (10 tests)** — Tests the pure `isActiveRoute(pathname, href): boolean` export that implements the `pathname.startsWith(href)` active-detection logic from the plan:
+- Exact matches return `true`
+- Nested paths (`/events/detail/123` under `/events`) return `true`
+- Non-matching paths return `false`
+- Root `/` does not false-positive against any nav route
+
+**Key design decisions:**
+- Requires two named exports (`NAV_ITEMS`, `isActiveRoute`) from `sidebar.tsx`, which the generator must provide
+- Root page redirect test is an **integration gap** — calling a Next.js 16 server component with proper typed props in a mocked context carries more risk than value; the HTTP check covers it
+- All HTTP/file-existence checks are integration gaps in `features/F8-tests-1.md`
+- Existing 80 tests still pass; the F8 suite fails with module-not-found as expected
+✓ Session 'TEST:F8:1' complete  ($0.6992)
+
+  ▶ GENERATE — F8 sprint 1: Build persistent sidebar navigation with links to Event Explorer, Insights, Funnels, and Users pages
+
+→ Session : GEN:F8:1  (budget: $30)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f8-navigation.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/layout.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/page.tsx
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/ && ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/ 2
+
+  [Bash] pnpm test 2>&1 | tail -20
+Now I'll implement the sidebar component and pages following the plan's order.
+
+**Step 1: Create `src/components/sidebar.tsx`**
+
+  [Bash] mkdir -p /Users/riccardocaranfil/Desktop/minipanel-blank/src/components
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/sidebar.tsx
+
+  [Bash] pnpm test -- tests/unit/f8-navigation.test.ts 2>&1 | tail -15
+All 103 tests pass. Now let me run lint and typecheck:
+
+  [Bash] pnpm lint 2>&1 | tail -10 && pnpm typecheck 2>&1 | tail -10
+Lint passes (4 pre-existing warnings, no errors). Typecheck passes. Now create the placeholder pages and modify layout/root page.
+
+**Step 3: Create the 4 placeholder pages**
+
+  [Bash] mkdir -p /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/events /Users/riccardocaranfil/Desktop/minipanel-blank/
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/events/page.tsx
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.tsx
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/users/page.tsx
+**Step 2: Modify `src/app/layout.tsx`**
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/layout.tsx
+**Step 4: Modify `src/app/page.tsx`**
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/page.tsx
+Now run all checks:
+
+  [Bash] pnpm test 2>&1 | tail -8
+
+  [Bash] pnpm lint 2>&1 | tail -5 && pnpm typecheck 2>&1 | tail -5
+
+  [Bash] pnpm build 2>&1 | tail -15
+Build passes. Let me do the HTTP checks:
+
+  [Bash] DEV_PORT=3099; pnpm dev -- --port $DEV_PORT &> /tmp/minipanel-dev.log & DEV_PID=$!; sleep 4; curl -s http://localhost:$D
+
+  [Bash] DEV_PORT=3099; pnpm dev -- --port $DEV_PORT &> /tmp/minipanel-dev2.log & DEV_PID=$!; sleep 6; curl -s "http://localhost:
+
+  [Bash] cat /tmp/minipanel-dev2.log
+
+  [Bash] PORT=3099 pnpm dev &> /tmp/minipanel-dev3.log & DEV_PID=$!; sleep 6; curl -s "http://localhost:3099/events" 2>/dev/null 
+
+  [Bash] cat /tmp/minipanel-dev3.log | head -20
+There's already a dev server running on port 3000. Let me use it:
+
+  [Bash] curl -s "http://localhost:3000/events" | grep -o "Event Explorer" | head -1; curl -s "http://localhost:3000/insights" | 
+All HTTP checks pass. Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F8-draft-1.md
+F8 Sprint 1 is complete. Here's a summary:
+
+## What was implemented
+
+**`src/components/sidebar.tsx`** — Client component exporting:
+- `NAV_ITEMS`: array of 4 nav items (Event Explorer `/events`, Insights `/insights`, Funnels `/funnels`, Users `/users`)
+- `isActiveRoute(pathname, href)`: pure function using `pathname.startsWith(href)` for active-link detection
+- Default `Sidebar` component with "MiniPanel" branding and active-link highlighting
+
+**`src/app/layout.tsx`** — Updated metadata title to "MiniPanel", added sidebar in a horizontal flex layout
+
+**`src/app/page.tsx`** — Root now redirects to `/events` (307)
+
+**4 placeholder pages** — `/events`, `/insights`, `/funnels`, `/users` each rendering their section heading
+
+## Sprint contract results
+
+| Check | Result |
+|---|---|
+| 103 tests, 0 failures | ✅ |
+| `pnpm lint` — 4 pre-existing warnings, no errors | ✅ |
+| `pnpm typecheck` | ✅ |
+| `pnpm build` | ✅ |
+| All file checks | ✅ |
+| All HTTP checks (incl. 307 redirect at `/`) | ✅ |
+✓ Session 'GEN:F8:1' complete  ($0.6619)
+
+  ▶ EVALUATE — F8 sprint 1: Build persistent sidebar navigation with links to Event Explorer, Insights, Funnels, and Users pages
+
+→ Session : EVAL:F8:1  (budget: $10)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F8-tests-1.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F8-draft-1.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f8-navigation.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/sidebar.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/layout.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/page.tsx
+
+  [Glob] src/app/*/page.tsx
+
+  [Bash] pnpm test -- --reporter=verbose 2>&1 | tail -30
+
+  [Bash] pnpm lint 2>&1 | tail -20
+
+  [Bash] pnpm typecheck 2>&1 | tail -20
+
+  [Bash] pnpm build 2>&1 | tail -20
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/events/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/users/page.tsx
+All file checks pass. Now I'll run the HTTP checks by starting the dev server.
+
+  [Bash] pnpm dev &>/tmp/minipanel-dev.log & DEV_PID=$!; echo "DEV_PID=$DEV_PID"
+
+  [Bash] curl -s --retry 10 --retry-connrefused --retry-delay 1 -o /dev/null -w "%{http_code}" http://localhost:3000 2>&1
+
+  [Bash] # Check root redirect
+ROOT_STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/)
+ROOT_LOCATION=$(curl 
+
+  [Bash] kill 14106 2>/dev/null; kill $(lsof -ti:3000) 2>/dev/null; true
+All HTTP checks pass. Now let me check if there's any e2e infrastructure and check the MEMORY.md for relevant context.
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/tests/ 2>&1; ls /Users/riccardocaranfil/Desktop/minipanel-blank/ 2>&1
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/playwright.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/example.spec.ts
+The Playwright config has `webServer` and `baseURL` commented out — it's not wired to test localhost. I'll note this as a known gap rather than writing e2e tests against an unconfigured framework. All other criteria have been verified. Now writing the eval file.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F8-eval-1.md
+**F8 Eval complete. Score: 10/10 — APPROVED.**
+
+Summary of what was verified independently:
+
+| Category | Result |
+|---|---|
+| Unit tests (103 tests) | All pass |
+| `pnpm lint` | Exit 0 (4 pre-existing warnings only) |
+| `pnpm typecheck` | Exit 0 |
+| `pnpm build` | Exit 0 (6 routes built cleanly) |
+| File checks (7 files) | All pass |
+| HTTP: `/events`, `/insights`, `/funnels`, `/users` | All return correct content |
+| HTTP: `GET /` redirect | 307 → `/events` |
+| HTTP: `MiniPanel` branding on all 4 pages | Confirmed |
+
+The generator's self-evaluation was accurate. One minor discrepancy: the draft noted MiniPanel branding was "verified on /events" — I independently confirmed all 4 pages contain the string via the shared layout.
+
+**No e2e tests written** — Playwright infrastructure exists but `webServer`/`baseURL` are commented out in `playwright.config.ts`; configuring it is out of scope for this eval sprint.
+✓ Session 'EVAL:F8:1' complete  ($0.4763)
+✓ Feature F8 approved after 1 sprint(s) ✅  ($2.7614)

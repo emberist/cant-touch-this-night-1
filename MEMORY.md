@@ -40,3 +40,6 @@ F7 tests live in `tests/integration/f7-identity-resolution.test.ts` (not `src/li
 
 ## EVAL/F7 sprint 1 — all criteria passed, score 10/10
 F7 is test-only (no source changes). All 10 sprint contract criteria passed on first sprint: 80/80 tests, lint exit 0, typecheck exit 0, build exit 0. No integration gaps and no e2e coverage needed (no new routes or pages). The 4 pre-existing Biome warnings in route.test.ts carry over from F6 and do not block lint.
+
+## PLAN/F8 — First frontend feature: sidebar navigation and page routing
+F8 is the first feature that creates pages and client components. The sidebar must be a `'use client'` component (needs `usePathname` from `next/navigation`). Use `Link` from `next/link` for nav links. Pages are created as `src/app/<route>/page.tsx` following Next.js App Router conventions. Root page (`src/app/page.tsx`) uses `redirect('/events')` from `next/navigation` to direct to Event Explorer. Next.js 16 uses `PageProps<'/route'>` and `LayoutProps<'/route'>` as global type helpers — no import needed. The `params` prop is a `Promise` that must be `await`ed.
