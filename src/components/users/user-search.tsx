@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import EmptyState from "@/components/ui/empty-state";
+import ErrorBanner from "@/components/ui/error-banner";
+import LoadingSpinner from "@/components/ui/loading-spinner";
 import type { UserSearchResponse, UserSummary } from "@/lib/types/api";
 
 // ─── Pure helper exports (tested in unit tests) ───────────────────────────────
@@ -47,65 +50,6 @@ export function buildUserProfilePath(
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
-
-function LoadingSpinner(): React.ReactElement {
-  return (
-    <div className="flex flex-col items-center justify-center py-16 gap-3">
-      <div className="w-5 h-5 border-2 border-zinc-300 border-t-zinc-700 dark:border-zinc-600 dark:border-t-zinc-300 rounded-full animate-spin" />
-      <span className="text-sm text-zinc-500 dark:text-zinc-400">
-        Searching…
-      </span>
-    </div>
-  );
-}
-
-function EmptyState({ query }: { query: string }): React.ReactElement {
-  return (
-    <div className="flex flex-col items-center justify-center py-16 gap-2">
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">
-        No users found for{" "}
-        <span className="font-medium text-zinc-700 dark:text-zinc-300">
-          &ldquo;{query}&rdquo;
-        </span>
-        .
-      </p>
-      <p className="text-xs text-zinc-400 dark:text-zinc-500">
-        Try searching by user ID, email, or device ID.
-      </p>
-    </div>
-  );
-}
-
-function InitialState(): React.ReactElement {
-  return (
-    <div className="flex flex-col items-center justify-center py-16 gap-2">
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">
-        Search by user identity (email, user ID) or device ID.
-      </p>
-    </div>
-  );
-}
-
-function ErrorState({
-  message,
-  onRetry,
-}: {
-  message: string;
-  onRetry: () => void;
-}): React.ReactElement {
-  return (
-    <div className="flex items-center gap-3 px-4 py-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-400">
-      <span className="flex-1">{message}</span>
-      <button
-        type="button"
-        onClick={onRetry}
-        className="shrink-0 text-sm underline underline-offset-2 hover:opacity-80 transition-opacity"
-      >
-        Retry
-      </button>
-    </div>
-  );
-}
 
 function UserResultRow({ user }: { user: UserSummary }): React.ReactElement {
   const displayLabel = getUserDisplayLabel(user.userId, user.deviceId);
@@ -177,7 +121,10 @@ export default function UserSearch(): React.ReactElement {
 
     const params = new URLSearchParams({ query: q });
     fetch(`/api/users?${params.toString()}`)
-      .then((res) => res.json() as Promise<UserSearchResponse>)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<UserSearchResponse>;
+      })
       .then((data) => {
         setUsers(data.users);
         setHasSearched(true);
@@ -238,11 +185,11 @@ export default function UserSearch(): React.ReactElement {
 
       {/* Results panel */}
       <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm bg-white dark:bg-zinc-900">
-        {loading && <LoadingSpinner />}
+        {loading && <LoadingSpinner label="Searching…" />}
 
         {error !== null && !loading && (
           <div className="p-4">
-            <ErrorState
+            <ErrorBanner
               message={error}
               onRetry={() => {
                 if (query.trim().length > 0) performSearch(query.trim());
@@ -251,9 +198,16 @@ export default function UserSearch(): React.ReactElement {
           </div>
         )}
 
-        {!loading && error === null && !hasSearched && <InitialState />}
+        {!loading && error === null && !hasSearched && (
+          <EmptyState title="Search by user identity (email, user ID) or device ID." />
+        )}
 
-        {showResults && users.length === 0 && <EmptyState query={query} />}
+        {showResults && users.length === 0 && (
+          <EmptyState
+            title={`No users found for "${query}".`}
+            description="Try searching by user ID, email, or device ID."
+          />
+        )}
 
         {showResults && users.length > 0 && (
           <div>

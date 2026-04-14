@@ -15,6 +15,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import LoadingSpinner from "@/components/ui/loading-spinner";
 import type { TrendsSeries } from "@/lib/types/api";
 
 // ─── Chart palette ────────────────────────────────────────────────────────────
@@ -149,7 +150,7 @@ export default function TrendsChart({
   if (loading) {
     return (
       <div className="w-full h-[360px] flex items-center justify-center">
-        <div className="w-5 h-5 border-2 border-zinc-300 border-t-zinc-600 dark:border-zinc-600 dark:border-t-zinc-300 rounded-full animate-spin" />
+        <LoadingSpinner label="Loading chart…" />
       </div>
     );
   }

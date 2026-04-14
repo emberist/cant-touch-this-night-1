@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import TrendsChart, {
   type ChartType,
 } from "@/components/insights/trends-chart";
+import EmptyState from "@/components/ui/empty-state";
+import ErrorBanner from "@/components/ui/error-banner";
 import { DATE_RANGE_PRESETS, DEFAULT_DATE_RANGE_DAYS } from "@/lib/constants";
 import type {
   EventNamesResponse,
@@ -126,7 +128,10 @@ export default function InsightsPage(): React.ReactElement {
   // Fetch distinct event names on mount
   useEffect(() => {
     fetch("/api/events/names")
-      .then((res) => res.json() as Promise<EventNamesResponse>)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<EventNamesResponse>;
+      })
       .then((data) => setEventNames(data.names))
       .catch(() => {
         // Silently ignore — selector just won't be pre-populated
@@ -144,7 +149,10 @@ export default function InsightsPage(): React.ReactElement {
     fetch(
       `/api/events/properties?eventName=${encodeURIComponent(selectedEvent)}`,
     )
-      .then((res) => res.json() as Promise<PropertyMetaResponse>)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<PropertyMetaResponse>;
+      })
       .then((data) => {
         setProperties(data.properties);
         setSelectedProperty(""); // Clear stale selection when event changes
@@ -186,7 +194,10 @@ export default function InsightsPage(): React.ReactElement {
     }
 
     fetch(`/api/trends?${params.toString()}`)
-      .then((res) => res.json() as Promise<TrendsResponse>)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<TrendsResponse>;
+      })
       .then((data) => setSeries(data.series))
       .catch(() =>
         setError(
@@ -378,18 +389,14 @@ export default function InsightsPage(): React.ReactElement {
 
       {/* Error banner */}
       {error !== null && (
-        <div className="mb-6 flex items-center gap-3 px-4 py-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-400">
-          <span className="flex-1">{error}</span>
-          <button
-            type="button"
-            onClick={() => {
+        <div className="mb-6">
+          <ErrorBanner
+            message={error}
+            onRetry={() => {
               setError(null);
               fetchTrends();
             }}
-            className="shrink-0 text-sm underline underline-offset-2 hover:opacity-80 transition-opacity"
-          >
-            Retry
-          </button>
+          />
         </div>
       )}
 
@@ -397,27 +404,19 @@ export default function InsightsPage(): React.ReactElement {
       <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-sm">
         {!selectedEvent ? (
           /* Empty state: no event selected */
-          <div className="flex flex-col items-center justify-center py-20 gap-2">
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              Select an event to view trends
-            </p>
-            <p className="text-xs text-zinc-400 dark:text-zinc-500">
-              Choose an event from the selector above to begin
-            </p>
-          </div>
+          <EmptyState
+            title="Select an event to view trends"
+            description="Choose an event from the selector above to begin"
+          />
         ) : loading ? (
           /* Loading state */
           <TrendsChart series={[]} loading={true} chartType={chartType} />
         ) : !hasData ? (
           /* Empty data state */
-          <div className="flex flex-col items-center justify-center py-20 gap-2">
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              No data found for the selected parameters
-            </p>
-            <p className="text-xs text-zinc-400 dark:text-zinc-500">
-              Try adjusting the date range or selecting a different event
-            </p>
-          </div>
+          <EmptyState
+            title="No data found for the selected parameters"
+            description="Try adjusting the date range or selecting a different event"
+          />
         ) : (
           /* Chart */
           <TrendsChart series={series} loading={false} chartType={chartType} />

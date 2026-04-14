@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import ErrorBanner from "@/components/ui/error-banner";
+import LoadingSpinner from "@/components/ui/loading-spinner";
 import { DEFAULT_PAGE_SIZE } from "@/lib/constants";
 import type { ResolvedEvent, UserProfileDetail } from "@/lib/types/api";
 import type { PropertyValue } from "@/lib/types/domain";
@@ -56,38 +58,6 @@ function eventBadgeColor(name: string): string {
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
-
-function LoadingSpinner(): React.ReactElement {
-  return (
-    <div className="flex flex-col items-center justify-center py-16 gap-3">
-      <div className="w-5 h-5 border-2 border-zinc-300 border-t-zinc-700 dark:border-zinc-600 dark:border-t-zinc-300 rounded-full animate-spin" />
-      <span className="text-sm text-zinc-500 dark:text-zinc-400">
-        Loading profile…
-      </span>
-    </div>
-  );
-}
-
-function ErrorState({
-  message,
-  onRetry,
-}: {
-  message: string;
-  onRetry: () => void;
-}): React.ReactElement {
-  return (
-    <div className="flex items-center gap-3 px-4 py-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-400">
-      <span className="flex-1">{message}</span>
-      <button
-        type="button"
-        onClick={onRetry}
-        className="shrink-0 text-sm underline underline-offset-2 hover:opacity-80 transition-opacity"
-      >
-        Retry
-      </button>
-    </div>
-  );
-}
 
 function PropertyBadges({
   properties,
@@ -335,15 +305,15 @@ export default function UserTimeline({
     fetchProfile(nextOffset, true);
   }
 
-  if (loading) return <LoadingSpinner />;
+  if (loading) return <LoadingSpinner label="Loading profile…" />;
 
   if (error !== null) {
     return (
-      <ErrorState message={error} onRetry={() => fetchProfile(0, false)} />
+      <ErrorBanner message={error} onRetry={() => fetchProfile(0, false)} />
     );
   }
 
-  if (profile === null) return <LoadingSpinner />;
+  if (profile === null) return <LoadingSpinner label="Loading profile…" />;
 
   const hasMore = events.length < eventsTotal;
 

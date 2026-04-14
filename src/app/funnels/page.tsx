@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 import FunnelChart from "@/components/funnels/funnel-chart";
+import EmptyState from "@/components/ui/empty-state";
+import ErrorBanner from "@/components/ui/error-banner";
+import LoadingSpinner from "@/components/ui/loading-spinner";
 import {
   DATE_RANGE_PRESETS,
   DEFAULT_DATE_RANGE_DAYS,
@@ -123,7 +126,10 @@ export default function FunnelsPage(): React.ReactElement {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     })
-      .then((res) => res.json() as Promise<FunnelResponse>)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<FunnelResponse>;
+      })
       .then((data) => setResult(data))
       .catch(() =>
         setError(
@@ -247,41 +253,31 @@ export default function FunnelsPage(): React.ReactElement {
 
       {/* Error banner */}
       {error !== null && (
-        <div className="mb-6 flex items-center gap-3 px-4 py-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-400">
-          <span className="flex-1">{error}</span>
-          <button
-            type="button"
-            onClick={() => {
+        <div className="mb-6">
+          <ErrorBanner
+            message={error}
+            onRetry={() => {
               setError(null);
               analyze();
             }}
-            className="shrink-0 text-sm underline underline-offset-2 hover:opacity-80 transition-opacity"
-          >
-            Retry
-          </button>
+          />
         </div>
       )}
 
       {/* Results card */}
       <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-sm">
         {loading ? (
-          <div className="flex items-center justify-center py-16">
-            <div className="h-7 w-7 animate-spin rounded-full border-2 border-zinc-300 border-t-indigo-600 dark:border-zinc-700 dark:border-t-indigo-400" />
-          </div>
+          <LoadingSpinner label="Analyzing…" />
         ) : result !== null ? (
           <FunnelChart
             steps={result.steps}
             overallConversion={result.overallConversion}
           />
         ) : (
-          <div className="flex flex-col items-center justify-center py-16 gap-2">
-            <p className="text-sm text-zinc-500 dark:text-zinc-400">
-              Define funnel steps and click Analyze
-            </p>
-            <p className="text-xs text-zinc-400 dark:text-zinc-500">
-              Select at least {FUNNEL_MIN_STEPS} events to begin
-            </p>
-          </div>
+          <EmptyState
+            title="Define funnel steps and click Analyze"
+            description={`Select at least ${FUNNEL_MIN_STEPS} events to begin`}
+          />
         )}
       </div>
     </div>

@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import EmptyState from "@/components/ui/empty-state";
+import ErrorBanner from "@/components/ui/error-banner";
+import LoadingSpinner from "@/components/ui/loading-spinner";
 import { DEFAULT_PAGE_SIZE } from "@/lib/constants";
 import type {
   EventNamesResponse,
@@ -89,42 +92,6 @@ function eventBadgeColor(name: string): string {
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
-
-function LoadingSpinner(): React.ReactElement {
-  return (
-    <div className="flex flex-col items-center justify-center py-24 gap-3">
-      <div className="w-6 h-6 border-2 border-zinc-300 border-t-zinc-700 dark:border-zinc-600 dark:border-t-zinc-300 rounded-full animate-spin" />
-      <span className="text-sm text-zinc-500 dark:text-zinc-400">
-        Loading events…
-      </span>
-    </div>
-  );
-}
-
-function EmptyState({
-  filtered,
-  onClear,
-}: {
-  filtered: boolean;
-  onClear: () => void;
-}): React.ReactElement {
-  return (
-    <div className="flex flex-col items-center justify-center py-24 gap-2">
-      <p className="text-sm text-zinc-500 dark:text-zinc-400">
-        {filtered ? "No events match the selected filter." : "No events found."}
-      </p>
-      {filtered && (
-        <button
-          type="button"
-          onClick={onClear}
-          className="text-sm text-zinc-600 dark:text-zinc-400 underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
-        >
-          Clear filter
-        </button>
-      )}
-    </div>
-  );
-}
 
 function EventRow({
   event,
@@ -232,36 +199,49 @@ export default function EventExplorerPage(): React.ReactElement {
   // Fetch distinct event names once on mount
   useEffect(() => {
     fetch("/api/events/names")
-      .then((res) => res.json() as Promise<EventNamesResponse>)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<EventNamesResponse>;
+      })
       .then((data) => setEventNames(data.names))
       .catch(() => {
         // Silently ignore — the filter just won't be pre-populated
       });
   }, []);
 
+  const fetchEvents = useCallback(
+    (eventName: string, currentOffset: number) => {
+      setLoading(true);
+      setError(null);
+
+      const params = new URLSearchParams();
+      if (eventName) params.set("eventName", eventName);
+      params.set("limit", String(limit));
+      params.set("offset", String(currentOffset));
+
+      fetch(`/api/events?${params.toString()}`)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json() as Promise<EventQueryResponse>;
+        })
+        .then((data) => {
+          setEvents(data.events);
+          setTotal(data.total);
+        })
+        .catch(() =>
+          setError(
+            "Failed to load events. Please check your connection and try again.",
+          ),
+        )
+        .finally(() => setLoading(false));
+    },
+    [limit],
+  );
+
   // Fetch events whenever filter or pagination changes
   useEffect(() => {
-    setLoading(true);
-    setError(null);
-
-    const params = new URLSearchParams();
-    if (selectedEventName) params.set("eventName", selectedEventName);
-    params.set("limit", String(limit));
-    params.set("offset", String(offset));
-
-    fetch(`/api/events?${params.toString()}`)
-      .then((res) => res.json() as Promise<EventQueryResponse>)
-      .then((data) => {
-        setEvents(data.events);
-        setTotal(data.total);
-      })
-      .catch(() =>
-        setError(
-          "Failed to load events. Please check your connection and try again.",
-        ),
-      )
-      .finally(() => setLoading(false));
-  }, [selectedEventName, offset, limit]);
+    fetchEvents(selectedEventName, offset);
+  }, [selectedEventName, offset, fetchEvents]);
 
   function handleFilterChange(name: string): void {
     setSelectedEventName(name);
@@ -311,34 +291,11 @@ export default function EventExplorerPage(): React.ReactElement {
 
       {/* Error banner */}
       {error !== null && (
-        <div className="mb-4 flex items-center gap-3 px-4 py-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-400">
-          <span className="flex-1">{error}</span>
-          <button
-            type="button"
-            onClick={() => {
-              setError(null);
-              setLoading(true);
-              const params = new URLSearchParams();
-              if (selectedEventName) params.set("eventName", selectedEventName);
-              params.set("limit", String(limit));
-              params.set("offset", String(offset));
-              fetch(`/api/events?${params.toString()}`)
-                .then((res) => res.json() as Promise<EventQueryResponse>)
-                .then((data) => {
-                  setEvents(data.events);
-                  setTotal(data.total);
-                })
-                .catch(() =>
-                  setError(
-                    "Failed to load events. Please check your connection and try again.",
-                  ),
-                )
-                .finally(() => setLoading(false));
-            }}
-            className="shrink-0 text-sm underline underline-offset-2 hover:opacity-80 transition-opacity"
-          >
-            Retry
-          </button>
+        <div className="mb-4">
+          <ErrorBanner
+            message={error}
+            onRetry={() => fetchEvents(selectedEventName, offset)}
+          />
         </div>
       )}
 
@@ -346,11 +303,25 @@ export default function EventExplorerPage(): React.ReactElement {
       <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           {loading ? (
-            <LoadingSpinner />
+            <LoadingSpinner label="Loading events…" />
           ) : events.length === 0 ? (
             <EmptyState
-              filtered={selectedEventName !== ""}
-              onClear={() => handleFilterChange("")}
+              title={
+                selectedEventName !== ""
+                  ? "No events match the selected filter."
+                  : "No events found."
+              }
+              action={
+                selectedEventName !== "" ? (
+                  <button
+                    type="button"
+                    onClick={() => handleFilterChange("")}
+                    className="text-sm text-zinc-600 dark:text-zinc-400 underline underline-offset-2 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors"
+                  >
+                    Clear filter
+                  </button>
+                ) : undefined
+              }
             />
           ) : (
             <table className="w-full text-sm border-collapse">

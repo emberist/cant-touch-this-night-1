@@ -1,4 +1,5 @@
 import type React from "react";
+import EmptyState from "@/components/ui/empty-state";
 import type { FunnelStep } from "@/lib/types/api";
 
 interface FunnelChartProps {
@@ -19,11 +20,7 @@ export default function FunnelChart({
   overallConversion,
 }: FunnelChartProps): React.ReactElement {
   if (steps.length === 0) {
-    return (
-      <div className="flex items-center justify-center py-12 text-sm text-zinc-400 dark:text-zinc-500">
-        No funnel data to display.
-      </div>
-    );
+    return <EmptyState title="No funnel data to display." />;
   }
 
   const step1Count = steps[0]?.count ?? 1;
