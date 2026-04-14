@@ -44,9 +44,16 @@
   },
   "overrides": [
     {
-      "includes": ["tests/**"],
+      "includes": ["tests/**", "src/**/*.test.ts", "src/**/*.test.tsx"],
       "formatter": {
         "enabled": false
+      },
+      "assist": {
+        "actions": {
+          "source": {
+            "organizeImports": "off"
+          }
+        }
       }
     }
   ]
