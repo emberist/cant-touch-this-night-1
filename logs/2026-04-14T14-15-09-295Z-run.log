@@ -2056,3 +2056,266 @@ All 9 sprint contract criteria passed on independent verification:
 **No new test files were needed** — pre-written unit tests covered all 17 unit-testable criteria completely. HTTP smoke checks were run manually on port 3099. The "events survive restarts" criterion is integration-only and satisfied by the persistent SQLite file at `data/minipanel.db`. Written to `features/F6-eval-1.md`; MEMORY.md updated.
 ✓ Session 'EVAL:F6:1' complete  ($0.4910)
 ✓ Feature F6 approved after 1 sprint(s) ✅  ($2.6930)
+✓ Git commit created for F6
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  F7: Write automated tests verifying retroactive attribution, multi-device mapping, and conflict rejection
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+  ▶ PLAN — F7: Write automated tests verifying retroactive attribution, multi-device mapping, and conflict rejection
+
+→ Session : PLAN:F7  (budget: $20)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+
+  [Glob] features/F*-done
+
+  [Glob] features/F*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Glob] playwright.config.*
+
+  [Agent] 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/playwright.config.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -type f -name "*.ts" -o -name "*.js" -o -name "*.json" | head -30
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/ | grep -E "^d"
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" \) | g
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/tests -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.js" \) 2
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/index.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f3-db.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f3-db-persistence.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f2-constants.test.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit -type f -name "*.ts" | xargs grep -l "export\|import" | 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f1-barrel-exports.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f1-api-types.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f1-domain-types.ts
+
+
+Now let me check for MEMORY.md and read the existing test files to understand the exact patterns used.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.test.ts
+Now I have a complete picture. Let me check the existing feature done files to confirm all dependencies are complete.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+I now have everything I need. Let me write the plan.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F7-plan.md
+Now let me check if MEMORY.md needs an update. The existing entries already cover the DB isolation pattern and identity resolution patterns thoroughly. F7 is straightforward test-only work with no new toolchain discoveries, so no new MEMORY.md entry is needed.
+
+The plan is written to `features/F7-plan.md`. Key decisions:
+
+- **Single test file**: `tests/integration/f7-identity-resolution.test.ts` with 4 test cases matching the spec's Test 1–4 exactly
+- **Direct-logic tests** (not API-level): The identity functions accept an explicit `db` parameter, so no mocking is needed — cleaner and more reliable
+- **Established isolation pattern**: Unique temp SQLite path per test via `getDb(dbPath)`, cleanup via `closeDb` + `rmSync` in `afterEach`
+- **No source changes**: This is a test-only feature; all implementation code already exists from F4/F5/F6
+- **9 sprint contract checks**: test suite pass, file existence, 4 individual test verifications, lint, typecheck, build
+✓ Session 'PLAN:F7' complete  ($0.8849)
+
+  ▶ TEST-WRITE — F7 sprint 1: Write automated tests verifying retroactive attribution, multi-device mapping, and conflict rejection
+
+→ Session : TEST:F7:1  (budget: $10)
+
+  [Glob] **/*.{test,spec}.{ts,tsx,js}
+
+  [Glob] **/vitest.config.*
+
+  [Glob] **/jest.config.*
+
+  [Glob] tests/**/*.{test,spec}.{ts,tsx}
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f3-db-persistence.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f3-db.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+Now let me check for existing tests and the MEMORY.md file:
+
+  [Glob] tests/**/*
+
+  [Glob] MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f2-constants.test.ts
+Let me check for any identity test file that might exist in src:
+
+  [Glob] src/**/*.{test,spec}.{ts,tsx}
+
+  [Glob] features/*.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.test.ts
+Now I have all the context I need. Let me write the integration tests for F7:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f7-identity-resolution.test.ts
+Now let's run the tests to confirm they pass (since the implementation already exists):
+
+  [Bash] pnpm test 2>&1 | tail -40
+All 80 tests pass. Now let me run lint and typecheck:
+
+  [Bash] pnpm lint 2>&1 | tail -10 && pnpm typecheck 2>&1 | tail -5
+Lint passes (4 pre-existing warnings only, no errors) and typecheck passes. Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F7-tests-1.md
+Now update MEMORY.md with a note about F7:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+All done. Here's a summary of what was written:
+
+**File created:** `tests/integration/f7-identity-resolution.test.ts`
+
+The file contains 4 integration tests (all passing, 80 total tests now):
+
+1. **Retroactive attribution** — inserts 3 anonymous events for `device-A`, calls `createMapping("device-A", "user-1", db)`, asserts `retroactiveCount: 3`, verifies all 3 events are now attributed to `user-1`, inserts a 4th event and confirms total is 4, then checks `resolveUserId` returns `"user-1"`.
+
+2. **Multiple devices, same user** — inserts anonymous events for `device-A` and `device-B`, maps both to `user-Z`, asserts all 4 events are attributed to `user-Z`, and checks `getIdentityCluster("user-Z")` returns both devices.
+
+3. **Conflicting mapping rejection** — maps `device-X → user-Y`, attempts `device-X → user-OTHER`, asserts `{ status: "conflict" }`, verifies original mapping is intact and exactly 1 mapping row exists.
+
+4. **Identity resolution on read path** — maps `device-M → user-N`, verifies `resolveUserId("device-M", null)` → `"user-N"`, `resolveUserId("device-UNKNOWN", null)` → `null`, and `resolveUserId("device-M", "user-EXPLICIT")` → `"user-EXPLICIT"`.
+
+No integration gaps — all criteria are fully covered by direct function calls (no HTTP needed).
+✓ Session 'TEST:F7:1' complete  ($0.5720)
+
+  ▶ GENERATE — F7 sprint 1: Write automated tests verifying retroactive attribution, multi-device mapping, and conflict rejection
+
+→ Session : GEN:F7:1  (budget: $30)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F7-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F7-tests-1.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f7-identity-resolution.test.ts
+The test file already exists. Let me check the relevant source files and run the tests to see their current status.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+Now let me run the test suite to see the current state:
+
+  [Bash] pnpm test 2>&1 | tail -50
+
+  [Bash] pnpm lint 2>&1 && echo "LINT_EXIT_0" && pnpm typecheck 2>&1 && echo "TYPE_EXIT_0" && pnpm build 2>&1 | tail -20 && echo 
+All checks pass. Let me verify the specific F7 tests are running:
+
+  [Bash] pnpm vitest run tests/integration/f7-identity-resolution.test.ts 2>&1
+All 4 F7 tests pass. Now let me write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F7-draft-1.md
+Now let me update the features/status.md and MEMORY.md:
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+F7 Sprint 1 is complete. Here's the summary:
+
+## Results
+
+All sprint contract criteria pass:
+
+| Criterion | Result |
+|---|---|
+| `pnpm test` — 0 failures | ✅ 80 passing |
+| File `tests/integration/f7-identity-resolution.test.ts` exists | ✅ |
+| Test 1: retroactive attribution | ✅ |
+| Test 2: multiple devices same user | ✅ |
+| Test 3: conflicting mapping rejection | ✅ |
+| Test 4: identity resolution on read path | ✅ |
+| Each test has clean state (temp DB isolation) | ✅ |
+| `pnpm lint` exits 0 | ✅ (4 pre-existing warnings in route.test.ts, not errors) |
+| `pnpm typecheck` exits 0 | ✅ |
+| `pnpm build` exits 0 | ✅ |
+
+**No source changes were needed.** The identity resolution engine (`src/lib/identity.ts`) was fully implemented in F4 with `createMapping`, `resolveUserId`, and `getIdentityCluster` all accepting an explicit `db` parameter — making the F7 integration tests work out of the box with the temp-file isolation pattern. The test file was already pre-written and all 4 tests pass.
+
+Handoff written to `features/F7-draft-1.md`.
+✓ Session 'GEN:F7:1' complete  ($0.3589)
+
+  ▶ EVALUATE — F7 sprint 1: Write automated tests verifying retroactive attribution, multi-device mapping, and conflict rejection
+
+→ Session : EVAL:F7:1  (budget: $10)
+
+  [Agent] 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f7-identity-resolution.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+
+  [Bash] pnpm test 2>&1; echo "EXIT_CODE: $?"
+
+  [Bash] pnpm lint 2>&1; echo "EXIT_CODE: $?"
+
+  [Bash] pnpm typecheck 2>&1; echo "EXIT_CODE: $?"
+
+  [Bash] pnpm build 2>&1; echo "EXIT_CODE: $?"
+All 10 criteria pass. Now I'll write the eval file and update MEMORY.md.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F7-eval-1.md
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+**F7 Eval Sprint 1 — APPROVED (10/10)**
+
+All 10 sprint contract criteria passed:
+
+| Check | Result |
+|-------|--------|
+| `pnpm test` | 80/80 pass, 0 failures |
+| Test file exists | `tests/integration/f7-identity-resolution.test.ts` (232 lines) |
+| Retroactive attribution test | Pass — asserts `retroactiveCount:3`, all 3 events attributed, `resolveUserId` returns correct user |
+| Multi-device same user test | Pass — both devices mapped to user-Z, cluster length 2, 4 total attributed events |
+| Conflicting mapping rejection test | Pass — `status:"conflict"` returned, original mapping preserved, `mappingCount=1` |
+| Read-path resolution test | Pass — mapped→user, unmapped→null, explicit user takes precedence |
+| Test isolation | Pass — unique temp SQLite path per test, `closeDb` + `rmSync` in `afterEach` |
+| `pnpm lint` | exit 0 (4 pre-existing warnings in F6 file, none in F7) |
+| `pnpm typecheck` | exit 0 |
+| `pnpm build` | exit 0 |
+
+No integration or e2e tests were needed — F7 introduces no new routes or pages, and the test-writer correctly noted there were no integration gaps. Eval written to `features/F7-eval-1.md`, MEMORY.md updated.
+✓ Session 'EVAL:F7:1' complete  ($0.3807)
+✓ Feature F7 approved after 1 sprint(s) ✅  ($2.1965)

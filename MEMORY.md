@@ -34,3 +34,9 @@ The pre-written test file uses `row!.property` (non-null assertion) which trigge
 
 ## EVAL/F6 sprint 1 — all 9 criteria passed, score 10/10
 F6 is the first Route Handler; all sprint contract criteria passed on first sprint. HTTP smoke checks should use a dedicated port (e.g. 3099) to avoid conflicts with any already-running dev server. The "events survive restarts" criterion is integration-only and implicitly satisfied by the persistent SQLite path (`data/minipanel.db`).
+
+## TEST/F7 — integration tests file location and no mocking needed
+F7 tests live in `tests/integration/f7-identity-resolution.test.ts` (not `src/lib/`). All 4 spec tests call `createMapping`, `resolveUserId`, `getIdentityCluster` directly with an explicit `db` parameter — same temp-file isolation pattern from F4. No mocking needed since the library functions accept `db` explicitly. 80 total tests pass after F7 tests added.
+
+## EVAL/F7 sprint 1 — all criteria passed, score 10/10
+F7 is test-only (no source changes). All 10 sprint contract criteria passed on first sprint: 80/80 tests, lint exit 0, typecheck exit 0, build exit 0. No integration gaps and no e2e coverage needed (no new routes or pages). The 4 pre-existing Biome warnings in route.test.ts carry over from F6 and do not block lint.
