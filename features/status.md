@@ -1,5 +1,9 @@
 # Loop Lab — Status Timeline
 
+- `2026-04-14T21:17:57.935Z` **EVALUATE** — F31 sprint 1 — Extend Insights event selector to support multi-event comparison with up to 5 overlaid series
+- `2026-04-14T21:12:29.369Z` **GENERATE** — F31 sprint 1 — Extend Insights event selector to support multi-event comparison with up to 5 overlaid series
+- `2026-04-14T21:08:07.594Z` **TEST-WRITE** — F31 sprint 1 — Extend Insights event selector to support multi-event comparison with up to 5 overlaid series
+- `2026-04-14T21:05:24.418Z` **PLAN** — F31 — Extend Insights event selector to support multi-event comparison with up to 5 overlaid series
 - `2026-04-14T21:01:09.186Z` **EVALUATE** — F30 sprint 1 — Build searchable autocomplete dropdown component and apply to all event and property selectors
 - `2026-04-14T20:56:15.614Z` **GENERATE** — F30 sprint 1 — Build searchable autocomplete dropdown component and apply to all event and property selectors
 - `2026-04-14T20:50:38.894Z` **TEST-WRITE** — F30 sprint 1 — Build searchable autocomplete dropdown component and apply to all event and property selectors

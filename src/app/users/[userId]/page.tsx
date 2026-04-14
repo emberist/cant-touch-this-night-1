@@ -33,7 +33,7 @@ export default async function UserProfilePage({
         </p>
       </div>
 
-      <UserTimeline userId={userId} />
+      <UserTimeline userId={displayId} />
     </div>
   );
 }
