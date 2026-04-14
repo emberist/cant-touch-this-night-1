@@ -7729,3 +7729,458 @@ All sprint contract criteria pass. Key findings:
 The implementation is correct. The only noteworthy issue is the pre-existing typecheck failure in `f10-seed-route.test.ts` that predates this sprint — no F22 file has a type error.
 ✓ Session 'EVAL:F22:1' complete  ($0.5375)
 ✓ Feature F22 approved after 1 sprint(s) ✅  ($2.9661)
+✓ Git commit created for F22
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  F23: Build Funnels page with step builder, date range picker, analyze button, and funnel visualization
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+  ▶ PLAN — F23: Build Funnels page with step builder, date range picker, analyze button, and funnel visualization
+
+→ Session : PLAN:F23  (budget: $20)
+
+  [Agent] 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/ | head -30
+
+  [Glob] *.config.*
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -maxdepth 1 -name ".eslintrc*" -o -name "eslint.config.*" -o -name 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tsconfig.json
+
+  [Agent] 
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/features/ | head -50
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/features -name "*-done" -type f | wc -l
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Glob] **/*funnel*
+
+  [Grep] funnel
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -type f -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.j
+
+  [Agent] 
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f \( -name "*.ts" -o -name "*.tsx" \) | grep -v test | so
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/playwright.config.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src/app -type f \( -name "page.tsx" -o -name "page.ts" -o -name "ro
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/features -name "*-done.md" | sort | tail -20
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -type f -name "*.ts" -o -name "*.tsx" | head -30
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/biome.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/funnels/route.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/features -name "*-done.md" | wc -l
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/sidebar.tsx
+
+  [Glob] src/app/api/funnels/**/*.ts
+
+  [Glob] src/app/api/trends/**/*.ts
+
+  [Glob] src/lib/**/*funnel*.ts
+
+  [Glob] src/types/**/*.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/insights/trends-chart.tsx
+
+  [Glob] src/lib/**/*.ts
+
+  [Glob] src/**/*constants*.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f \( -name "*.ts" -o -name "*.tsx" \) | grep -E "(types|l
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f22-funnels-route.test.ts
+
+  [Glob] src/app/page.tsx
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f -name "*.tsx" | grep -E "(page|component)" | head -20
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/funnels/route.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type d | head -20
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/events/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/index.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/layout.tsx
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -name "package.json" -type f | head -1 | xargs cat | head -50
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/events/page.tsx
+
+  [Bash] cat /Users/riccardocaranfil/Desktop/minipanel-blank/package.json | head -60
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f \( -name "*.ts" -o -name "*.tsx" \) | grep -E "(compone
+
+  [Glob] src/app/api/**/*.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/insights/trends-chart.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+
+Now let me read the key files I need to verify details before writing the plan.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/funnels/route.ts
+Let me check the features directory and verify done sentinels.
+
+  [Glob] features/*-done*
+
+  [Glob] features/F23*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+Now I have everything I need. Let me write the plan.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F23-plan.md
+Plan written to `features/F23-plan.md`. 
+
+**Summary:**
+
+- **F23** builds the Funnels page UI on top of the existing funnel API (F22) and event names endpoint (F12)
+- **2 files**: modify `src/app/funnels/page.tsx` (replace placeholder with full UI), create `src/components/funnels/funnel-chart.tsx` (visualization component)
+- **2 implementation steps**: first the presentational funnel chart component, then the full page with step builder, date range picker, analyze button, loading/error/empty states
+- **11 sprint contract checks**: type check, build, lint, tests, file existence, imports verification, and 3 HTTP checks confirming the page renders with the expected UI elements
+- **No risks or open questions** — all dependencies are done and patterns are established
+✓ Session 'PLAN:F23' complete  ($1.0876)
+
+  ▶ TEST-WRITE — F23 sprint 1: Build Funnels page with step builder, date range picker, analyze button, and funnel visualization
+
+→ Session : TEST:F23:1  (budget: $10)
+
+  [Agent] 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Glob] **/{vitest,jest}.config.*
+
+  [Glob] **/*.{test,spec}.{ts,tsx,js,jsx}
+
+  [Glob] **/__tests__/**
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/ 2>/dev/null | head -20
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/ 2>/dev/null | head -20
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -name "*.test.ts" -o -name "*.test.tsx" -o -name "*.spec.ts" -o
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/sidebar.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/page.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.test.ts
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/ 2>/dev/null
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/ 2>/dev/null | grep -i funnel
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -path "*funnel*" -type f 2>/dev/null
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/ 2>/dev/null
+Let me read the existing funnels files and a page test to understand patterns precisely.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/funnels/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.test.tsx
+Now I have everything I need. Let me write the unit tests for F23.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.test.tsx
+
+  [Bash] mkdir -p /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/funnels
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/funnels/funnel-chart.test.tsx
+Now let me verify the tests actually fail (not error in an unexpected way) against the current placeholder:
+
+  [Bash] pnpm test --reporter=verbose 2>&1 | grep -E "(FAIL|PASS|✓|✗|×|Error|page.test|funnel-chart.test)" | head -60
+
+  [Bash] pnpm test --reporter=verbose 2>&1 | grep -E "(FAIL|page.test|funnel-chart.test|funnels/page|funnels/funnel)" | head -30
+
+  [Bash] pnpm test --reporter=verbose 2>&1 | grep -E "(FAIL|funnel-chart.test)" | head -30
+Tests fail as expected — the page tests correctly catch missing implementation details, and the funnel-chart tests fail with module-not-found (the file doesn't exist yet). Now let me write the handoff file.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F23-tests-1.md
+Done. Here's a summary of what was written:
+
+---
+
+## F23 Tests — Sprint 1
+
+### Test files created
+
+**`src/app/funnels/page.test.tsx`** — 15 tests, 3 currently passing (the placeholder already has `data-testid="page-funnels"`, exports a function, and has no result data), 12 failing until implementation:
+- File-content contracts: `"use client"`, `@/lib/types/api` imports (`FunnelRequest`/`FunnelResponse`), `@/lib/constants` imports (`FUNNEL_MIN_STEPS`/`FUNNEL_MAX_STEPS`), `FunnelChart` reference
+- Rendered markup: `data-testid="page-funnels"`, "Add Step", "Analyze", 7/30/90-day presets, ≥2 date inputs
+- Negative: no result data rendered before Analyze is clicked
+
+**`src/components/funnels/funnel-chart.test.tsx`** — 16 tests, all failing (module doesn't exist yet — expected):
+- Export: function component
+- Renders: event names, user counts, step-to-step conversion rates (e.g. "40%", "50%"), "overall" label + value
+- DOM ordering: step 1 before step 2 before step 3
+- Empty state: doesn't throw, shows no step data
+- Two-step minimum: both names and the single inter-step rate
+
+**`features/F23-tests-1.md`** — Handoff file listing all covered criteria and integration gaps (interactive behavior, live API calls, build/lint checks).
+✓ Session 'TEST:F23:1' complete  ($0.8587)
+
+  ▶ GENERATE — F23 sprint 1: Build Funnels page with step builder, date range picker, analyze button, and funnel visualization
+
+→ Session : GEN:F23:1  (budget: $30)
+
+  [Agent] 
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src/components -type d -name funnels 2>/dev/null
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/funnels/
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.test.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/funnels/funnel-chart.test.tsx
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f -name "*.tsx" -o -name "*.ts" | head -20
+
+  [Bash] tree -L 3 /Users/riccardocaranfil/Desktop/minipanel-blank/src -I 'node_modules'
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type d | head -30
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/insights/
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/insights/trends-chart.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/funnels/route.ts
+Let me read the key files before writing any code.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/funnels/funnel-chart.test.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.test.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+Now I have everything I need. Let me run the tests first to see the current failures, then implement the two files.
+
+  [Bash] pnpm test --reporter=verbose 2>&1 | tail -50
+Now I'll implement both files. Starting with `funnel-chart.tsx`:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/funnels/funnel-chart.tsx
+Now the funnels page:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.tsx
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.tsx
+Now run the tests, type-checker, and linter:
+
+  [Bash] pnpm test --reporter=verbose 2>&1 | tail -30
+All 436 tests pass. Now run the type checker and linter:
+
+  [Bash] pnpm typecheck 2>&1 && echo "TYPECHECK OK" && pnpm lint 2>&1 && echo "LINT OK"
+
+  [Bash] pnpm typecheck 2>&1 | grep -v "tests/integration/f10-seed-route" && echo "REMAINING ERRORS ABOVE (if any)"
+All typecheck errors are in the pre-existing integration test file `f10-seed-route.test.ts` — none in my files. Let me confirm this was pre-existing:
+
+  [Bash] git -C /Users/riccardocaranfil/Desktop/minipanel-blank diff --name-only HEAD 2>&1
+
+  [Bash] git -C /Users/riccardocaranfil/Desktop/minipanel-blank stash && pnpm typecheck 2>&1 | grep -c "error TS"; git -C /Users/
+The 10 typecheck errors are pre-existing (existed before my changes). Now run the linter:
+
+  [Bash] pnpm lint 2>&1
+The only lint error in my files is a formatting issue in `funnel-chart.tsx`. Let me fix it:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/funnels/funnel-chart.tsx
+
+  [Bash] pnpm lint 2>&1 | grep -E "funnel-chart|funnel/page|Found [0-9]+ error"
+
+  [Bash] pnpm lint 2>&1 | tail -10
+No errors — only 10 warnings in pre-existing files. My files are lint-clean. Final test run:
+
+  [Bash] pnpm test 2>&1 | tail -6
+Now write the handoff file:
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/features/
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F23-draft-1.md
+Sprint complete. Here's a summary of what was done:
+
+## F23 Sprint 1 — Done
+
+**436 tests passing, 0 failures** (up from 407 passing / 12 failing).
+
+### Files created/modified
+
+**`src/components/funnels/funnel-chart.tsx`** — New presentational component:
+- Accepts `steps: FunnelStep[]` and `overallConversion: number`
+- Renders horizontal bars with widths proportional to step 1's count
+- Shows step names, user counts, inter-step conversion rates (`conversionFromPrevious`)
+- "Overall conversion" summary at the bottom
+- Graceful empty state when `steps` is empty
+
+**`src/app/funnels/page.tsx`** — Replaced placeholder with full page:
+- `"use client"` directive; imports `FunnelRequest`/`FunnelResponse` from `@/lib/types/api` and `FUNNEL_MIN_STEPS`/`FUNNEL_MAX_STEPS` from `@/lib/constants`
+- Step builder: 2–5 step slots, each with event dropdown, Add Step / Remove buttons
+- Date range: preset buttons (7d/30d/90d) + custom date inputs
+- Analyze button: POSTs to `/api/funnels`, shows spinner during load, error banner on failure
+- Results: `FunnelChart` when result available, prompt when not yet analyzed
+
+**Known gap:** `pnpm typecheck` exits non-zero due to 10 pre-existing errors in `tests/integration/f10-seed-route.test.ts` — confirmed pre-existing (stash test), zero new type errors introduced.
+✓ Session 'GEN:F23:1' complete  ($1.1902)
+
+  ▶ EVALUATE — F23 sprint 1: Build Funnels page with step builder, date range picker, analyze button, and funnel visualization
+
+→ Session : EVAL:F23:1  (budget: $10)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.test.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/funnels/funnel-chart.tsx
+
+  [Glob] src/components/funnels/**
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/funnels/funnel-chart.test.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+Now let me run the test suite, linter, and typecheck to verify the sprint contract criteria.
+
+  [Bash] pnpm test --run 2>&1 | tail -30
+
+  [Bash] pnpm lint 2>&1 | tail -20
+
+  [Bash] pnpm typecheck 2>&1
+
+  [Bash] pnpm build 2>&1 | tail -30
+
+  [Bash] pnpm build 2>&1 | tail -30
+Build passes. Now let me do the HTTP check for the funnels page.
+
+  [Bash] pnpm dev &> /tmp/minipanel-dev.log & DEV_PID=$! && echo "DEV_PID=$DEV_PID" && sleep 4 && curl -s --retry 8 --retry-connr
+
+  [Bash] curl -s http://localhost:3000/funnels | grep -c 'data-testid="page-funnels"' && curl -s http://localhost:3000/funnels | 
+
+  [Bash] kill $DEV_PID 2>/dev/null; kill $(lsof -ti:3000) 2>/dev/null; true
+All HTTP checks pass. Now let me verify individual behavioral criteria by reading through the source code.
+
+  [Bash] pnpm test --run 2>&1 | grep -E '(pass|fail|Test Files|Tests)' | tail -5
+Let me check for existing integration test infrastructure.
+
+  [Bash] ls tests/ 2>/dev/null && ls tests/integration/ 2>/dev/null | head -10
+
+  [Bash] ls playwright* 2>/dev/null || echo "no playwright"; cat package.json | grep -E '(playwright|cypress|test)' | head -20
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/f21-insights-chart-type.spec.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/playwright.config.ts
+Playwright is available. Now I'll write e2e tests for the F23 integration gaps, following the pattern from f21.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/f23-funnels.spec.ts
+Now let me run the Playwright tests to verify they work. I need to start the dev server first.
+
+  [Bash] pnpm dev &> /tmp/minipanel-dev-pw.log & DEV_PID=$! && echo "DEV_PID=$DEV_PID" && sleep 5 && curl -s --retry 10 --retry-c
+
+  [Bash] pnpm exec playwright test tests/f23-funnels.spec.ts --project=chromium 2>&1 | tail -40
+All 14 Playwright tests pass. Kill the dev server and write the eval file.
+
+  [Bash] kill $DEV_PID 2>/dev/null; kill $(lsof -ti:3000) 2>/dev/null; true
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F23-eval-1.md
+## F23 Eval — Sprint 1 Results
+
+**Score: 9/10 — APPROVED**
+
+### What I did
+
+**Step 1 — Tests**
+- Confirmed all 29 pre-written unit tests pass (436 total, 0 failures)
+- Wrote `tests/f23-funnels.spec.ts` — 14 Playwright e2e tests covering every integration gap from the tests file: HTTP checks, Add Step / Remove step interactivity, dropdown population from API, Analyze flow producing funnel results, date range presets, and disabled-button state
+- All 14 Playwright tests pass
+
+**Step 2 — Sprint contract verification**
+
+| Criterion | Result |
+|-----------|--------|
+| Test suite (vitest) | ✅ 436 pass, 0 fail |
+| Lint | ✅ 0 errors |
+| Typecheck | ❌ pre-existing (10 errors in `f10-seed-route.test.ts`, 0 new) |
+| Build | ✅ exit 0 |
+| File existence + exports | ✅ both files confirmed |
+| `"use client"`, imports, constants | ✅ all present |
+| HTTP checks (3) | ✅ all pass |
+| Step builder (add/remove/limits) | ✅ Playwright verified |
+| Event dropdowns populated | ✅ Playwright verified |
+| Analyze → funnel results rendered | ✅ Playwright verified |
+| Date range controls | ✅ Playwright verified |
+| Funnel bar visualization (drop-off) | ✅ code verified |
+| Overall conversion displayed | ✅ Playwright verified |
+
+The only deduction is for the typecheck non-zero exit, which is pre-existing (not introduced by this sprint) and confirmed by both the generator's self-eval and independent reproduction.
+✓ Session 'EVAL:F23:1' complete  ($0.7094)
+✓ Feature F23 approved after 1 sprint(s) ✅  ($3.8459)
