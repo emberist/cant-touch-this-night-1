@@ -534,3 +534,248 @@ All sprint contract criteria verified independently:
 No integration or e2e tests needed — F1 introduces no routes or pages. Eval written to `features/F1-eval-2.md`.
 ✓ Session 'EVAL:F1:2' complete  ($0.4595)
 ✓ Feature F1 approved after 2 sprint(s) ✅  ($4.1295)
+✓ Git commit created for F1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  F2: Define shared constants for pagination limits, date range presets, funnel step bounds, and breakdown top-N
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+  ▶ PLAN — F2: Define shared constants for pagination limits, date range presets, funnel step bounds, and breakdown top-N
+
+→ Session : PLAN:F2  (budget: $20)
+
+
+Let me start by understanding the project toolchain and the current state of the codebase.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+
+  [Glob] features/F*-done
+No `F*-done` sentinel files found. Let me check the current source structure and what F1 produced.
+
+  [Glob] src/**/*.ts
+
+  [Glob] tsconfig.json
+
+  [Glob] playwright.config.*
+
+  [Glob] biome.json*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/index.ts
+Now let me check the existing toolchain configuration.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tsconfig.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/biome.json
+I now have the full picture. The constants file already exists from F1. Let me check what package manager is used.
+
+  [Glob] pnpm-lock.yaml
+
+  [Glob] yarn.lock
+
+  [Glob] package-lock.json
+Good — pnpm is the package manager. Now I have everything I need. Let me write the plan.
+
+The key observation: F1 already created `src/lib/constants.ts` with all the shared constants the spec requires. F2 needs to verify completeness and ensure these constants are properly typed and importable by downstream features.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F2-plan.md
+Plan written to `features/F2-plan.md`.
+
+**Summary:** F1 already created `src/lib/constants.ts` with all seven constants the spec requires (page sizes, date range default/presets, funnel step bounds, breakdown top-N). F2 is a verification-only task — no code changes needed. The sprint contract includes file checks for all seven exports plus type check, lint, and build gates.
+✓ Session 'PLAN:F2' complete  ($0.4313)
+
+  ▶ TEST-WRITE — F2 sprint 1: Define shared constants for pagination limits, date range presets, funnel step bounds, and breakdown top-N
+
+→ Session : TEST:F2:1  (budget: $10)
+
+  [Bash] cat /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Glob] **/*.test.{ts,tsx,js}
+
+  [Glob] **/*.spec.{ts,tsx,js}
+
+  [Glob] **/__tests__/**/*.{ts,tsx,js}
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/example.spec.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Glob] playwright.config.*
+
+  [Glob] tsconfig*.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/playwright.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tsconfig.json
+Now I have all the info I need. The project has:
+- `@playwright/test` only (no Vitest/Jest unit framework)
+- Test convention: `tests/*.spec.ts`
+- Constants already exist in `src/lib/constants.ts` from F1
+
+I'll write unit tests using `@playwright/test` without browser fixtures (pure Node.js mode — Playwright runs fixture-free tests directly in Node), then create the handoff file.
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/tests/
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/features/
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F1-tests-1.md
+Let me look at the existing F1 unit test files to follow the exact same pattern:
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f1-constants.ts
+
+  [Glob] vitest.config.*
+
+  [Bash] cat /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+Now I have everything I need. The project has:
+- Vitest configured (`vitest.config.ts`) with `@` alias → `src/`
+- F1 already created compile-time type assertions in `tests/unit/f1-constants.ts` covering most F2 type-level criteria
+- F2 needs **runtime value assertions** (exact values: 50, 500, 10, sensible relationships, etc.) that TypeScript alone can't enforce
+
+I'll write a Vitest `.test.ts` file for F2's runtime checks, then the handoff file.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f2-constants.test.ts
+Now verify the tests pass with the existing implementation:
+
+  [Bash] pnpm vitest run tests/unit/f2-constants.test.ts 2>&1
+All 12 tests pass. Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F2-tests-1.md
+Done. Here's what was written:
+
+**`tests/unit/f2-constants.test.ts`** — 12 Vitest runtime tests across 4 `describe` groups:
+- **pagination** — `DEFAULT_PAGE_SIZE === 50`, `MAX_PAGE_SIZE === 500`, `DEFAULT_PAGE_SIZE < MAX_PAGE_SIZE`
+- **date range** — `DEFAULT_DATE_RANGE_DAYS === 30`, `DATE_RANGE_PRESETS` contains 7/30/90, preset tuple includes the default value
+- **funnel step limits** — `FUNNEL_MIN_STEPS === 2`, `FUNNEL_MAX_STEPS === 5`, min < max
+- **breakdown** — `BREAKDOWN_TOP_N === 10`
+
+All 12 pass immediately against the existing `src/lib/constants.ts` (implemented by F1).
+
+**`features/F2-tests-1.md`** — handoff file documenting:
+- The two-tier testing approach (Vitest runtime + TypeScript compile-time)
+- Full sprint contract coverage table including which criteria are already covered by F1's `f1-constants.ts`
+- Integration gaps: `pnpm typecheck`, `pnpm lint`, `pnpm build` are toolchain checks, not unit-testable
+✓ Session 'TEST:F2:1' complete  ($0.6121)
+
+  ▶ GENERATE — F2 sprint 1: Define shared constants for pagination limits, date range presets, funnel step bounds, and breakdown top-N
+
+→ Session : GEN:F2:1  (budget: $30)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F2-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F2-tests-1.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f2-constants.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+Now let me run the tests to see the current state:
+
+  [Bash] pnpm vitest run tests/unit/f2-constants.test.ts 2>&1
+All 12 tests pass. Now let me run the full sprint contract checks:
+
+  [Bash] pnpm typecheck 2>&1
+
+  [Bash] pnpm lint 2>&1
+
+  [Bash] pnpm build 2>&1
+All checks pass. Now let me write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F2-draft-1.md
+F2 Sprint 1 is complete. Here's the summary:
+
+**All 13 sprint contract criteria pass with no code changes needed.**
+
+The constants in `src/lib/constants.ts` were already fully defined by F1:
+- `DEFAULT_PAGE_SIZE = 50`
+- `MAX_PAGE_SIZE = 500`
+- `DEFAULT_DATE_RANGE_DAYS = 30`
+- `FUNNEL_MIN_STEPS = 2`
+- `FUNNEL_MAX_STEPS = 5`
+- `BREAKDOWN_TOP_N = 10`
+- `DATE_RANGE_PRESETS = [7, 30, 90] as const`
+
+Results:
+- **12/12 Vitest tests passing** (`pnpm vitest run tests/unit/f2-constants.test.ts`)
+- **`pnpm typecheck`** — exits 0, no type errors
+- **`pnpm lint`** — exits 0, 25 files checked clean
+- **`pnpm build`** — exits 0, Next.js build succeeded
+
+Handoff written to `features/F2-draft-1.md`.
+✓ Session 'GEN:F2:1' complete  ($0.2815)
+
+  ▶ EVALUATE — F2 sprint 1: Define shared constants for pagination limits, date range presets, funnel step bounds, and breakdown top-N
+
+→ Session : EVAL:F2:1  (budget: $10)
+Let me start by reading the relevant files to understand the current state.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F2-tests-1.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F2-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F2-draft-1.md
+Now let me read the actual source files to verify independently.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f2-constants.test.ts
+Now let me check the F1 test file, vitest config, and package.json scripts.
+
+  [Glob] tests/unit/f1-constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+Let me read the F1 test file and check for Playwright config.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f1-constants.ts
+
+  [Glob] playwright.config*
+Now let me run all the toolchain checks independently.
+
+  [Bash] pnpm vitest run tests/unit/f2-constants.test.ts 2>&1
+
+  [Bash] pnpm typecheck 2>&1
+
+  [Bash] pnpm lint 2>&1
+
+  [Bash] pnpm build 2>&1
+Let me also check the tsconfig to confirm path alias setup and look at the status file.
+
+  [Bash] cat /Users/riccardocaranfil/Desktop/minipanel-blank/tsconfig.json 2>&1
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+All checks verified independently. Now I'll write the eval file.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F2-eval-1.md
+**F2 Eval Sprint 1 — complete.**
+
+All 11 sprint contract criteria verified independently:
+
+| Check | Result |
+|-------|--------|
+| All 7 constant file checks | ✅ |
+| Vitest suite (12 tests) | ✅ 0 failures |
+| `pnpm typecheck` | ✅ exit 0 |
+| `pnpm lint` | ✅ exit 0, 25 files |
+| `pnpm build` | ✅ exit 0, Next.js 16.2.3 |
+
+**Score: 10/10. Verdict: APPROVED.**
+
+No new tests were needed — the integration gaps were toolchain checks run directly. E2e tests were skipped as warranted (constants-only feature, no new pages or routes).
+✓ Session 'EVAL:F2:1' complete  ($0.3681)
+✓ Feature F2 approved after 1 sprint(s) ✅  ($1.6930)
