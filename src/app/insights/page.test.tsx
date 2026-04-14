@@ -1,5 +1,5 @@
 /**
- * Unit tests for src/app/insights/page.tsx (F15 — Insights page).
+ * Unit tests for src/app/insights/page.tsx (F15 + F18 — Insights page).
  *
  * Tests verify the structural shape of the page component in its initial
  * render state (no event selected, no data fetched).  react-dom/server's
@@ -20,6 +20,14 @@
  *   - Initial render exposes date-range preset buttons (7, 30, 90 day values)
  *   - Initial render includes custom date inputs (start / end)
  *   - data-testid="page-insights" is present (regression guard for pages.test.tsx)
+ *
+ * F18 sprint contract criteria covered:
+ *   - File contains "sum", "average", "min", "max" measure values
+ *   - File contains /api/events/properties fetch call
+ *   - File contains selectedProperty state variable
+ *   - Initial render exposes all 6 measure options: Total Events, Unique Users, Sum, Average, Min, Max
+ *   - Regression: "Total Events" and "Unique Users" still present
+ *   - Property dropdown is NOT rendered in initial state (no numeric measure active)
  */
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -147,5 +155,103 @@ describe("InsightsPage custom date inputs", () => {
     // Count occurrences of type="date" input elements
     const dateInputMatches = html.match(/type="date"/g) ?? [];
     expect(dateInputMatches.length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// F18 — Numeric measure options present in source file (file content checks)
+// ---------------------------------------------------------------------------
+
+describe("F18 — InsightsPage source file contracts", () => {
+  const content = readFileSync(resolve(__dirname, "page.tsx"), "utf-8");
+
+  it('source file contains "sum" measure value', () => {
+    // MEASURE_OPTIONS must include an entry with value: "sum"
+    expect(content).toContain('"sum"');
+  });
+
+  it('source file contains "average" measure value', () => {
+    expect(content).toContain('"average"');
+  });
+
+  it('source file contains "min" measure value', () => {
+    expect(content).toContain('"min"');
+  });
+
+  it('source file contains "max" measure value', () => {
+    expect(content).toContain('"max"');
+  });
+
+  it("source file fetches /api/events/properties for property metadata", () => {
+    expect(content).toContain("/api/events/properties");
+  });
+
+  it("source file declares a selectedProperty state variable", () => {
+    // Matches: const [selectedProperty, ...] or useState<...>(...) assigned to selectedProperty
+    expect(content).toMatch(/selectedProperty/);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// F18 — All 6 measure labels rendered in initial HTML
+// ---------------------------------------------------------------------------
+
+describe("F18 — InsightsPage numeric measure labels", () => {
+  it('renders a "Sum" measure option', () => {
+    const html = renderPage();
+    // Match "Sum" as a standalone word (not part of "Summary" etc.)
+    expect(html).toMatch(/\bSum\b/);
+  });
+
+  it('renders an "Average" measure option', () => {
+    const html = renderPage();
+    expect(html).toMatch(/\bAverage\b/);
+  });
+
+  it('renders a "Min" measure option', () => {
+    const html = renderPage();
+    expect(html).toMatch(/\bMin\b/);
+  });
+
+  it('renders a "Max" measure option', () => {
+    const html = renderPage();
+    expect(html).toMatch(/\bMax\b/);
+  });
+
+  // Regression: existing measures must still be present
+  it('still renders "Total Events" measure option (regression)', () => {
+    const html = renderPage();
+    expect(html).toContain("Total Events");
+  });
+
+  it('still renders "Unique Users" measure option (regression)', () => {
+    const html = renderPage();
+    expect(html).toContain("Unique Users");
+  });
+});
+
+// ---------------------------------------------------------------------------
+// F18 — Property dropdown is NOT rendered in the initial state
+// (measure defaults to "total_events", which is not a numeric measure)
+// ---------------------------------------------------------------------------
+
+describe("F18 — Property dropdown hidden in initial state", () => {
+  it("does NOT render a property selector before a numeric measure is selected", () => {
+    const html = renderPage();
+    // The property selector is only shown when a numeric measure (sum/average/min/max)
+    // is active. In the initial state (measure = "total_events") it must be absent.
+    // Check that neither "Select a property" nor a data-testid for the property select
+    // appears in the initial render.
+    expect(html.toLowerCase()).not.toContain("select a property");
+  });
+
+  it("does NOT render a property label in the initial state", () => {
+    // The label for the property control (e.g. "Property") should only appear
+    // when a numeric measure is selected.
+    const html = renderPage();
+    // We avoid asserting on a generic word like "property" since it may appear
+    // elsewhere; instead verify the specific property-selector control element
+    // (identified by the placeholder option text) is absent.
+    expect(html).not.toContain("Select a property");
   });
 });

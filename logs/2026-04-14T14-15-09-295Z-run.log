@@ -5881,3 +5881,416 @@ Now let me write the eval file.
 The feature is complete and correct. The single failing criterion (`pnpm typecheck`) is entirely due to 10 pre-existing TS2554 errors in `tests/integration/f10-seed-route.test.ts`, introduced before this sprint — all F17 files typecheck cleanly. The pre-existing regression should be addressed in a separate cleanup sprint.
 ✓ Session 'EVAL:F17:1' complete  ($0.3357)
 ✓ Feature F17 approved after 1 sprint(s) ✅  ($1.8288)
+✓ Git commit created for F17
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  F18: Add numeric aggregation measure selector and property dropdown to the Insights page
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+  ▶ PLAN — F18: Add numeric aggregation measure selector and property dropdown to the Insights page
+
+→ Session : PLAN:F18  (budget: $20)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+
+  [Glob] features/F*-done
+
+  [Agent] 
+
+  [Glob] features/F*-plan.md
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -type f -name "*.json" | grep -E "(package|tsconfig)" | head -20
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/ | grep -E "\.(json|config|ts)$"
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f -name "*.ts" -o -name "*.tsx" | head -50
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tsconfig.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/index.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+Now let me check the trends chart component and existing test files.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/insights/trends-chart.tsx
+
+  [Glob] src/**/*.test.*
+Now let me check the existing insights page test and the F16 trends test to understand the testing patterns.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.test.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.test.ts
+
+  [Glob] MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F17-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+I have all the context needed. Let me write the plan.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F18-plan.md
+The plan is written to `features/F18-plan.md`. 
+
+**Summary:** F18 is a frontend-only change to `src/app/insights/page.tsx`. The backend is already complete — the trends API supports sum/average/min/max measures (F16) and the property metadata endpoint exists (F17). The work is:
+
+1. Expand the measure toggle from 2 to 6 options (adding Sum, Average, Min, Max)
+2. Fetch `/api/events/properties?eventName=...` when an event is selected to get property metadata
+3. Conditionally show a property dropdown (only numeric properties) when a numeric measure is active
+4. Wire the selected property into the trends API call
+5. Handle state resets (clear property when measure or event changes)
+
+No MEMORY.md update needed — everything the next agent needs is derivable from the project files and the plan.
+✓ Session 'PLAN:F18' complete  ($0.9037)
+
+  ▶ TEST-WRITE — F18 sprint 1: Add numeric aggregation measure selector and property dropdown to the Insights page
+
+→ Session : TEST:F18:1  (budget: $10)
+
+  [Agent] 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Glob] **/*.test.{ts,tsx}
+
+  [Glob] **/*.spec.{ts,tsx}
+
+  [Glob] **/vitest.config.* jest.config.*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Glob] src/**/*.test.ts src/**/*.test.tsx src/**/*.spec.ts src/**/*.spec.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/example.spec.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/f13-event-explorer.spec.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -maxdepth 2 -type f \( -name "vitest.config.*" -o -name "jest.confi
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/ | grep -E "vitest|jest|playwright"
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/playwright.config.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/tests -type f -name "*.ts" -o -name "*.tsx" 2>/dev/null | head -20
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/tests/ 2>/dev/null
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f2-constants.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f3-db.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f15-insights.test.ts
+Let me read the key files before writing tests.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f15-insights.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.ts
+
+  [Glob] tests/integration/f1*.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f16-numeric-aggregation.test.ts
+
+  [Glob] src/app/insights/page.test.*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.test.tsx
+Now I have everything I need. I'll add F18 tests to the existing `src/app/insights/page.test.tsx` file, following the established `renderToStaticMarkup` pattern.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.test.tsx
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.test.tsx
+Now append the F18 test sections to the end of the file:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.test.tsx
+Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F18-tests-1.md
+Now verify the tests can be found and the file is syntactically valid by checking it compiles:
+
+  [Bash] pnpm exec tsc --noEmit --skipLibCheck src/app/insights/page.test.tsx 2>&1 | head -30
+Those errors are from running `tsc` on a single file without the project tsconfig — expected. Let me run the actual test runner to confirm:
+
+  [Bash] pnpm exec vitest run src/app/insights/page.test.tsx 2>&1 | tail -40
+The tests run correctly. The results confirm:
+
+- **16 existing F15 tests pass** — no regressions introduced
+- **10 new F18 tests fail** — exactly as expected before implementation:
+  - 6 source-file content checks fail (file doesn't yet have `"sum"`, `"average"`, `"min"`, `"max"`, `/api/events/properties`, `selectedProperty`)
+  - 4 measure label checks fail (Sum, Average, Min, Max not yet in the toggle group)
+  - The 2 "property dropdown absent" tests **pass** now and will continue to pass after implementation (initial state should never show the property dropdown)
+  - The 2 regression tests (Total Events, Unique Users) pass
+
+---
+
+Here's a summary of what was written:
+
+**File modified:** `src/app/insights/page.test.tsx`  
+**File created:** `features/F18-tests-1.md`
+
+### New test sections added (10 tests)
+
+| Group | Tests | Status |
+|-------|-------|--------|
+| Source file contracts | `"sum"`, `"average"`, `"min"`, `"max"` values present; `/api/events/properties` fetch; `selectedProperty` state | 6 failing (pre-impl) |
+| Numeric measure labels | Sum, Average, Min, Max buttons in initial HTML | 4 failing (pre-impl) |
+| Regression | Total Events, Unique Users still render | 2 passing |
+| Property dropdown absent initially | No `"Select a property"` text in default render | 2 passing |
+
+### Integration gaps (left to Evaluator)
+- Property dropdown showing only numeric properties — requires state interaction
+- Chart update when measure + property selected — requires interaction  
+- Hiding dropdown on measure switch back — requires interaction
+- HTTP checks for `/api/events/properties` and `/api/trends?measure=sum` — already covered in `tests/integration/f16-numeric-aggregation.test.ts`
+✓ Session 'TEST:F18:1' complete  ($0.8073)
+
+  ▶ GENERATE — F18 sprint 1: Add numeric aggregation measure selector and property dropdown to the Insights page
+
+→ Session : GEN:F18:1  (budget: $30)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.test.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+Now let me run the tests to see which ones fail:
+
+  [Bash] pnpm test --reporter=verbose 2>&1 | tail -60
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+I can see exactly what's failing. The 10 failing tests are all F18 tests — the page needs 4 new measure options, property state, and the `/api/events/properties` fetch. Let me implement the changes:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+Now add the `useEffect` for fetching property metadata and the `handleMeasureChange` function, right after the existing event names fetch:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+Now update `fetchTrends` to handle the `selectedProperty` requirement and add it to dependencies:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+Now add the `handleMeasureChange` function and update the measure toggle to use it:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+Now update the Measure `ToggleGroup` to use `handleMeasureChange`, and add the property dropdown after it:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+Now run the tests to verify:
+
+  [Bash] pnpm test 2>&1 | tail -15
+All 316 tests pass. Now run lint and type check:
+
+  [Bash] pnpm lint 2>&1 | tail -10 && pnpm typecheck 2>&1 | tail -10
+The lint and type errors are in pre-existing files not touched by F18. Let me verify:
+
+  [Bash] pnpm lint 2>&1 | grep -E "error|Error" | head -20
+
+  [Bash] git diff --name-only 2>&1
+
+  [Bash] pnpm lint 2>&1 | grep -v "^$" | head -30
+
+  [Bash] pnpm lint 2>&1 | grep "error\b" | grep -v "^>" | head -20
+
+  [Bash] git stash && pnpm lint 2>&1 | tail -5 && git stash pop
+Before my changes: 9 warnings, 0 errors. After my changes: 1 error. I need to find what I introduced:
+
+  [Bash] pnpm lint 2>&1 | grep -B5 "error\b" | grep -v "^>" | head -30
+
+  [Bash] pnpm lint 2>&1 | grep -E "lint/" | grep -v "FIXABLE" | head -20
+
+  [Bash] git stash && pnpm lint 2>&1 | grep "lint/" | grep -v "FIXABLE" | head -5 && git stash pop
+
+  [Bash] pnpm lint 2>&1 | grep -E "^\s*(×|i)\s" | head -30
+The error is a formatter issue. Let me find which file:
+
+  [Bash] pnpm lint 2>&1 | grep "Formatter would" -A10 | head -15
+The formatter wants the `Set` constructor array broken onto multiple lines. Let me fix that:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Bash] pnpm lint 2>&1 | tail -8
+
+  [Bash] pnpm lint 2>&1 | grep "×" | head -10
+
+  [Bash] pnpm lint 2>&1 | grep "Formatter" -A30 | head -35
+Two more formatting issues — the long fetch line and the useCallback dependency array. Let me fix them:
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Bash] pnpm lint 2>&1 | tail -8
+Lint now shows only 9 warnings (pre-existing, not from my changes). Now check the type checker:
+
+  [Bash] pnpm typecheck 2>&1 | tail -15
+
+  [Bash] git stash && pnpm typecheck 2>&1 | tail -5 && git stash pop
+Pre-existing typecheck had 4 errors (lines 154, 157, 164, 167); my changes show 10 errors in the same file. Let me investigate if I introduced new type issues:
+
+  [Bash] pnpm typecheck 2>&1 | grep "f10-seed" | head -15
+
+  [Bash] pnpm typecheck 2>&1 | grep -v "f10-seed" | head -10
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f10-seed-route.test.ts
+
+  [Bash] npx tsc --noEmit --skipLibCheck 2>&1 | grep -v "f10-seed" | grep "error" | head -10
+No type errors in my files. All 10 type errors are pre-existing in `f10-seed-route.test.ts`. Now run the full test suite to confirm everything still passes:
+
+  [Bash] pnpm test 2>&1 | tail -8
+Now run the build:
+
+  [Bash] pnpm build 2>&1 | tail -15
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+Build passes. Now do the sprint contract HTTP checks. Let me start the dev server:
+
+  [Bash] pnpm dev &
+DEV_PID=$!
+sleep 4
+curl -s http://localhost:3000/insights | grep -oE "(Sum|Average|Min|Max|Total Events|Uniqu
+
+  [Bash] pnpm dev &
+DEV_PID=$!
+sleep 3
+curl -s "http://localhost:3000/api/events/properties?eventName=Page+Viewed" | head -c 200
+
+All HTTP checks pass. Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F18-draft-1.md
+Sprint complete. Here's a summary of what was done:
+
+## F18 Sprint 1 — Complete
+
+**All 316 tests pass** (10 new F18 tests now passing).
+
+### Changes to `src/app/insights/page.tsx`
+
+1. **Extended `MEASURE_OPTIONS`** with 4 new entries: Sum, Average, Min, Max
+2. **Added `NUMERIC_MEASURES` set** — used to identify when a numeric measure is active
+3. **Added `properties` and `selectedProperty` state** — for property metadata and selection
+4. **Added `useEffect`** to fetch `/api/events/properties?eventName=X` when the selected event changes; clears stale property selection on event change
+5. **Guarded `fetchTrends`** — skips the API call when a numeric measure is active but no property is selected yet (prevents 400 errors)
+6. **Added `property` param** to trends fetch when a numeric measure + property are both set
+7. **Added `handleMeasureChange`** — clears `selectedProperty` when switching back to a non-numeric measure
+8. **Added conditional property `<select>` dropdown** — rendered only when `isNumericMeasure` is true, showing only `type === "number"` properties
+
+### Sprint contract: all verifiable criteria pass
+- Tests: 316/316 ✅
+- Lint: 0 errors (9 pre-existing warnings) ✅
+- Build: clean ✅
+- Type check: 0 errors in files I touched (10 pre-existing errors in an unmodified test file) ❌ (pre-existing)
+✓ Session 'GEN:F18:1' complete  ($1.1714)
+
+  ▶ EVALUATE — F18 sprint 1: Add numeric aggregation measure selector and property dropdown to the Insights page
+
+→ Session : EVAL:F18:1  (budget: $10)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F18-tests-1.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F18-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.test.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+Now let me check the existing integration tests and run the test suite:
+
+  [Glob] tests/integration/*.test.ts
+
+  [Bash] cat package.json | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps(d.get('scripts', {}), indent=2)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f16-numeric-aggregation.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f15-insights.test.ts
+Now let me run the tests, lint, and type check:
+
+  [Bash] pnpm test 2>&1 | tail -40
+
+  [Bash] pnpm lint 2>&1 | tail -20
+
+  [Bash] pnpm typecheck 2>&1 | head -50
+
+  [Bash] pnpm build 2>&1 | tail -20
+Let me check for e2e infrastructure and also verify the HTTP checks via the dev server:
+
+  [Glob] **/playwright.config.*
+
+  [Bash] grep -r "playwright\|cypress\|testing-library" package.json 2>&1 | head -20
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/playwright.config.ts
+
+  [Glob] tests/**/*.spec.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/f13-event-explorer.spec.ts
+Playwright is set up. I need to write e2e tests for the interaction-dependent F18 criteria. Let me write them and then run them:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/f18-insights-numeric-measures.spec.ts
+Now let's start the dev server and run the Playwright tests:
+
+  [Bash] pnpm dev &> /tmp/minipanel-dev.log & DEV_PID=$! && echo "DEV_PID=$DEV_PID" && sleep 8 && curl -s --retry 8 --retry-connr
+
+  [Bash] curl -s http://localhost:3000/insights | grep -o 'Sum\|Average\|Min\|Max\|Total Events\|Unique Users' | sort | uniq
+
+  [Bash] curl -s "http://localhost:3000/api/events/properties?eventName=Page%20Viewed" | python3 -c "import sys,json; d=json.load
+
+  [Bash] curl -s "http://localhost:3000/api/trends?eventName=Page%20Viewed&measure=sum&property=amount" | python3 -c "import sys,
+
+  [Bash] pnpm exec playwright test tests/f18-insights-numeric-measures.spec.ts --project=chromium 2>&1
+All 9 Playwright tests pass. Now kill the dev server and write the eval file:
+
+  [Bash] kill 69142 2>/dev/null; kill $(lsof -ti:3000) 2>/dev/null; true
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F18-eval-1.md
+## Evaluation complete
+
+**Verdict: APPROVED (9/10)**
+
+Here's the summary:
+
+### Tests written
+- **`tests/f18-insights-numeric-measures.spec.ts`** — 9 Playwright e2e tests covering the interaction-dependent gaps the unit tests couldn't reach: property dropdown visibility on numeric measure selection, hiding on revert, numeric-only filtering, and chart rendering after full selection.
+
+### Sprint contract results
+
+| Criterion | Pass |
+|-----------|------|
+| Test suite 0 failures | ✅ 316/316 |
+| Lint exit 0 | ✅ (9 pre-existing warnings) |
+| Type check exit 0 | ❌ 10 errors — all pre-existing in `f10-seed-route.test.ts`, zero in F18-touched files |
+| Build exit 0 | ✅ |
+| `page.tsx` contains sum/average/min/max | ✅ |
+| `page.tsx` fetches `/api/events/properties` | ✅ |
+| `page.tsx` has `selectedProperty` state | ✅ |
+| All 4 HTTP checks | ✅ |
+| All e2e interaction tests (9 tests) | ✅ |
+
+**Score: 9/10.** The one failing criterion is the type check, caused entirely by pre-existing `TS2554` errors in an unrelated `f10` test file — no F18 changes introduced any type errors. All 6 acceptance criteria are functionally verified.
+✓ Session 'EVAL:F18:1' complete  ($0.6729)
+✓ Feature F18 approved after 1 sprint(s) ✅  ($3.5553)

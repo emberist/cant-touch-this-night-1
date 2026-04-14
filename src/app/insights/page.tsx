@@ -7,6 +7,8 @@ import TrendsChart, {
 import { DATE_RANGE_PRESETS, DEFAULT_DATE_RANGE_DAYS } from "@/lib/constants";
 import type {
   EventNamesResponse,
+  PropertyMeta,
+  PropertyMetaResponse,
   TrendsGranularity,
   TrendsMeasure,
   TrendsResponse,
@@ -77,7 +79,18 @@ function ControlLabel({
 const MEASURE_OPTIONS: { label: string; value: TrendsMeasure }[] = [
   { label: "Total Events", value: "total_events" },
   { label: "Unique Users", value: "unique_users" },
+  { label: "Sum", value: "sum" },
+  { label: "Average", value: "average" },
+  { label: "Min", value: "min" },
+  { label: "Max", value: "max" },
 ];
+
+const NUMERIC_MEASURES = new Set<TrendsMeasure>([
+  "sum",
+  "average",
+  "min",
+  "max",
+]);
 
 const GRANULARITY_OPTIONS: { label: string; value: TrendsGranularity }[] = [
   { label: "Daily", value: "daily" },
@@ -103,6 +116,8 @@ export default function InsightsPage(): React.ReactElement {
     DEFAULT_DATE_RANGE_DAYS,
   );
   const [chartType, setChartType] = useState<ChartType>("line");
+  const [properties, setProperties] = useState<PropertyMeta[]>([]);
+  const [selectedProperty, setSelectedProperty] = useState<string>("");
   const [series, setSeries] = useState<TrendsSeries[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -117,8 +132,33 @@ export default function InsightsPage(): React.ReactElement {
       });
   }, []);
 
+  // Fetch property metadata when selected event changes
+  useEffect(() => {
+    if (!selectedEvent) {
+      setProperties([]);
+      setSelectedProperty("");
+      return;
+    }
+    fetch(
+      `/api/events/properties?eventName=${encodeURIComponent(selectedEvent)}`,
+    )
+      .then((res) => res.json() as Promise<PropertyMetaResponse>)
+      .then((data) => {
+        setProperties(data.properties);
+        setSelectedProperty(""); // Clear stale selection when event changes
+      })
+      .catch(() => {
+        setProperties([]);
+      });
+  }, [selectedEvent]);
+
+  const isNumericMeasure = NUMERIC_MEASURES.has(measure);
+
   const fetchTrends = useCallback(() => {
     if (!selectedEvent) return;
+    // Numeric measures require a property — skip fetch until one is chosen
+    if (isNumericMeasure && !selectedProperty) return;
+
     setLoading(true);
     setError(null);
 
@@ -130,6 +170,10 @@ export default function InsightsPage(): React.ReactElement {
       endDate,
     });
 
+    if (isNumericMeasure && selectedProperty) {
+      params.set("property", selectedProperty);
+    }
+
     fetch(`/api/trends?${params.toString()}`)
       .then((res) => res.json() as Promise<TrendsResponse>)
       .then((data) => setSeries(data.series))
@@ -139,12 +183,27 @@ export default function InsightsPage(): React.ReactElement {
         ),
       )
       .finally(() => setLoading(false));
-  }, [selectedEvent, measure, granularity, startDate, endDate]);
+  }, [
+    selectedEvent,
+    measure,
+    granularity,
+    startDate,
+    endDate,
+    isNumericMeasure,
+    selectedProperty,
+  ]);
 
   // Re-fetch when any control changes
   useEffect(() => {
     fetchTrends();
   }, [fetchTrends]);
+
+  function handleMeasureChange(v: TrendsMeasure): void {
+    setMeasure(v);
+    if (!NUMERIC_MEASURES.has(v)) {
+      setSelectedProperty("");
+    }
+  }
 
   function applyPreset(days: number): void {
     setActivePreset(days);
@@ -202,9 +261,30 @@ export default function InsightsPage(): React.ReactElement {
             <ToggleGroup
               options={MEASURE_OPTIONS}
               value={measure}
-              onChange={setMeasure}
+              onChange={handleMeasureChange}
             />
           </div>
+
+          {/* Property selector — only shown for numeric measures */}
+          {isNumericMeasure && (
+            <div className="flex flex-col gap-1.5 min-w-[180px]">
+              <ControlLabel>Property</ControlLabel>
+              <select
+                value={selectedProperty}
+                onChange={(e) => setSelectedProperty(e.target.value)}
+                className="text-sm border border-zinc-200 dark:border-zinc-700 rounded-md px-3 py-1.5 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-500 min-w-[180px]"
+              >
+                <option value="">Select a property...</option>
+                {properties
+                  .filter((p) => p.type === "number")
+                  .map((p) => (
+                    <option key={p.key} value={p.key}>
+                      {p.key}
+                    </option>
+                  ))}
+              </select>
+            </div>
+          )}
 
           {/* Granularity */}
           <div className="flex flex-col gap-1.5">

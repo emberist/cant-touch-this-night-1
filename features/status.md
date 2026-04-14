@@ -1,5 +1,9 @@
 # Loop Lab — Status Timeline
 
+- `2026-04-14T17:37:37.243Z` **EVALUATE** — F18 sprint 1 — Add numeric aggregation measure selector and property dropdown to the Insights page
+- `2026-04-14T17:34:01.372Z` **GENERATE** — F18 sprint 1 — Add numeric aggregation measure selector and property dropdown to the Insights page
+- `2026-04-14T17:31:14.737Z` **TEST-WRITE** — F18 sprint 1 — Add numeric aggregation measure selector and property dropdown to the Insights page
+- `2026-04-14T17:29:10.122Z` **PLAN** — F18 — Add numeric aggregation measure selector and property dropdown to the Insights page
 - `2026-04-14T17:27:50.526Z` **EVALUATE** — F17 sprint 1 — Create GET /api/events/properties endpoint returning property keys with detected string/number types
 - `2026-04-14T17:26:09.292Z` **GENERATE** — F17 sprint 1 — Create GET /api/events/properties endpoint returning property keys with detected string/number types
 - `2026-04-14T17:24:08.542Z` **TEST-WRITE** — F17 sprint 1 — Create GET /api/events/properties endpoint returning property keys with detected string/number types
