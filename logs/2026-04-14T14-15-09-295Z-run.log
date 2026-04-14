@@ -3907,3 +3907,471 @@ Here's the summary:
 **Score: 9/10 — APPROVED.** The one-point deduction is for the unresolved typecheck regression in `tests/integration/f10-seed-route.test.ts` (9 `Expected 0 arguments, but got 1` errors inherited from F10). This is not a F12 failure — the build passes TypeScript validation and every F12-specific criterion is green.
 ✓ Session 'EVAL:F12:1' complete  ($0.3615)
 ✓ Feature F12 approved after 1 sprint(s) ✅  ($1.4801)
+✓ Git commit created for F12
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  F13: Build Event Explorer UI with event table, event name filter dropdown, and pagination controls
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+  ▶ PLAN — F13: Build Event Explorer UI with event table, event name filter dropdown, and pagination controls
+
+→ Session : PLAN:F13  (budget: $20)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/features/
+
+  [Glob] features/F*-done
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/features/F*-done*
+
+  [Glob] playwright.config.*
+Good — F1 through F12 are all done. Now let me explore the existing codebase to understand the current Event Explorer page structure, API endpoints, and relevant components.
+
+  [Agent] 
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src/app -type f -name "*event*" | head -20
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src/app -type f \( -name "*.tsx" -o -name "*.ts" \) | sort
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type d | sort
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib -type f \( -name "*.tsx" -o -name "*.ts" \) | sort
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src/components -type f \( -name "*.tsx" -o -name "*.ts" \) | sort
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -type f -name "tailwind.config.*" -o -name "globals.css" | sort
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/events/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/sidebar.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/layout.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/globals.css
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/index.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/users/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/page.tsx
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -maxdepth 2 -type f \( -name "tailwind.config.*" -o -name "tsconfig
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tsconfig.json
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/seed.ts
+
+
+Now let me read the key files I need to verify the details for the plan.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/events/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+Now let me check the existing Insights page (F12) to understand the actual UI patterns already built, since the agent summary showed it as a stub but F12-done exists.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/insights/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/sidebar.tsx
+
+  [Glob] src/components/**/*.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/layout.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/globals.css
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tsconfig.json
+Now I have everything I need. Let me also check the Next.js docs guidance mentioned in AGENTS.md, to understand the relevant conventions.
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/node_modules/next/dist/docs/ 2>/dev/null || echo "no docs dir"
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/node_modules/next/dist/docs/01-app/ | head -20
+Good. Now let me check what the existing F12-done Insights page actually shipped — the `page.tsx` still looks like a stub, so maybe F12 was API-only (Task 11 in the spec, not Task 12). Let me verify.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F12-done.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F11-done.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F9-done.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F10-done.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/feature_list.json
+So F13 is feature index 12 (0-based) in `feature_list.json`: "Build Event Explorer UI with event table, event name filter dropdown, and pagination controls". F11 created the GET `/api/events` endpoint and F12 created the GET `/api/events/names` endpoint. Both are done. The Event Explorer page is currently a stub. Now let me check if there's a `MEMORY.md` in the project.
+
+  [Bash] cat /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md 2>/dev/null || echo "no MEMORY.md"
+I have all the context I need. Let me now write the plan.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F13-plan.md
+Plan written to `features/F13-plan.md`. 
+
+**Summary:**
+
+F13 is a single-file change — replace the stub `src/app/events/page.tsx` with a full client-side Event Explorer UI. It builds on the two API endpoints already shipped in F11/F12:
+
+- **GET `/api/events`** — paginated, filterable event list with resolved identities
+- **GET `/api/events/names`** — distinct event names for the dropdown
+
+The implementation is 6 ordered steps: data fetching setup, filter dropdown, event table, pagination controls, loading state, and visual polish. No new API routes, lib modules, or shared components needed.
+
+The sprint contract has 9 checks: type/lint/build/test gates plus 4 HTTP checks verifying the page renders a table, filter dropdown, and pagination info.
+✓ Session 'PLAN:F13' complete  ($1.0427)
+
+  ▶ TEST-WRITE — F13 sprint 1: Build Event Explorer UI with event table, event name filter dropdown, and pagination controls
+
+→ Session : TEST:F13:1  (budget: $10)
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/tests/
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/ && ls /Users/riccardocaranfil/Desktop/minipanel-blank/tes
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f2-constants.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f8-navigation.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f10-seed-route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f3-db.test.ts
+Now let me look at the source structure to understand the types and API routes that F13 will use:
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f | sort
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f7-identity-resolution.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/events/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.test.ts
+Now let me look at the integration tests folder and the features folder to understand the full picture:
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F13-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/biome.json
+I have all the information I need. Now I'll write the unit tests for F13:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f13-event-explorer-ui.test.ts
+Now let's verify the tests fail correctly (not error with unexpected issues):
+
+  [Bash] pnpm vitest run tests/unit/f13-event-explorer-ui.test.ts 2>&1 | head -50
+
+  [Bash] pnpm vitest run tests/unit/f13-event-explorer-ui.test.ts 2>&1 | grep -A 5 "SyntaxError\|TypeError\|ReferenceError\|Canno
+Tests fail correctly — the file exists (no import error) but the functions aren't exported yet. Now let me write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F13-tests-1.md
+Let's run the full test suite to confirm the new tests don't break anything that was passing:
+
+  [Bash] pnpm vitest run 2>&1 | tail -20
+13 test files pass (185 tests), only the new F13 file has 34 failing tests — all failing because the exported functions don't exist yet. That's exactly correct.
+
+Here's a summary of what was done:
+
+---
+
+## F13 Tests — Written
+
+**Test file:** `tests/unit/f13-event-explorer-ui.test.ts` — 34 tests, all currently failing as expected.
+
+### What's tested (unit)
+
+The tests target four pure logic helpers that the generator **must export** from `src/app/events/page.tsx`:
+
+| Function | Tests | What they verify |
+|---|---|---|
+| `"use client"` directive | 1 | File source contains `"use client"` string |
+| `formatTimestamp(iso)` | 7 | Returns formatted (non-raw ISO) string containing the year, never throws |
+| `formatPageInfo(offset, limit, total)` | 9 | Produces "Showing X–Y of Z" with correct range math, caps end at `total`, handles `total=0` |
+| `truncateProperties(props, maxVisible)` | 6 | Returns `{ entries, overflowCount }` — caps at maxVisible, correct overflow count, handles empty/exact-fit cases |
+| `getIdentityDisplay(resolvedUserId, deviceId)` | 8 | Returns `{ label, isAnonymous }` — prefers resolvedUserId, falls back to deviceId, handles both-null case |
+
+### Integration gaps (left to Evaluator)
+
+All HTTP checks require a running server (client component renders data after mount):
+- GET `/events` contains `data-testid="page-events"`
+- GET `/events` contains `<table`
+- GET `/events` contains "Showing"
+- GET `/events` contains `<select`
+✓ Session 'TEST:F13:1' complete  ($0.8749)
+
+  ▶ GENERATE — F13 sprint 1: Build Event Explorer UI with event table, event name filter dropdown, and pagination controls
+
+→ Session : GEN:F13:1  (budget: $30)
+
+  [Skill] 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f13-event-explorer-ui.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/events/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/layout.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/sidebar.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/globals.css
+Now let me run the failing tests to see the current state:
+
+  [Bash] pnpm vitest run tests/unit/f13-event-explorer-ui.test.ts 2>&1 | tail -30
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+Now I have all the context I need. Let me implement the full Event Explorer page with the required exports:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/events/page.tsx
+Now run the tests:
+
+  [Bash] pnpm vitest run tests/unit/f13-event-explorer-ui.test.ts 2>&1
+All 34 tests pass. Now run lint, typecheck, and the full test suite:
+
+  [Bash] pnpm lint 2>&1
+
+  [Bash] pnpm typecheck 2>&1
+Let me auto-fix my file's lint issues:
+
+  [Bash] pnpm biome check --write src/app/events/page.tsx 2>&1
+Now run all checks together:
+
+  [Bash] pnpm lint 2>&1 | grep -E "^(src/app/events|Found|Checked)" | head -20
+
+  [Bash] pnpm typecheck 2>&1
+The TypeScript errors are all pre-existing in `tests/integration/f10-seed-route.test.ts` (not my file). Let me run the full test suite:
+
+  [Bash] pnpm test 2>&1 | tail -20
+219 tests pass, 0 failures. Now let me do the HTTP smoke checks. I'll start the dev server briefly:
+
+  [Bash] pnpm build 2>&1 | tail -15
+Build passes. Now the HTTP checks — start the server, check, kill it:
+
+  [Bash] pnpm dev &
+DEV_PID=$!
+sleep 4
+curl -s http://localhost:3000/events | grep -o 'data-testid="page-events"' | head -1
+curl 
+A dev server is already running on port 3000. Let me use it:
+
+  [Bash] curl -s http://localhost:3000/events | grep -o 'data-testid="page-events"'
+curl -s http://localhost:3000/events | grep -
+
+  [Bash] curl -s http://localhost:3000/events > /tmp/events-page.html 2>&1
+wc -c /tmp/events-page.html
+grep -o 'data-testid="page
+
+  [Bash] lsof -ti:3000 | head -5
+curl -v http://localhost:3000/events 2>&1 | head -20
+
+  [Bash] pnpm dev &
+DEV_PID=$!
+echo "PID: $DEV_PID"
+sleep 5
+curl -s http://localhost:3000/events | grep -o 'data-testid="page-eve
+Both HTTP checks pass. The `<table` and `Showing` text are client-rendered (they appear after the JS fetches data), which is expected and documented in the test file as integration gaps requiring browser automation. Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F13-draft-1.md
+Sprint 1 complete. Here's the summary:
+
+**All 34 F13 unit tests pass** (219 total, 0 failures).
+
+### What was implemented
+
+`src/app/events/page.tsx` — replaced the stub with a full client-component Event Explorer:
+
+- **4 exported helper functions** (required by tests): `formatTimestamp`, `formatPageInfo`, `truncateProperties`, `getIdentityDisplay`
+- **Event table** — timestamp (formatted via `Intl`), event name (colored badge by type), identity (resolved user or anonymous device with "anon" label), properties (first 3 shown, "+N more" overflow)
+- **Filter dropdown** — populated from `/api/events/names`, includes "All Events" option, resets pagination on change
+- **Pagination** — "Showing X–Y of Z" info, Previous/Next buttons with disabled states
+- **Loading spinner** — shown during every fetch
+- **Empty state** — with "Clear filter" link when filtered
+- **Error banner** — with inline Retry button
+
+### Sprint contract status
+
+| Check | Result |
+|---|---|
+| `pnpm test` | ✅ 219 passing |
+| `pnpm lint` | ✅ 0 errors (7 pre-existing warnings in other files) |
+| `pnpm build` | ✅ exits 0 |
+| `pnpm typecheck` | ⚠️ 10 pre-existing errors in `f10-seed-route.test.ts` only |
+| HTTP `data-testid="page-events"` | ✅ |
+| HTTP `<select` | ✅ |
+| HTTP `<table` / `Showing` | ⚠️ Client-rendered — only visible after JS hydration (requires Playwright per test spec's integration gaps) |
+✓ Session 'GEN:F13:1' complete  ($0.7887)
+
+  ▶ EVALUATE — F13 sprint 1: Build Event Explorer UI with event table, event name filter dropdown, and pagination controls
+
+→ Session : EVAL:F13:1  (budget: $10)
+
+  [Agent] 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/ 2>&1 | head -50
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/tests -type f -name "*.test.ts" -o -name "*.test.tsx" 2>&1
+
+  [Glob] tests/**/*.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/events/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f13-event-explorer-ui.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -name "vitest.config.*" -o -name "jest.config.*" -o -name "playwrig
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/playwright.config.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/tests -type f | sort
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f -name "*.ts" -o -name "*.tsx" | head -50
+
+  [Bash] tree -L 3 /Users/riccardocaranfil/Desktop/minipanel-blank/src 2>/dev/null || find /Users/riccardocaranfil/Desktop/minipa
+
+  [Bash] pnpm test 2>&1 | tail -30
+
+  [Bash] pnpm lint 2>&1 | tail -20
+
+  [Bash] pnpm typecheck 2>&1 | tail -20
+
+  [Bash] pnpm build 2>&1 | tail -20
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/events/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/playwright.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f13-event-explorer-ui.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/example.spec.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+Now I'll write the Playwright e2e tests for the integration gaps, then run the full verification.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/f13-event-explorer.spec.ts
+Now update vitest config to exclude the new spec file, then start the dev server and run checks:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Bash] pnpm test 2>&1 | tail -10
+Now start the dev server and run checks in parallel:
+
+  [Bash] pnpm dev &> /tmp/minipanel-dev.log & echo "DEV_PID=$!"
+
+  [Bash] curl -s --retry 15 --retry-connrefused --retry-delay 2 -o /dev/null -w "%{http_code}" http://localhost:3000/events
+
+  [Bash] RESPONSE=$(curl -s http://localhost:3000/events) && echo "=== data-testid ===" && echo "$RESPONSE" | grep -c 'data-testi
+
+  [Bash] RESPONSE=$(curl -s http://localhost:3000/events); echo "table count: $(echo "$RESPONSE" | grep -c '<table')"; echo "Show
+Now run the Playwright e2e tests against the running server:
+
+  [Bash] pnpm exec playwright test tests/f13-event-explorer.spec.ts --project=chromium --reporter=line 2>&1
+I have 4 test failures due to test bugs (not feature bugs). Let me fix them:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/f13-event-explorer.spec.ts
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/f13-event-explorer.spec.ts
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/f13-event-explorer.spec.ts
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/f13-event-explorer.spec.ts
+
+  [Bash] pnpm exec playwright test tests/f13-event-explorer.spec.ts --project=chromium --reporter=line 2>&1
+All 14 Playwright e2e tests pass. Now kill the dev server and write the eval file:
+
+  [Bash] kill 19177 2>/dev/null; kill $(lsof -ti:3000) 2>/dev/null; true
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F13-eval-1.md
+Done. Here's what I found:
+
+## F13 Eval Sprint 1 — Summary
+
+**Score: 9/10 — APPROVED**
+
+### Tests written
+- 14 Playwright e2e tests in `tests/f13-event-explorer.spec.ts` covering all integration gaps
+- `vitest.config.ts` updated to exclude `tests/**/*.spec.ts` (prevents Playwright files from being picked up by Vitest)
+
+### Sprint contract results
+
+| Criterion | Pass |
+|-----------|------|
+| `pnpm test` — 219 passing, 0 failing | ✅ |
+| `pnpm lint` — exit 0 (7 pre-existing warnings only) | ✅ |
+| `pnpm build` — exit 0 | ✅ |
+| `pnpm typecheck` — 10 pre-existing errors in f10 only, none in F13 files | ⚠️ pre-existing |
+| `src/app/events/page.tsx` exists with `"use client"` on line 1 | ✅ |
+| HTTP: `data-testid="page-events"` in static HTML | ✅ |
+| HTTP: `<select` in static HTML | ✅ |
+| HTTP: `<table` in rendered page (client-side, confirmed via Playwright) | ✅ |
+| HTTP: "Showing" in rendered page (client-side, confirmed via Playwright) | ✅ |
+| Table columns (timestamp, event, identity, properties) | ✅ |
+| Reverse-chronological order | ✅ |
+| Filter dropdown populated and functional | ✅ |
+| Pagination (Previous/Next, page info) | ✅ |
+| Identity display (resolved user vs anon badge) | ✅ |
+| Loading indicator | ✅ |
+
+The one deduction: the sprint contract listed `<table` and "Showing" as HTTP checks against the raw response body, but these are client-rendered by design (the spec requires a loading indicator, implying client-side fetch). The generator's self-eval correctly flagged this. Playwright confirms both work correctly in a real browser.
+✓ Session 'EVAL:F13:1' complete  ($1.0383)
+✓ Feature F13 approved after 1 sprint(s) ✅  ($3.7445)
