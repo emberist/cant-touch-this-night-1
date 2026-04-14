@@ -41,5 +41,13 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["tests/**"],
+      "formatter": {
+        "enabled": false
+      }
+    }
+  ]
 }

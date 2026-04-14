@@ -40,6 +40,9 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# local SQLite database
+/data
+
 # Playwright
 node_modules/
 /test-results/
