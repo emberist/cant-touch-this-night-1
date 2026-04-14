@@ -3357,3 +3357,331 @@ All 8 integration tests pass. Now let me run the full test suite one final time 
 `tests/integration/f10-seed-route.test.ts` — 8 tests covering all "Integration gaps" from the test-writer's handoff: route export, HTTP 200 + `success: true`, response body counts (≥10k events, ≥50 users, ≥35 mappings), HTTP-layer idempotency. All 8 pass.
 ✓ Session 'EVAL:F10:1' complete  ($0.8532)
 ✓ Feature F10 approved after 1 sprint(s) ✅  ($3.0658)
+✓ Git commit created for F10
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  F11: Create GET /api/events endpoint with reverse-chronological ordering, event name filter, and pagination
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+  ▶ PLAN — F11: Create GET /api/events endpoint with reverse-chronological ordering, event name filter, and pagination
+
+→ Session : PLAN:F11  (budget: $20)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+
+  [Glob] features/F*-done
+
+  [Agent] 
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -type f -name "*.ts" -o -name "*.tsx" -o -name "*.json" | head -50
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f -name "*.ts" -o -name "*.tsx" | sort
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/index.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/seed/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tsconfig.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/playwright.config.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/tests -type f | head -20
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/seed.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/layout.tsx
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+Let me verify a few key files to ensure exact accuracy in the plan.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.test.ts
+Now let me check for any existing distinct event names endpoint and the seed route.
+
+  [Glob] src/app/api/**/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+I now have everything I need. Let me write the plan.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F11-plan.md
+Plan written to `features/F11-plan.md`. Here's a summary:
+
+**F11 — Event Explorer API (GET /api/events)**
+
+**What it does:** Adds a `GET` handler to the existing events route for querying events with reverse-chronological ordering, event name filtering, pagination (limit/offset with defaults from constants), and identity resolution on read. Also creates a `/api/events/names` endpoint returning distinct event names.
+
+**Files touched:**
+- **MODIFY** `src/app/api/events/route.ts` — add `GET` export alongside existing `POST`
+- **CREATE** `src/app/api/events/names/route.ts` — distinct event names endpoint
+- **MODIFY** `src/app/api/events/route.test.ts` — add GET tests
+- **CREATE** `src/app/api/events/names/route.test.ts` — names endpoint tests
+
+**4 implementation steps**, each independently runnable. The sprint contract has 12 verifiable checks covering tests, lint, typecheck, build, file existence, and 6 HTTP checks.
+
+No risks or open questions — all type contracts, constants, and dependencies are already in place.
+✓ Session 'PLAN:F11' complete  ($0.9153)
+
+  ▶ TEST-WRITE — F11 sprint 1: Create GET /api/events endpoint with reverse-chronological ordering, event name filter, and pagination
+
+→ Session : TEST:F11:1  (budget: $10)
+
+  [Glob] **/*.test.ts
+
+  [Glob] **/vitest.config.*
+
+  [Glob] **/jest.config.*
+
+  [Glob] src/**/*.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.test.ts
+Now let me look at the relevant types and constants to understand the contracts:
+
+  [Glob] src/lib/**/*.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F11-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+Now I have all the context I need. Let me write the tests:
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+Now I have everything needed. I'll write the tests — first modifying the existing route test file, then creating the names route test file:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.test.ts
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.test.ts
+Now create the names route test file:
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.test.ts
+Now let me verify the tests fail as expected (i.e., the imports error because the implementation doesn't exist yet):
+
+  [Bash] pnpm test 2>&1 | tail -50
+Good — 18 new tests fail as expected (`GET is not a function`), all 162 pre-existing tests still pass. Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F11-tests-1.md
+Done. Here's a summary of what was written:
+
+## Tests written for F11
+
+**Modified:** `src/app/api/events/route.test.ts`
+- Added `GET` to the import from `./route`
+- Added `describe("GET /api/events", ...)` with **18 tests** covering:
+  - Reverse chronological ordering (timestamps asserted by position)
+  - `resolvedUserId` on each event — `null` for anonymous, mapped user from identity table, or explicit `userId`
+  - `eventName` filter — only matching events returned
+  - Pagination: `limit` respected, `offset` produces a different page, offset beyond total returns empty
+  - `total` count — correct without filter, with filter, and independent of `limit`
+  - Properties returned as parsed objects (not raw JSON strings)
+  - Default page size (`DEFAULT_PAGE_SIZE`) enforced when no `limit` given
+  - `limit` clamped to `MAX_PAGE_SIZE`
+  - Response shape: `events` array + numeric `total` + all camelCase fields present
+
+**Created:** `src/app/api/events/names/route.test.ts`
+- **5 tests** covering the `/api/events/names` endpoint: empty array on empty DB, alphabetical ordering, deduplication, response shape
+
+**Created:** `features/F11-tests-1.md` — handoff file listing all covered criteria and integration gaps.
+
+All 18 new tests currently fail with `TypeError: GET is not a function` (expected — no implementation yet), and all 162 pre-existing tests continue to pass.
+✓ Session 'TEST:F11:1' complete  ($0.7208)
+
+  ▶ GENERATE — F11 sprint 1: Create GET /api/events endpoint with reverse-chronological ordering, event name filter, and pagination
+
+→ Session : GEN:F11:1  (budget: $30)
+
+  [Glob] src/**/*.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F11-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.test.ts
+Now let me read the type definitions, constants, and identity module:
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+Now let me check the domain types and run the current test suite to see failures:
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Bash] pnpm test 2>&1 | tail -50
+18 tests failing — all because `GET` is not exported yet. Let me implement step 1: add the `GET` handler to the events route.
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+Now add the `GET` handler at the end of the file:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+Now create the names route:
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.ts
+Now run the tests:
+
+  [Bash] pnpm test 2>&1 | tail -20
+All 185 tests pass. Now run lint and typecheck:
+
+  [Bash] pnpm lint 2>&1 && pnpm typecheck 2>&1
+The lint issues in test files are pre-existing (can't modify). Let me fix the issues in my route.ts — import ordering and formatting:
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+  [Bash] pnpm lint 2>&1 | grep -E "^(src/app/api/events/route\.ts|src/app/api/events/names/route\.ts|Found)" 
+No errors in my files — only pre-existing warnings in test/seed files. Let me verify with typecheck and build:
+
+  [Bash] pnpm typecheck 2>&1 && echo "TYPECHECK OK"
+
+  [Bash] git -C /Users/riccardocaranfil/Desktop/minipanel-blank diff HEAD -- tests/integration/f10-seed-route.test.ts 2>&1 | head
+
+  [Bash] git -C /Users/riccardocaranfil/Desktop/minipanel-blank stash && pnpm typecheck 2>&1 | tail -5; git -C /Users/riccardocar
+Pre-existing typecheck failures confirmed (same errors existed before my changes). Let me run the build:
+
+  [Bash] pnpm build 2>&1 | tail -15
+Build passes, and both `/api/events` and `/api/events/names` are registered. Run the full test suite one final time to confirm:
+
+  [Bash] pnpm test 2>&1 | tail -8
+All green. Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F11-draft-1.md
+Sprint complete. Here's the summary:
+
+## F11 Sprint 1 — Done
+
+**Files changed:**
+
+- `src/app/api/events/route.ts` — added `GET` handler with:
+  - Reverse-chronological ordering (`ORDER BY timestamp DESC`)
+  - Optional `eventName` filter
+  - `limit`/`offset` pagination (defaults to `DEFAULT_PAGE_SIZE`, clamped to `MAX_PAGE_SIZE`)
+  - `total` count via parallel `COUNT(*)` query
+  - Identity resolution applied per-event via `resolveUserId()`
+  - Properties deserialized from stored JSON strings back to objects
+
+- `src/app/api/events/names/route.ts` — created; `GET` handler returning `SELECT DISTINCT event_name ORDER BY event_name ASC`
+
+**Results:**
+- Tests: **185/185 passing** (was 167/185 before)
+- Lint: **0 errors** (7 pre-existing warnings in test/seed files I can't touch)
+- Build: **exits 0**, both routes registered
+- Typecheck: pre-existing failures in `tests/integration/f10-seed-route.test.ts` — existed before this sprint, none introduced by my changes
+✓ Session 'GEN:F11:1' complete  ($0.7441)
+
+  ▶ EVALUATE — F11 sprint 1: Create GET /api/events endpoint with reverse-chronological ordering, event name filter, and pagination
+
+→ Session : EVAL:F11:1  (budget: $10)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F11-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F11-tests-1.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F11-draft-1.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.ts
+
+  [Glob] src/app/api/events/names/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.test.ts
+Now let me run the test suite, linter, type check, and build to verify each sprint contract criterion.
+
+  [Bash] pnpm test 2>&1 | tail -50
+
+  [Bash] pnpm lint 2>&1 | tail -20
+
+  [Bash] pnpm typecheck 2>&1 | tail -30
+
+  [Bash] pnpm build 2>&1 | tail -30
+Now let me run the HTTP checks. I'll start the dev server, run the checks, then kill it.
+
+  [Bash] PORT=3099 pnpm dev --port 3099 &
+DEV_PID=$!
+echo "DEV_PID=$DEV_PID"
+
+# Wait for server to be ready
+for i in $(seq 1 20);
+Now let me verify the file exports and check for any integration test opportunities.
+
+  [Bash] grep -n "^export async function" src/app/api/events/route.ts src/app/api/events/names/route.ts
+
+  [Bash] ls tests/integration/ 2>/dev/null && cat tests/integration/f10-seed-route.test.ts | head -20
+All HTTP checks verified. Let me write the eval file.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F11-eval-1.md
+**F11 Eval Sprint 1 — Summary**
+
+**Score: 9/10 — APPROVED**
+
+| Criterion | Pass |
+|-----------|------|
+| Test suite 0 failures (`pnpm test`) | ✅ 185/185 |
+| Linter exits 0 (`pnpm lint`) | ✅ 0 errors, 7 pre-existing warnings |
+| Type check exits 0 (`pnpm typecheck`) | ❌ 10 pre-existing errors in `f10-seed-route.test.ts`, none in sprint files |
+| Build exits 0 (`pnpm build`) | ✅ Both routes appear as dynamic |
+| `route.ts` exports `GET` and `POST` | ✅ Verified at lines 13, 68 |
+| `names/route.ts` exists and exports `GET` | ✅ |
+| HTTP: `/api/events` returns `{events, total}` | ✅ `total: 10453` |
+| HTTP: `?eventName=Page%20Viewed` filters correctly | ✅ |
+| HTTP: `?limit=2&offset=0` returns ≤2 events | ✅ |
+| HTTP: `/api/events/names` returns `{names: string[]}` | ✅ 6 event types |
+| Every event has `resolvedUserId` (string or null) | ✅ |
+| Every event has `properties` as object | ✅ |
+
+The only failing criterion is the pre-existing typecheck failure in `tests/integration/f10-seed-route.test.ts` — not introduced by this sprint. Implementation is correct and complete. No integration tests were needed (pure API feature, no e2e infrastructure exists).
+✓ Session 'EVAL:F11:1' complete  ($0.4467)
+✓ Feature F11 approved after 1 sprint(s) ✅  ($2.8270)

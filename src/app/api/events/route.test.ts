@@ -28,7 +28,7 @@ vi.mock("@/lib/db", () => ({
 import { getDb } from "@/lib/db";
 // The route does not exist yet — this import will fail until the generator
 // implements src/app/api/events/route.ts.  That is expected.
-import { POST } from "./route";
+import { GET, POST } from "./route";
 
 // ---------------------------------------------------------------------------
 // Schema SQL — mirrors src/lib/db.ts initSchema so we can seed a real DB
@@ -366,7 +366,7 @@ describe("POST /api/events", () => {
     expect(body).toHaveProperty("error");
   });
 
-  // -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
   // 12. Each event gets a unique id
   // -------------------------------------------------------------------------
   it("generates a unique id for each event", async () => {
@@ -377,5 +377,348 @@ describe("POST /api/events", () => {
     const { id: id2 } = await res2.json() as { id: string };
 
     expect(id1).not.toBe(id2);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// GET /api/events suite
+// ---------------------------------------------------------------------------
+
+/** Build a GET Request with optional URL query parameters. */
+function makeGetRequest(params: Record<string, string | number> = {}): Request {
+  const url = new URL("http://localhost:3000/api/events");
+  for (const [k, v] of Object.entries(params)) {
+    url.searchParams.set(k, String(v));
+  }
+  return new Request(url.toString(), { method: "GET" });
+}
+
+/** Insert a raw event row directly (used for GET test setup without going through POST). */
+function insertEventRow(
+  db: Database.Database,
+  opts: {
+    id: string;
+    eventName: string;
+    deviceId?: string | null;
+    userId?: string | null;
+    properties?: Record<string, unknown>;
+    timestamp: string;
+  },
+): void {
+  db.prepare(
+    `INSERT INTO events (id, event_name, device_id, user_id, properties, timestamp)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+  ).run(
+    opts.id,
+    opts.eventName,
+    opts.deviceId ?? null,
+    opts.userId ?? null,
+    JSON.stringify(opts.properties ?? {}),
+    opts.timestamp,
+  );
+}
+
+describe("GET /api/events", () => {
+  let dbPath: string;
+  let db: Database.Database;
+
+  beforeEach(() => {
+    dbPath = uniqueDbPath();
+    db = new Database(dbPath);
+    db.pragma("journal_mode = WAL");
+    db.exec(SCHEMA_SQL);
+    vi.mocked(getDb).mockReturnValue(db);
+  });
+
+  afterEach(() => {
+    try { db.close(); } catch { /* ignore */ }
+    try { rmSync(dbPath, { force: true }); } catch { /* ignore */ }
+    vi.clearAllMocks();
+  });
+
+  // -------------------------------------------------------------------------
+  // 1. Events returned in reverse chronological order
+  // -------------------------------------------------------------------------
+  it("returns events in reverse chronological order (newest first)", async () => {
+    insertEventRow(db, { id: "e1", eventName: "Page Viewed", timestamp: "2026-01-01T10:00:00.000Z", deviceId: "dev-1" });
+    insertEventRow(db, { id: "e2", eventName: "Page Viewed", timestamp: "2026-01-03T10:00:00.000Z", deviceId: "dev-2" });
+    insertEventRow(db, { id: "e3", eventName: "Page Viewed", timestamp: "2026-01-02T10:00:00.000Z", deviceId: "dev-3" });
+
+    const res = await GET(makeGetRequest());
+    expect(res.status).toBe(200);
+    const body = await res.json() as { events: Array<{ id: string; timestamp: string }>; total: number };
+
+    const ids = body.events.map((e) => e.id);
+    // e2 (Jan 3) → e3 (Jan 2) → e1 (Jan 1)
+    expect(ids.indexOf("e2")).toBeLessThan(ids.indexOf("e3"));
+    expect(ids.indexOf("e3")).toBeLessThan(ids.indexOf("e1"));
+  });
+
+  // -------------------------------------------------------------------------
+  // 2. Each event includes resolvedUserId field
+  // -------------------------------------------------------------------------
+  it("includes a resolvedUserId of null for an anonymous event with no mapping", async () => {
+    insertEventRow(db, { id: "e1", eventName: "Page Viewed", timestamp: "2026-01-01T10:00:00.000Z", deviceId: "dev-anon" });
+
+    const res = await GET(makeGetRequest());
+    const body = await res.json() as { events: Array<{ id: string; resolvedUserId: unknown }> };
+
+    const event = body.events.find((e) => e.id === "e1");
+    expect(event).toBeDefined();
+    expect(Object.prototype.hasOwnProperty.call(event, "resolvedUserId")).toBe(true);
+    expect(event?.resolvedUserId).toBeNull();
+  });
+
+  it("includes resolvedUserId populated from the identity mapping for a mapped device", async () => {
+    insertEventRow(db, { id: "e1", eventName: "Page Viewed", timestamp: "2026-01-01T10:00:00.000Z", deviceId: "dev-mapped" });
+    // Seed an identity mapping directly
+    db.prepare(
+      "INSERT INTO identity_mappings (device_id, user_id, created_at) VALUES (?, ?, ?)",
+    ).run("dev-mapped", "user-identified", new Date().toISOString());
+
+    const res = await GET(makeGetRequest());
+    const body = await res.json() as { events: Array<{ id: string; resolvedUserId: string | null }> };
+
+    const event = body.events.find((e) => e.id === "e1");
+    expect(event?.resolvedUserId).toBe("user-identified");
+  });
+
+  it("includes the explicit userId as resolvedUserId when the event carries a user identity", async () => {
+    insertEventRow(db, { id: "e1", eventName: "Signup Completed", timestamp: "2026-01-01T10:00:00.000Z", userId: "user-explicit" });
+
+    const res = await GET(makeGetRequest());
+    const body = await res.json() as { events: Array<{ id: string; resolvedUserId: string | null }> };
+
+    const event = body.events.find((e) => e.id === "e1");
+    expect(event?.resolvedUserId).toBe("user-explicit");
+  });
+
+  // -------------------------------------------------------------------------
+  // 3. Filtering by eventName
+  // -------------------------------------------------------------------------
+  it("returns only events matching the provided eventName filter", async () => {
+    insertEventRow(db, { id: "e1", eventName: "Page Viewed", timestamp: "2026-01-01T10:00:00.000Z", deviceId: "dev-1" });
+    insertEventRow(db, { id: "e2", eventName: "Button Clicked", timestamp: "2026-01-02T10:00:00.000Z", deviceId: "dev-2" });
+    insertEventRow(db, { id: "e3", eventName: "Page Viewed", timestamp: "2026-01-03T10:00:00.000Z", deviceId: "dev-3" });
+
+    const res = await GET(makeGetRequest({ eventName: "Page Viewed" }));
+    const body = await res.json() as { events: Array<{ eventName: string }>; total: number };
+
+    expect(body.events.every((e) => e.eventName === "Page Viewed")).toBe(true);
+    // e2 must not be present
+    expect(body.events).toHaveLength(2);
+  });
+
+  it("returns all events when no eventName filter is provided", async () => {
+    insertEventRow(db, { id: "e1", eventName: "Page Viewed", timestamp: "2026-01-01T10:00:00.000Z", deviceId: "dev-1" });
+    insertEventRow(db, { id: "e2", eventName: "Button Clicked", timestamp: "2026-01-02T10:00:00.000Z", deviceId: "dev-2" });
+
+    const res = await GET(makeGetRequest());
+    const body = await res.json() as { events: Array<{ id: string }>; total: number };
+
+    expect(body.events).toHaveLength(2);
+    expect(body.total).toBe(2);
+  });
+
+  // -------------------------------------------------------------------------
+  // 4. Pagination — limit and offset
+  // -------------------------------------------------------------------------
+  it("returns only limit events when limit param is provided", async () => {
+    for (let i = 1; i <= 5; i++) {
+      insertEventRow(db, { id: `e${i}`, eventName: "Page Viewed", timestamp: `2026-01-0${i}T10:00:00.000Z`, deviceId: `dev-${i}` });
+    }
+
+    const res = await GET(makeGetRequest({ limit: 2, offset: 0 }));
+    const body = await res.json() as { events: unknown[]; total: number };
+
+    expect(body.events).toHaveLength(2);
+    expect(body.total).toBe(5);
+  });
+
+  it("returns a different page when offset is applied", async () => {
+    for (let i = 1; i <= 5; i++) {
+      // Use timestamps that differ by hour to guarantee order
+      insertEventRow(db, { id: `e${i}`, eventName: "Page Viewed", timestamp: `2026-01-01T0${i}:00:00.000Z`, deviceId: `dev-${i}` });
+    }
+
+    const res1 = await GET(makeGetRequest({ limit: 2, offset: 0 }));
+    const res2 = await GET(makeGetRequest({ limit: 2, offset: 2 }));
+
+    const body1 = await res1.json() as { events: Array<{ id: string }> };
+    const body2 = await res2.json() as { events: Array<{ id: string }> };
+
+    const ids1 = body1.events.map((e) => e.id);
+    const ids2 = body2.events.map((e) => e.id);
+
+    // No overlap between pages
+    expect(ids1.some((id) => ids2.includes(id))).toBe(false);
+  });
+
+  it("returns an empty events array when offset exceeds total count", async () => {
+    insertEventRow(db, { id: "e1", eventName: "Page Viewed", timestamp: "2026-01-01T10:00:00.000Z", deviceId: "dev-1" });
+
+    const res = await GET(makeGetRequest({ limit: 10, offset: 100 }));
+    const body = await res.json() as { events: unknown[]; total: number };
+
+    expect(body.events).toHaveLength(0);
+    expect(body.total).toBe(1); // total still reflects real count
+  });
+
+  // -------------------------------------------------------------------------
+  // 5. Total count is returned alongside the event list
+  // -------------------------------------------------------------------------
+  it("returns the correct total count without a filter", async () => {
+    insertEventRow(db, { id: "e1", eventName: "Page Viewed", timestamp: "2026-01-01T10:00:00.000Z", deviceId: "dev-1" });
+    insertEventRow(db, { id: "e2", eventName: "Page Viewed", timestamp: "2026-01-02T10:00:00.000Z", deviceId: "dev-2" });
+    insertEventRow(db, { id: "e3", eventName: "Button Clicked", timestamp: "2026-01-03T10:00:00.000Z", deviceId: "dev-3" });
+
+    const res = await GET(makeGetRequest());
+    const body = await res.json() as { events: unknown[]; total: number };
+
+    expect(body.total).toBe(3);
+    expect(typeof body.total).toBe("number");
+  });
+
+  it("returns the correct total count when an eventName filter is applied", async () => {
+    insertEventRow(db, { id: "e1", eventName: "Page Viewed", timestamp: "2026-01-01T10:00:00.000Z", deviceId: "dev-1" });
+    insertEventRow(db, { id: "e2", eventName: "Page Viewed", timestamp: "2026-01-02T10:00:00.000Z", deviceId: "dev-2" });
+    insertEventRow(db, { id: "e3", eventName: "Button Clicked", timestamp: "2026-01-03T10:00:00.000Z", deviceId: "dev-3" });
+
+    const res = await GET(makeGetRequest({ eventName: "Page Viewed" }));
+    const body = await res.json() as { events: unknown[]; total: number };
+
+    expect(body.total).toBe(2);
+  });
+
+  it("total count reflects full dataset even when limit is applied", async () => {
+    for (let i = 1; i <= 5; i++) {
+      insertEventRow(db, { id: `e${i}`, eventName: "Page Viewed", timestamp: `2026-01-0${i}T10:00:00.000Z`, deviceId: `dev-${i}` });
+    }
+
+    const res = await GET(makeGetRequest({ limit: 2 }));
+    const body = await res.json() as { events: unknown[]; total: number };
+
+    expect(body.total).toBe(5);
+    expect(body.events).toHaveLength(2);
+  });
+
+  // -------------------------------------------------------------------------
+  // 6. Properties returned as structured objects (not raw JSON strings)
+  // -------------------------------------------------------------------------
+  it("returns properties as a parsed object, not a raw JSON string", async () => {
+    insertEventRow(db, {
+      id: "e1",
+      eventName: "Purchase Completed",
+      timestamp: "2026-01-01T10:00:00.000Z",
+      deviceId: "dev-1",
+      properties: { page: "/checkout", amount: 99, isProUser: true },
+    });
+
+    const res = await GET(makeGetRequest());
+    const body = await res.json() as { events: Array<{ id: string; properties: unknown }> };
+
+    const event = body.events.find((e) => e.id === "e1");
+    expect(event).toBeDefined();
+    // properties must be an object, not a string
+    expect(typeof event?.properties).toBe("object");
+    expect(event?.properties).not.toBeNull();
+
+    const props = event?.properties as Record<string, unknown>;
+    expect(props.page).toBe("/checkout");
+    expect(props.amount).toBe(99);
+    expect(props.isProUser).toBe(true);
+  });
+
+  it("returns an empty object for events with no properties", async () => {
+    insertEventRow(db, {
+      id: "e1",
+      eventName: "Page Viewed",
+      timestamp: "2026-01-01T10:00:00.000Z",
+      deviceId: "dev-1",
+    });
+
+    const res = await GET(makeGetRequest());
+    const body = await res.json() as { events: Array<{ id: string; properties: unknown }> };
+
+    const event = body.events.find((e) => e.id === "e1");
+    expect(event?.properties).toEqual({});
+  });
+
+  // -------------------------------------------------------------------------
+  // 7. Default page size enforced when no limit provided
+  // -------------------------------------------------------------------------
+  it("applies DEFAULT_PAGE_SIZE when no limit param is given", async () => {
+    // Insert DEFAULT_PAGE_SIZE + 10 events to confirm the cap is enforced
+    const { DEFAULT_PAGE_SIZE } = await import("@/lib/constants");
+    for (let i = 0; i < DEFAULT_PAGE_SIZE + 10; i++) {
+      const pad = String(i).padStart(4, "0");
+      insertEventRow(db, {
+        id: `e${pad}`,
+        eventName: "Page Viewed",
+        timestamp: `2026-01-01T${String(Math.floor(i / 60)).padStart(2, "0")}:${String(i % 60).padStart(2, "0")}:00.000Z`,
+        deviceId: `dev-${pad}`,
+      });
+    }
+
+    const res = await GET(makeGetRequest({})); // no limit
+    const body = await res.json() as { events: unknown[]; total: number };
+
+    expect(body.events.length).toBeLessThanOrEqual(DEFAULT_PAGE_SIZE);
+    expect(body.total).toBe(DEFAULT_PAGE_SIZE + 10);
+  });
+
+  // -------------------------------------------------------------------------
+  // 8. Limit is clamped to MAX_PAGE_SIZE
+  // -------------------------------------------------------------------------
+  it("clamps limit to MAX_PAGE_SIZE when an over-limit value is requested", async () => {
+    const { MAX_PAGE_SIZE } = await import("@/lib/constants");
+    // Insert MAX_PAGE_SIZE + 5 events
+    for (let i = 0; i < MAX_PAGE_SIZE + 5; i++) {
+      const pad = String(i).padStart(4, "0");
+      insertEventRow(db, {
+        id: `e${pad}`,
+        eventName: "Page Viewed",
+        timestamp: `2026-01-01T00:00:${String(i % 60).padStart(2, "0")}.000Z`,
+        deviceId: `dev-${pad}`,
+      });
+    }
+
+    const res = await GET(makeGetRequest({ limit: MAX_PAGE_SIZE + 100 }));
+    const body = await res.json() as { events: unknown[]; total: number };
+
+    expect(body.events.length).toBeLessThanOrEqual(MAX_PAGE_SIZE);
+  });
+
+  // -------------------------------------------------------------------------
+  // 9. Response shape — top-level keys
+  // -------------------------------------------------------------------------
+  it("response always contains both 'events' array and numeric 'total' key", async () => {
+    const res = await GET(makeGetRequest());
+    expect(res.status).toBe(200);
+    const body = await res.json() as Record<string, unknown>;
+
+    expect(Array.isArray(body.events)).toBe(true);
+    expect(typeof body.total).toBe("number");
+  });
+
+  // -------------------------------------------------------------------------
+  // 10. Each returned event has the expected camelCase fields
+  // -------------------------------------------------------------------------
+  it("returned events include all required camelCase fields", async () => {
+    insertEventRow(db, {
+      id: "e1",
+      eventName: "Page Viewed",
+      timestamp: "2026-01-01T10:00:00.000Z",
+      deviceId: "dev-1",
+    });
+
+    const res = await GET(makeGetRequest());
+    const body = await res.json() as { events: Array<Record<string, unknown>> };
+
+    const event = body.events[0];
+    expect(event).toBeDefined();
+    for (const field of ["id", "eventName", "deviceId", "userId", "properties", "timestamp", "resolvedUserId"]) {
+      expect(Object.prototype.hasOwnProperty.call(event, field), `missing field: ${field}`).toBe(true);
+    }
   });
 });
