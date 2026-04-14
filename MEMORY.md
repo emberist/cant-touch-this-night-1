@@ -13,3 +13,12 @@ Pre-written test files use import ordering not matching Biome's organizeImports 
 
 ## EVAL/F4 sprint 1 — all criteria passed, no integration gaps
 F4 is pure library code (no HTTP route). All 9 acceptance criteria were fully covered by 13 pre-written unit tests. The `CreateMappingResult` discriminated union (`created | noop | conflict`) is the expected return shape for `createMapping`; future evaluators and consumers should pattern-match on `status`.
+
+## PLAN/F5 — getIdentityCluster already implemented in F4
+`getIdentityCluster` was fully implemented in `src/lib/identity.ts:120-131` during F4 sprint 1, with 2 passing tests (multi-device cluster, unknown-user empty array). F5 only adds edge-case test coverage (single-device, cluster isolation). No source changes needed.
+
+## TEST/F5 — edge-case tests added to identity.test.ts
+F5 added 2 tests (single-device cluster returns length-1 array; cluster isolation — user-1 excludes devices mapped to user-2). All 5 `getIdentityCluster` criteria are now covered by unit tests. No source changes were needed; `features/F5-tests-1.md` has the handoff. Total identity.test.ts tests: 15.
+
+## EVAL/F5 sprint 1 — all criteria passed, no integration gaps
+F5 is pure library code (no HTTP route, no page). All 8 sprint contract criteria passed: 59 tests, lint exit 0, typecheck exit 0, build exit 0. The cluster isolation test (F5-2) asserts exclusion in both directions — stronger than spec required. Score: 10/10.

@@ -290,4 +290,34 @@ describe("identity resolution engine", () => {
     expect(attributed).toHaveLength(1);
     expect(attributed[0].id).toBe("eA");
   });
+
+  // -------------------------------------------------------------------------
+  // F5-1. Single-device cluster returns a 1-element array
+  // -------------------------------------------------------------------------
+  it("returns a 1-element array when exactly one device is mapped to the user", () => {
+    createMapping("device-A", "user-1", db);
+
+    const cluster = getIdentityCluster("user-1", db);
+
+    expect(cluster).toHaveLength(1);
+    expect(cluster).toContain("device-A");
+  });
+
+  // -------------------------------------------------------------------------
+  // F5-2. Cluster isolation — user-1 cluster excludes devices mapped to user-2
+  // -------------------------------------------------------------------------
+  it("excludes devices mapped to other users from the identity cluster", () => {
+    createMapping("device-A", "user-1", db);
+    createMapping("device-B", "user-2", db);
+
+    const clusterUser1 = getIdentityCluster("user-1", db);
+    expect(clusterUser1).toHaveLength(1);
+    expect(clusterUser1).toContain("device-A");
+    expect(clusterUser1).not.toContain("device-B");
+
+    const clusterUser2 = getIdentityCluster("user-2", db);
+    expect(clusterUser2).toHaveLength(1);
+    expect(clusterUser2).toContain("device-B");
+    expect(clusterUser2).not.toContain("device-A");
+  });
 });
