@@ -1,5 +1,9 @@
 # Loop Lab — Status Timeline
 
+- `2026-04-14T18:32:15.586Z` **EVALUATE** — F22 sprint 1 — Create POST /api/funnels endpoint computing step-by-step conversion rates using resolved identities
+- `2026-04-14T18:29:51.905Z` **GENERATE** — F22 sprint 1 — Create POST /api/funnels endpoint computing step-by-step conversion rates using resolved identities
+- `2026-04-14T18:26:34.943Z` **TEST-WRITE** — F22 sprint 1 — Create POST /api/funnels endpoint computing step-by-step conversion rates using resolved identities
+- `2026-04-14T18:24:22.703Z` **PLAN** — F22 — Create POST /api/funnels endpoint computing step-by-step conversion rates using resolved identities
 - `2026-04-14T18:21:05.533Z` **EVALUATE** — F21 sprint 1 — Add chart type switcher to Insights page supporting line, bar, and area chart types
 - `2026-04-14T18:19:55.659Z` **GENERATE** — F21 sprint 1 — Add chart type switcher to Insights page supporting line, bar, and area chart types
 - `2026-04-14T18:17:33.653Z` **TEST-WRITE** — F21 sprint 1 — Add chart type switcher to Insights page supporting line, bar, and area chart types

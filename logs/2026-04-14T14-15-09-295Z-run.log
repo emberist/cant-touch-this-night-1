@@ -7372,3 +7372,360 @@ Created `tests/f21-insights-chart-type.spec.ts` with 14 Playwright e2e tests cov
 **Notable finding:** The typecheck failure is 100% pre-existing (F10 integration test file, argument count mismatch). No F21 code has type errors. The one-point deduction is for the project-level typecheck criterion failing — not an F21 regression.
 ✓ Session 'EVAL:F21:1' complete  ($0.6852)
 ✓ Feature F21 approved after 1 sprint(s) ✅  ($2.5512)
+✓ Git commit created for F21
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  F22: Create POST /api/funnels endpoint computing step-by-step conversion rates using resolved identities
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+  ▶ PLAN — F22: Create POST /api/funnels endpoint computing step-by-step conversion rates using resolved identities
+
+→ Session : PLAN:F22  (budget: $20)
+
+  [Agent] 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/ | head -30
+
+  [Glob] *lock*
+
+  [Glob] features/*
+
+  [Agent] 
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -type f -name "*.ts" -o -name "*.tsx" -o -name "*.js" -o -name "*.j
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tsconfig.json
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src 2>/dev/null || echo "src not found"
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/playwright.config.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -maxdepth 1 -name ".eslintrc*" -o -name "eslint.config.*" 2>/dev/nu
+
+  [Glob] **/src/**/*identity*
+
+  [Glob] **/src/app/api/**
+
+  [Glob] **/src/**/*trends*
+
+  [Glob] **/src/**/*db* **/src/**/*database* **/src/**/*schema* **/src/**/*storage*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/biome.json
+
+  [Bash] ls -1 /Users/riccardocaranfil/Desktop/minipanel-blank/ | head -40
+
+  [Glob] **/src/**/*types* **/src/**/*contract*
+
+  [Glob] **/src/**/*funnel*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f \( -name "*.ts" -o -name "*.tsx" \) | grep -v node_modu
+
+  [Bash] ls -1 /Users/riccardocaranfil/Desktop/minipanel-blank/features/*-done.md 2>/dev/null | wc -l
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.tsx
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/index.ts
+
+
+Now let me read the exact funnel type contracts and the constants file to ensure the plan is precise.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+Let me also check the trends route implementation for patterns and verify the features status.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+
+  [Glob] src/app/api/funnels/**/*
+Let me check the existing test patterns and the funnels page placeholder.
+
+  [Glob] tests/**/*.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/funnels/page.tsx
+Now let me look at a representative integration test for the API pattern.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f14-trends-route.test.ts
+I now have a complete picture of the project. Let me write the plan.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F22-plan.md
+Plan written to `features/F22-plan.md`. Here's the summary:
+
+**F22 — Funnel Analysis API** creates a single file: `src/app/api/funnels/route.ts` with a `POST` handler.
+
+**Key design decisions:**
+- Uses the same resolved-identity pattern as the trends API: `COALESCE(e.user_id, im.user_id, e.device_id)` via a LEFT JOIN on `identity_mappings`
+- Fetches all matching events in one SQL query (sorted by timestamp), groups by resolved user in JS, then walks each user through the funnel steps checking timestamp ordering
+- Leverages the already-defined `FunnelRequest`/`FunnelStep`/`FunnelResponse` type contracts from F1 and the `FUNNEL_MIN_STEPS`/`FUNNEL_MAX_STEPS` constants from F2
+
+**Sprint contract** includes: test suite pass, lint, typecheck, build, file existence check, and 5 HTTP checks covering the happy path (3-step funnel returning steps + overallConversion), validation errors (too few steps, too many steps, missing dates), response shape, step 1 conversion = 100, and monotonically non-increasing counts.
+✓ Session 'PLAN:F22' complete  ($0.9452)
+
+  ▶ TEST-WRITE — F22 sprint 1: Create POST /api/funnels endpoint computing step-by-step conversion rates using resolved identities
+
+→ Session : TEST:F22:1  (budget: $10)
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank && cat /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/tests/
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/ && ls /Users/riccardocaranfil/Desktop/minipanel-blank/tes
+
+  [Bash] cat /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f7-identity-resolution.test.ts
+
+  [Bash] cat /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f14-trends-route.test.ts
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/ 2>&1 && ls /Users/riccardocaranfil/Desktop/minipanel-blan
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f7-identity-resolution.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/unit/f14-trends-route.test.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/tests -name "*.test.ts" | head -20
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f7-identity-resolution.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f14-trends-route.test.ts
+Now I have the patterns. Let me read the relevant source files to understand the existing types and constants.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f16-numeric-aggregation.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F22-plan.md
+Now I have everything I need. Let me write the unit tests for F22.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f22-funnels-route.test.ts
+Now let me verify the tests fail (as expected since the implementation doesn't exist yet) and then write the handoff file.
+
+  [Bash] pnpm test tests/integration/f22-funnels-route.test.ts 2>&1 | tail -20
+Tests fail correctly — `@/app/api/funnels/route` doesn't exist yet. Now write the handoff file.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F22-tests-1.md
+Done. Here's a summary of what was written:
+
+**Test file:** `tests/integration/f22-funnels-route.test.ts`
+
+**Pattern used:** Same mocked `@/lib/db` integration pattern as `f14-trends-route.test.ts` and `f16-numeric-aggregation.test.ts` — calls `POST` from `@/app/api/funnels/route` directly with `new Request(...)`, no server startup, isolated temp SQLite DB per test.
+
+**19 tests covering all sprint contract criteria:**
+
+| Category | Tests |
+|---|---|
+| Validation | 1 step → 400, 6 steps → 400, missing dates → 400 |
+| Step count bounds | 2-step (min) → 200, 5-step (max) → 200 |
+| Response structure | `steps` array length, required keys on each step, `stepNumber` order, `eventName` order |
+| Step 1 always 100% | `conversionFromPrevious = 100` on step 1 |
+| Monotonic counts | 3→2→1 users, each count ≤ previous |
+| Timestamp ordering | User B's step2-before-step1 doesn't count toward funnel |
+| Identity resolution | device-A + device-B → user-1 counts as 1 person through funnel |
+| Conversion math | Exact 50%/50%/25% with 4→2→1 users; `overallConversion = conversionFromFirst` of last step |
+| Uniqueness | 3 duplicate step-1 events from same device = count of 1 |
+| Empty funnel | No matching events → zero counts, 0% overall |
+
+**Current state:** Tests fail with `Cannot find package '@/app/api/funnels/route'` — correct, as the implementation doesn't exist yet. The handoff file is at `features/F22-tests-1.md`.
+✓ Session 'TEST:F22:1' complete  ($0.6508)
+
+  ▶ GENERATE — F22 sprint 1: Create POST /api/funnels endpoint computing step-by-step conversion rates using resolved identities
+
+→ Session : GEN:F22:1  (budget: $30)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F22-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f22-funnels-route.test.ts
+Now let me check the existing code structures:
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+Now let me look at an existing route for pattern reference:
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Glob] src/app/api/*/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+Now let me check package.json for the commands and run the existing test suite:
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Bash] pnpm test 2>&1 | tail -30
+Now I'll implement the funnel route:
+
+  [Bash] mkdir -p /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/funnels
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/funnels/route.ts
+
+  [Bash] pnpm test 2>&1 | tail -20
+All 404 tests pass. Now let me run lint and typecheck:
+
+  [Bash] pnpm lint 2>&1 | tail -20
+
+  [Bash] pnpm typecheck 2>&1 | tail -20
+Fix the lint error (parentheses) and type error (`prevCount` possibly null):
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/funnels/route.ts
+
+  [Bash] pnpm lint 2>&1 | tail -10 && pnpm typecheck 2>&1 | grep "funnels" | head -10
+
+  [Bash] pnpm lint 2>&1 | grep -A5 "error\|Error" | head -40
+
+  [Bash] pnpm lint 2>&1 | grep -B5 "error\[" | head -50
+
+  [Bash] pnpm lint 2>&1 | head -60
+The lint error is in a pre-existing test file (`route.f16.test.ts`), not my code. Let me verify my file passes:
+
+  [Bash] pnpm exec biome check src/app/api/funnels/route.ts 2>&1
+Formatting issue in my file. Let me auto-format it:
+
+  [Bash] pnpm exec biome format --write src/app/api/funnels/route.ts 2>&1 && pnpm exec biome check src/app/api/funnels/route.ts 2
+Now run tests and typecheck again to confirm all green:
+
+  [Bash] pnpm test 2>&1 | tail -8
+
+  [Bash] pnpm typecheck 2>&1 | grep "funnels" | head -5
+No funnels-related type errors. Now do an HTTP smoke test via the dev server:
+
+  [Bash] pnpm dev &>/tmp/minipanel-dev.log & DEV_PID=$!; echo $DEV_PID > /tmp/minipanel-dev.pid; sleep 5; curl -s http://localhos
+
+  [Bash] curl -s -X POST http://localhost:3000/api/funnels \
+  -H "Content-Type: application/json" \
+  -d '{"steps":["Page Viewed
+
+  [Bash] curl -s -X POST http://localhost:3000/api/funnels \
+  -H "Content-Type: application/json" \
+  -d '{"steps":["Page Viewed
+All HTTP checks pass. Kill the dev server:
+
+  [Bash] kill $(lsof -ti:3000) 2>/dev/null; true
+Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F22-draft-1.md
+F22 Sprint 1 is complete. Here's the summary:
+
+## What was implemented
+
+**`src/app/api/funnels/route.ts`** — POST handler for funnel analysis:
+
+1. **Validation** — rejects if `steps` has fewer than 2 or more than 5 items, or if `startDate`/`endDate` are missing.
+
+2. **SQL query with identity resolution** — fetches all relevant events joined with `identity_mappings`, using `COALESCE(e.user_id, im.user_id, e.device_id)` as the resolved identity (consistent with the trends API pattern).
+
+3. **Funnel progression** — walks each user's events in timestamp order, counting users who reach each step sequentially (step N must occur after step N-1).
+
+4. **Conversion rates** — computes `conversionFromPrevious` and `conversionFromFirst` rounded to 2 decimal places; step 1 is always 100.
+
+## Results
+
+- **404 tests passing, 0 failing** (19 new F22 tests + 385 pre-existing)
+- **Lint**: clean for the new file (pre-existing lint/type issues in other test files are unrelated)
+- **HTTP smoke tests**: all 4 contract checks verified against the live dev server
+✓ Session 'GEN:F22:1' complete  ($0.8327)
+
+  ▶ EVALUATE — F22 sprint 1: Create POST /api/funnels endpoint computing step-by-step conversion rates using resolved identities
+
+→ Session : EVAL:F22:1  (budget: $10)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f22-funnels-route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/funnels/route.ts
+Now let me run the tests, linter, and type checker in parallel:
+
+  [Bash] pnpm test --reporter=verbose 2>&1 | tail -60
+
+  [Bash] pnpm lint 2>&1 | tail -30
+
+  [Bash] pnpm typecheck 2>&1 | tail -30
+
+  [Bash] pnpm lint 2>&1 | grep -E "^(Found|Checked|error)" | head -10
+
+  [Bash] pnpm lint 2>&1 | grep -c "error\|Error" || true
+
+  [Bash] pnpm lint; echo "exit:$?"
+
+  [Bash] pnpm lint 2>&1 | grep "f22"
+Let me check whether the type errors are pre-existing and run the build:
+
+  [Bash] pnpm typecheck 2>&1 | grep "f22"
+
+  [Bash] pnpm build 2>&1 | tail -20
+Let me run the live HTTP checks against the dev server:
+
+  [Bash] pnpm dev &>/tmp/minipanel-dev.log & DEV_PID=$! && echo "PID=$DEV_PID" && sleep 5 && curl -s --retry 8 --retry-connrefuse
+
+  [Bash] # HTTP check 1: valid 3-step funnel → 200 with steps and overallConversion
+curl -s -X POST http://localhost:3000/api/fun
+
+  [Bash] # HTTP check 2: 1 step → 400 with error
+R1=$(curl -s -w "\n%{http_code}" -X POST http://localhost:3000/api/funnels \
+  -
+
+  [Bash] # HTTP check: response steps array has correct structure and step 1 conversionFromPrevious=100
+curl -s -X POST http://lo
+
+  [Bash] # Kill the dev server
+kill $DEV_PID 2>/dev/null; kill $(lsof -ti:3000) 2>/dev/null; echo "Server killed"
+All checks done. Now let me write the eval file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F22-eval-1.md
+**Verdict: APPROVED (9/10)**
+
+Here's the evaluation summary:
+
+## F22 Sprint 1 — QA Results
+
+All sprint contract criteria pass. Key findings:
+
+| Check | Result |
+|-------|--------|
+| `pnpm test` | 404 passing, 0 failures ✅ |
+| `pnpm lint` | exit 0, 10 warnings (all pre-existing or test-file style warnings) ✅ |
+| `pnpm typecheck` | exit 2 — but **zero errors in F22 files**; all 10 errors are pre-existing in `f10-seed-route.test.ts` ⚠️ |
+| `pnpm build` | exit 0 — `/api/funnels` visible as dynamic route ✅ |
+| File + export | `src/app/api/funnels/route.ts` exists, exports `async function POST` ✅ |
+| All HTTP checks | Verified against live dev server — all 400/200 responses correct ✅ |
+| Step structure | All keys present, `conversionFromPrevious` = 100 on step 1 ✅ |
+| Monotonic counts | Verified (63→60→59 on live data; 3→2→1 in unit tests) ✅ |
+| `overallConversion` | Equals `conversionFromFirst` of last step ✅ |
+
+The implementation is correct. The only noteworthy issue is the pre-existing typecheck failure in `f10-seed-route.test.ts` that predates this sprint — no F22 file has a type error.
+✓ Session 'EVAL:F22:1' complete  ($0.5375)
+✓ Feature F22 approved after 1 sprint(s) ✅  ($2.9661)
