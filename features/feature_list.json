@@ -1,0 +1,95 @@
+[
+  {
+    "description": "Define TypeScript data contracts for Event, IdentityMapping, UserProfile, and all API request/response shapes"
+  },
+  {
+    "description": "Define shared constants for pagination limits, date range presets, funnel step bounds, and breakdown top-N"
+  },
+  {
+    "description": "Set up embedded SQLite storage with events and identity_mappings tables and required indexes"
+  },
+  {
+    "description": "Implement identity resolution engine: create device-to-user mappings with retroactive event attribution"
+  },
+  {
+    "description": "Implement identity cluster lookup returning all device IDs linked to a given user identity"
+  },
+  {
+    "description": "Create POST /api/events endpoint for event ingestion with validation and identity resolution trigger"
+  },
+  {
+    "description": "Write automated tests verifying retroactive attribution, multi-device mapping, and conflict rejection"
+  },
+  {
+    "description": "Build persistent sidebar navigation with links to Event Explorer, Insights, Funnels, and Users pages"
+  },
+  {
+    "description": "Create placeholder pages for all four sections with root URL redirecting to Event Explorer"
+  },
+  {
+    "description": "Build sample data generator producing 10k+ events, 50+ users, and identity resolution scenarios"
+  },
+  {
+    "description": "Create GET /api/events endpoint with reverse-chronological ordering, event name filter, and pagination"
+  },
+  {
+    "description": "Create GET /api/events/names endpoint returning all distinct event names in the system"
+  },
+  {
+    "description": "Build Event Explorer UI with event table, event name filter dropdown, and pagination controls"
+  },
+  {
+    "description": "Create GET /api/trends endpoint computing total events and unique users over daily/weekly time buckets"
+  },
+  {
+    "description": "Build Insights page with event selector, measure toggle, date range picker, granularity toggle, and line chart"
+  },
+  {
+    "description": "Extend trends API to support sum, average, min, and max aggregations on numeric event properties"
+  },
+  {
+    "description": "Create GET /api/events/properties endpoint returning property keys with detected string/number types"
+  },
+  {
+    "description": "Add numeric aggregation measure selector and property dropdown to the Insights page"
+  },
+  {
+    "description": "Extend trends API to support property breakdown returning top-N series plus an Other series"
+  },
+  {
+    "description": "Add break-down-by dropdown to Insights page and render multi-series chart with legend and colored lines"
+  },
+  {
+    "description": "Add chart type switcher to Insights page supporting line, bar, and area chart types"
+  },
+  {
+    "description": "Create POST /api/funnels endpoint computing step-by-step conversion rates using resolved identities"
+  },
+  {
+    "description": "Build Funnels page with step builder, date range picker, analyze button, and funnel visualization"
+  },
+  {
+    "description": "Create GET /api/users search endpoint matching against user and device identities"
+  },
+  {
+    "description": "Create GET /api/users/:id endpoint returning identity cluster, metadata, and paginated event timeline"
+  },
+  {
+    "description": "Build Users page with search input, results list, and profile detail view with event timeline"
+  },
+  {
+    "description": "Add empty states, loading indicators, and user-friendly error messages to all pages"
+  },
+  {
+    "description": "Apply consistent color palette, typography hierarchy, spacing, and chart styling across all pages"
+  },
+  {
+    "description": "Implement saved queries storage and save/load/delete UI on Insights and Funnels pages"
+  },
+  {
+    "description": "Build searchable autocomplete dropdown component and apply to all event and property selectors"
+  },
+  {
+    "description": "Extend Insights event selector to support multi-event comparison with up to 5 overlaid series"
+  }
+]
