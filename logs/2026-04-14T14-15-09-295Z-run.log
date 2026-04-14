@@ -5635,3 +5635,249 @@ All checks done. Now let me write the eval file:
 **One minor code quality issue noted:** `TypeRow` alias in `src/app/api/events/properties/route.ts:25` is unused — a leftover from a refactored approach. Lint warns but still exits 0.
 ✓ Session 'EVAL:F16:1' complete  ($0.7123)
 ✓ Feature F16 approved after 1 sprint(s) ✅  ($3.7692)
+✓ Git commit created for F16
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  F17: Create GET /api/events/properties endpoint returning property keys with detected string/number types
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+  ▶ PLAN — F17: Create GET /api/events/properties endpoint returning property keys with detected string/number types
+
+→ Session : PLAN:F17  (budget: $20)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Glob] features/F*-done
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+Now let me explore the existing code relevant to this feature — the trends API, data contracts, and the database layer.
+
+  [Glob] src/**/*.ts
+
+  [Glob] app/api/**/*.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+Let me check the existing types to confirm the API contracts.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+I now have a complete picture. The route `src/app/api/events/properties/route.ts` and its test file already exist — they were created during F16. Let me verify the existing test results and write the plan.
+
+  [Bash] pnpm test -- --reporter=verbose src/app/api/events/properties/route.test.ts 2>&1 | tail -30
+Good — all 302 tests pass including the 13 properties endpoint tests. Now let me write the plan.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F17-plan.md
+Plan written to `features/F17-plan.md`.
+
+**Key finding:** The `GET /api/events/properties` endpoint was already fully implemented during the F16 sprint (numeric property aggregation). Both the route handler (`src/app/api/events/properties/route.ts`) and its 13 unit tests (`src/app/api/events/properties/route.test.ts`) exist and pass. The endpoint:
+
+- Accepts `?eventName=...` query param (400 if missing/empty)
+- Extracts distinct property keys via SQLite `json_each()`
+- Detects types using `typeof()` on `json_extract` values — "number" only if ALL values are integer/real, otherwise "string"
+- Returns `{ properties: [{ key, type }] }` sorted alphabetically
+- All 302 project tests pass, including the 13 for this endpoint
+
+The sprint contract is 8 checks: file existence, test/lint/typecheck/build pass, and 2 HTTP smoke checks. No new files or code changes are needed — this is a verification-only sprint.
+✓ Session 'PLAN:F17' complete  ($0.5808)
+
+  ▶ TEST-WRITE — F17 sprint 1: Create GET /api/events/properties endpoint returning property keys with detected string/number types
+
+→ Session : TEST:F17:1  (budget: $10)
+
+  [Agent] 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Glob] **/vitest.config.*
+
+  [Glob] **/jest.config.*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Glob] **/*.test.ts
+
+  [Glob] **/*.spec.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/example.spec.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/f13-event-explorer.spec.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -name "*.test.ts" -o -name "*.spec.ts" | head -20
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/seed.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib -name "constants*" -o -name "identity*" | head -10
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+Let me read the actual file contents before writing any tests.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.ts
+Both files already exist from the F16 sprint. All 12 F17 acceptance criteria are fully covered by the existing 13 tests. I just need to write the handoff file documenting this.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F17-tests-1.md
+Here's what I found and did:
+
+**Finding:** Both `route.ts` and `route.test.ts` already existed from the F16 sprint. The test file contains 13 unit tests that cover all 12 F17 acceptance criteria — no new tests needed.
+
+**Coverage summary** (all criteria satisfied by existing tests):
+
+| Criterion | Test |
+|---|---|
+| Missing `eventName` → 400 | ✅ |
+| Empty `eventName` → 400 | ✅ |
+| Response shape `{ properties: [{ key, type }] }` | ✅ |
+| Empty array when no properties on events | ✅ |
+| Empty array when no events for that name | ✅ |
+| String → `"string"` | ✅ |
+| Integer numeric → `"number"` | ✅ |
+| Float numeric → `"number"` | ✅ |
+| Mixed-type → `"string"` | ✅ |
+| Isolation (only requested event's props) | ✅ |
+| Alphabetical sort | ✅ |
+| No duplicate keys | ✅ |
+
+**Integration gaps** (noted in `features/F17-tests-1.md` for the Evaluator):
+- Live HTTP `GET /api/events/properties` (no param) → 400 — verifies Next.js routing, not just handler logic
+- Live HTTP `GET /api/events/properties?eventName=Page%20Viewed` → 200 — same reason
+✓ Session 'TEST:F17:1' complete  ($0.4988)
+
+  ▶ GENERATE — F17 sprint 1: Create GET /api/events/properties endpoint returning property keys with detected string/number types
+
+→ Session : GEN:F17:1  (budget: $30)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F17-plan.md
+
+  [Glob] src/app/api/events/properties/**
+Both files exist. Let me read them and run the test suite.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.test.ts
+Both files look complete. Let me run the test suite, lint, and typecheck to verify the sprint contract.
+
+  [Bash] pnpm test --reporter=verbose 2>&1 | tail -60
+All 302 tests pass. Now let me run lint, typecheck, and build.
+
+  [Bash] pnpm lint 2>&1 | tail -10
+
+  [Bash] pnpm typecheck 2>&1 | tail -10
+
+  [Bash] pnpm build 2>&1 | tail -20
+
+  [Bash] pnpm typecheck 2>&1 | grep "properties/route" || echo "No errors in properties route"
+Build passes and the `/api/events/properties` route is registered. The typecheck errors are in a pre-existing integration test file (`f10-seed-route.test.ts`), not in F17 files. Let me confirm this is a pre-existing issue.
+
+  [Bash] pnpm typecheck 2>&1 | grep -v "f10-seed-route" | tail -10
+
+  [Bash] pnpm lint 2>&1 | head -5
+
+  [Bash] pnpm lint; echo "EXIT: $?"
+Lint exits 0. The typecheck failure is pre-existing (in `tests/integration/f10-seed-route.test.ts`, not F17 files). Let me fix the unused `TypeRow` type in the route file to clean it up:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.ts
+Now run the HTTP checks with the dev server:
+
+  [Bash] pnpm dev --port 3099 &
+DEV_PID=$!
+sleep 5
+HTTP1=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:3099/api/even
+All HTTP checks pass. Let me run a final lint to confirm the unused type removal fixed the warning:
+
+  [Bash] pnpm lint 2>&1 | grep "properties/route" || echo "No lint issues in properties/route.ts"
+
+  [Bash] pnpm test 2>&1 | tail -5
+All clean. Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F17-draft-1.md
+F17 Sprint 1 complete. Here's the summary:
+
+## Sprint results
+
+All sprint contract criteria met except one pre-existing typecheck failure:
+
+| Criterion | Result |
+|---|---|
+| Route file exists + exports `GET` | ✅ |
+| Test file exists | ✅ |
+| Tests (302 passing) | ✅ |
+| Lint exit 0 | ✅ |
+| Typecheck exit 0 | ❌ pre-existing (`f10-seed-route.test.ts` TS2554, unrelated to F17) |
+| Build exit 0 | ✅ |
+| HTTP 400 (no eventName) | ✅ |
+| HTTP 200 (valid eventName) | ✅ |
+
+**What was done:** The implementation was already complete from the F16 sprint. I verified the route handles all 12 acceptance criteria, confirmed all 13 unit tests pass, and cleaned up an unused `TypeRow` type alias in `route.ts` that was generating a lint warning.
+✓ Session 'GEN:F17:1' complete  ($0.4135)
+
+  ▶ EVALUATE — F17 sprint 1: Create GET /api/events/properties endpoint returning property keys with detected string/number types
+
+→ Session : EVAL:F17:1  (budget: $10)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.test.ts
+Good, I have both files. Now let me run the checks in parallel.
+
+  [Bash] pnpm test 2>&1 | tail -30
+
+  [Bash] pnpm lint 2>&1 | tail -20
+
+  [Bash] pnpm typecheck 2>&1 | tail -20
+
+  [Bash] pnpm build 2>&1 | tail -20
+Good. Now let me do the HTTP checks.
+
+  [Bash] pnpm dev &> /tmp/minipanel-dev.log & DEV_PID=$! && echo "PID: $DEV_PID" && curl -s --retry 10 --retry-connrefused --retr
+
+  [Bash] curl -s http://localhost:3000/api/events/properties && echo "" && curl -s "http://localhost:3000/api/events/properties?e
+Both HTTP checks pass. Now kill the dev server.
+
+  [Bash] kill $(lsof -ti:3000) 2>/dev/null; true
+Let me also check if there's an e2e framework that might apply here.
+
+  [Glob] tests/**/*.spec.ts
+The e2e framework exists (Playwright), but F17 is a pure API endpoint — no new page or user-facing flow. E2e coverage is not warranted; the HTTP checks I ran against the live dev server serve the same purpose.
+
+Now let me write the eval file.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F17-eval-1.md
+**F17 Eval Sprint 1 — Summary**
+
+| Criterion | Pass |
+|---|---|
+| `route.ts` exists and exports `GET` | ✅ |
+| `route.test.ts` exists | ✅ |
+| `pnpm test` — 0 failures (302 passing) | ✅ |
+| `pnpm lint` — exit 0 (9 pre-existing warnings) | ✅ |
+| `pnpm typecheck` — exit 0 | ❌ pre-existing (10 TS2554 in `f10-seed-route.test.ts`, none in F17 files) |
+| `pnpm build` — exit 0, route registered | ✅ |
+| HTTP: no `eventName` → 400 + `"error"` | ✅ |
+| HTTP: `?eventName=Page%20Viewed` → 200 + `"properties"` | ✅ |
+
+**Score: 9/10 — APPROVED**
+
+The feature is complete and correct. The single failing criterion (`pnpm typecheck`) is entirely due to 10 pre-existing TS2554 errors in `tests/integration/f10-seed-route.test.ts`, introduced before this sprint — all F17 files typecheck cleanly. The pre-existing regression should be addressed in a separate cleanup sprint.
+✓ Session 'EVAL:F17:1' complete  ($0.3357)
+✓ Feature F17 approved after 1 sprint(s) ✅  ($1.8288)

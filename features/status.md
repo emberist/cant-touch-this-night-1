@@ -1,5 +1,9 @@
 # Loop Lab — Status Timeline
 
+- `2026-04-14T17:27:50.526Z` **EVALUATE** — F17 sprint 1 — Create GET /api/events/properties endpoint returning property keys with detected string/number types
+- `2026-04-14T17:26:09.292Z` **GENERATE** — F17 sprint 1 — Create GET /api/events/properties endpoint returning property keys with detected string/number types
+- `2026-04-14T17:24:08.542Z` **TEST-WRITE** — F17 sprint 1 — Create GET /api/events/properties endpoint returning property keys with detected string/number types
+- `2026-04-14T17:22:29.332Z` **PLAN** — F17 — Create GET /api/events/properties endpoint returning property keys with detected string/number types
 - `2026-04-14T17:19:34.022Z` **EVALUATE** — F16 sprint 1 — Extend trends API to support sum, average, min, and max aggregations on numeric event properties
 - `2026-04-14T17:16:42.542Z` **GENERATE** — F16 sprint 1 — Extend trends API to support sum, average, min, and max aggregations on numeric event properties
 - `2026-04-14T17:10:56.801Z` **TEST-WRITE** — F16 sprint 1 — Extend trends API to support sum, average, min, and max aggregations on numeric event properties
