@@ -1,9 +1,316 @@
-export default function InsightsPage(): React.ReactElement {
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import TrendsChart, {
+  type ChartType,
+} from "@/components/insights/trends-chart";
+import { DATE_RANGE_PRESETS, DEFAULT_DATE_RANGE_DAYS } from "@/lib/constants";
+import type {
+  EventNamesResponse,
+  TrendsGranularity,
+  TrendsMeasure,
+  TrendsResponse,
+  TrendsSeries,
+} from "@/lib/types/api";
+
+// ─── Date helpers ─────────────────────────────────────────────────────────────
+
+function toYMD(d: Date): string {
+  return d.toISOString().split("T")[0] as string;
+}
+
+function daysAgo(n: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return toYMD(d);
+}
+
+function today(): string {
+  return toYMD(new Date());
+}
+
+// ─── Sub-components ───────────────────────────────────────────────────────────
+
+function ToggleGroup<T extends string>({
+  options,
+  value,
+  onChange,
+}: {
+  options: { label: string; value: T }[];
+  value: T;
+  onChange: (v: T) => void;
+}): React.ReactElement {
   return (
-    <div className="p-8">
-      <h1 className="text-2xl font-semibold" data-testid="page-insights">
-        Insights
-      </h1>
+    <div className="inline-flex rounded-lg border border-zinc-200 dark:border-zinc-700 overflow-hidden">
+      {options.map((opt) => (
+        <button
+          key={opt.value}
+          type="button"
+          onClick={() => onChange(opt.value)}
+          className={`px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 ${
+            value === opt.value
+              ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+              : "bg-white text-zinc-600 hover:bg-zinc-50 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800"
+          }`}
+        >
+          {opt.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function ControlLabel({
+  children,
+}: {
+  children: React.ReactNode;
+}): React.ReactElement {
+  return (
+    <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">
+      {children}
+    </span>
+  );
+}
+
+// ─── Page component ───────────────────────────────────────────────────────────
+
+const MEASURE_OPTIONS: { label: string; value: TrendsMeasure }[] = [
+  { label: "Total Events", value: "total_events" },
+  { label: "Unique Users", value: "unique_users" },
+];
+
+const GRANULARITY_OPTIONS: { label: string; value: TrendsGranularity }[] = [
+  { label: "Daily", value: "daily" },
+  { label: "Weekly", value: "weekly" },
+];
+
+const CHART_TYPE_OPTIONS: { label: string; value: ChartType }[] = [
+  { label: "Line", value: "line" },
+  { label: "Bar", value: "bar" },
+  { label: "Area", value: "area" },
+];
+
+export default function InsightsPage(): React.ReactElement {
+  const [eventNames, setEventNames] = useState<string[]>([]);
+  const [selectedEvent, setSelectedEvent] = useState<string>("");
+  const [measure, setMeasure] = useState<TrendsMeasure>("total_events");
+  const [granularity, setGranularity] = useState<TrendsGranularity>("daily");
+  const [startDate, setStartDate] = useState<string>(() =>
+    daysAgo(DEFAULT_DATE_RANGE_DAYS),
+  );
+  const [endDate, setEndDate] = useState<string>(() => today());
+  const [activePreset, setActivePreset] = useState<number>(
+    DEFAULT_DATE_RANGE_DAYS,
+  );
+  const [chartType, setChartType] = useState<ChartType>("line");
+  const [series, setSeries] = useState<TrendsSeries[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  // Fetch distinct event names on mount
+  useEffect(() => {
+    fetch("/api/events/names")
+      .then((res) => res.json() as Promise<EventNamesResponse>)
+      .then((data) => setEventNames(data.names))
+      .catch(() => {
+        // Silently ignore — selector just won't be pre-populated
+      });
+  }, []);
+
+  const fetchTrends = useCallback(() => {
+    if (!selectedEvent) return;
+    setLoading(true);
+    setError(null);
+
+    const params = new URLSearchParams({
+      eventName: selectedEvent,
+      measure,
+      granularity,
+      startDate,
+      endDate,
+    });
+
+    fetch(`/api/trends?${params.toString()}`)
+      .then((res) => res.json() as Promise<TrendsResponse>)
+      .then((data) => setSeries(data.series))
+      .catch(() =>
+        setError(
+          "Failed to load trends data. Please check your connection and try again.",
+        ),
+      )
+      .finally(() => setLoading(false));
+  }, [selectedEvent, measure, granularity, startDate, endDate]);
+
+  // Re-fetch when any control changes
+  useEffect(() => {
+    fetchTrends();
+  }, [fetchTrends]);
+
+  function applyPreset(days: number): void {
+    setActivePreset(days);
+    setStartDate(daysAgo(days));
+    setEndDate(today());
+  }
+
+  function handleCustomDateChange(field: "start" | "end", value: string): void {
+    setActivePreset(0); // Clear preset selection when custom dates are entered
+    if (field === "start") setStartDate(value);
+    else setEndDate(value);
+  }
+
+  const hasData =
+    series.length > 0 && series[0] !== undefined && series[0].data.length > 0;
+
+  return (
+    <div className="p-8 max-w-[1200px]">
+      {/* Header */}
+      <div className="mb-6">
+        <h1
+          className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100"
+          data-testid="page-insights"
+        >
+          Insights
+        </h1>
+        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          Visualize event trends over time
+        </p>
+      </div>
+
+      {/* Controls card */}
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 mb-6 shadow-sm">
+        <div className="flex flex-wrap gap-6 items-start">
+          {/* Event selector */}
+          <div className="flex flex-col gap-1.5 min-w-[200px]">
+            <ControlLabel>Event</ControlLabel>
+            <select
+              value={selectedEvent}
+              onChange={(e) => setSelectedEvent(e.target.value)}
+              className="text-sm border border-zinc-200 dark:border-zinc-700 rounded-md px-3 py-1.5 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-500 min-w-[200px]"
+            >
+              <option value="">Select an event…</option>
+              {eventNames.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Measure */}
+          <div className="flex flex-col gap-1.5">
+            <ControlLabel>Measure</ControlLabel>
+            <ToggleGroup
+              options={MEASURE_OPTIONS}
+              value={measure}
+              onChange={setMeasure}
+            />
+          </div>
+
+          {/* Granularity */}
+          <div className="flex flex-col gap-1.5">
+            <ControlLabel>Granularity</ControlLabel>
+            <ToggleGroup
+              options={GRANULARITY_OPTIONS}
+              value={granularity}
+              onChange={setGranularity}
+            />
+          </div>
+
+          {/* Chart type */}
+          <div className="flex flex-col gap-1.5">
+            <ControlLabel>Chart type</ControlLabel>
+            <ToggleGroup
+              options={CHART_TYPE_OPTIONS}
+              value={chartType}
+              onChange={setChartType}
+            />
+          </div>
+        </div>
+
+        {/* Date range row */}
+        <div className="mt-4 flex flex-wrap gap-3 items-center">
+          <ControlLabel>Date range</ControlLabel>
+          <div className="flex items-center gap-1.5">
+            {DATE_RANGE_PRESETS.map((days) => (
+              <button
+                key={days}
+                type="button"
+                onClick={() => applyPreset(days)}
+                className={`px-2.5 py-1 text-sm rounded-md border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 ${
+                  activePreset === days
+                    ? "border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900"
+                    : "border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-50 dark:hover:bg-zinc-700"
+                }`}
+              >
+                {days}d
+              </button>
+            ))}
+          </div>
+          <div className="flex items-center gap-1.5">
+            <input
+              type="date"
+              value={startDate}
+              onChange={(e) => handleCustomDateChange("start", e.target.value)}
+              className="text-sm border border-zinc-200 dark:border-zinc-700 rounded-md px-2.5 py-1 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-500"
+            />
+            <span className="text-sm text-zinc-400 dark:text-zinc-500">—</span>
+            <input
+              type="date"
+              value={endDate}
+              onChange={(e) => handleCustomDateChange("end", e.target.value)}
+              className="text-sm border border-zinc-200 dark:border-zinc-700 rounded-md px-2.5 py-1 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-500"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Error banner */}
+      {error !== null && (
+        <div className="mb-6 flex items-center gap-3 px-4 py-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-sm text-red-700 dark:text-red-400">
+          <span className="flex-1">{error}</span>
+          <button
+            type="button"
+            onClick={() => {
+              setError(null);
+              fetchTrends();
+            }}
+            className="shrink-0 text-sm underline underline-offset-2 hover:opacity-80 transition-opacity"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      {/* Chart card */}
+      <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6 shadow-sm">
+        {!selectedEvent ? (
+          /* Empty state: no event selected */
+          <div className="flex flex-col items-center justify-center py-20 gap-2">
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+              Select an event to view trends
+            </p>
+            <p className="text-xs text-zinc-400 dark:text-zinc-500">
+              Choose an event from the selector above to begin
+            </p>
+          </div>
+        ) : loading ? (
+          /* Loading state */
+          <TrendsChart series={[]} loading={true} chartType={chartType} />
+        ) : !hasData ? (
+          /* Empty data state */
+          <div className="flex flex-col items-center justify-center py-20 gap-2">
+            <p className="text-sm text-zinc-500 dark:text-zinc-400">
+              No data found for the selected parameters
+            </p>
+            <p className="text-xs text-zinc-400 dark:text-zinc-500">
+              Try adjusting the date range or selecting a different event
+            </p>
+          </div>
+        ) : (
+          /* Chart */
+          <TrendsChart series={series} loading={false} chartType={chartType} />
+        )}
+      </div>
     </div>
   );
 }
