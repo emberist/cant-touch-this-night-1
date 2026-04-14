@@ -1,5 +1,9 @@
 # Loop Lab — Status Timeline
 
+- `2026-04-14T18:21:05.533Z` **EVALUATE** — F21 sprint 1 — Add chart type switcher to Insights page supporting line, bar, and area chart types
+- `2026-04-14T18:19:55.659Z` **GENERATE** — F21 sprint 1 — Add chart type switcher to Insights page supporting line, bar, and area chart types
+- `2026-04-14T18:17:33.653Z` **TEST-WRITE** — F21 sprint 1 — Add chart type switcher to Insights page supporting line, bar, and area chart types
+- `2026-04-14T18:15:40.339Z` **PLAN** — F21 — Add chart type switcher to Insights page supporting line, bar, and area chart types
 - `2026-04-14T18:12:19.047Z` **EVALUATE** — F20 sprint 1 — Add break-down-by dropdown to Insights page and render multi-series chart with legend and colored lines
 - `2026-04-14T17:59:52.374Z` **GENERATE** — F20 sprint 1 — Add break-down-by dropdown to Insights page and render multi-series chart with legend and colored lines
 - `2026-04-14T17:57:17.001Z` **TEST-WRITE** — F20 sprint 1 — Add break-down-by dropdown to Insights page and render multi-series chart with legend and colored lines
