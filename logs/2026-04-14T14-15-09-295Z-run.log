@@ -6294,3 +6294,352 @@ Here's the summary:
 **Score: 9/10.** The one failing criterion is the type check, caused entirely by pre-existing `TS2554` errors in an unrelated `f10` test file — no F18 changes introduced any type errors. All 6 acceptance criteria are functionally verified.
 ✓ Session 'EVAL:F18:1' complete  ($0.6729)
 ✓ Feature F18 approved after 1 sprint(s) ✅  ($3.5553)
+✓ Git commit created for F18
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  F19: Extend trends API to support property breakdown returning top-N series plus an Other series
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+  ▶ PLAN — F19: Extend trends API to support property breakdown returning top-N series plus an Other series
+
+→ Session : PLAN:F19  (budget: $20)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Glob] features/F*-done
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+Now let me explore the existing trends API, contracts, and constants to understand what F19 builds on.
+
+  [Agent] 
+
+  [Glob] **/app/api/trends/**
+
+  [Glob] **/src/lib/contracts*
+
+  [Glob] **/src/lib/constants*
+
+  [Glob] **/app/api/properties/**
+
+  [Glob] **/src/lib/**/*.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api -type d -name "properties" | head -20
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api -type f -name "*.ts" | xargs grep -l "PropertyMeta\|pro
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Bash] grep -r "breakdown\|BREAKDOWN" /Users/riccardocaranfil/Desktop/minipanel-blank/src --include="*.ts" | head -20
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.f16.test.ts
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/ | grep -E "\\.ts$"
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/index.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api -type f -name "route.ts" | sort
+Now let me check the existing trends route implementation directly to see the exact code structure I'll be planning around.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+Let me check the existing test pattern used in this project.
+
+  [Glob] src/**/*.test.ts
+
+  [Glob] features/F*-plan.md
+Let me look at the existing trends test to understand the test patterns, and one recent plan for format reference.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.f16.test.ts
+I now have a complete picture of the codebase. Let me write the plan.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F19-plan.md
+Plan written to `features/F19-plan.md`. 
+
+**Summary of F19 plan:**
+
+- **Scope**: Extend `GET /api/trends` to accept the already-defined `breakdownBy` query parameter. When provided, return multiple `TrendsSeries` — one per top-N property value (using `BREAKDOWN_TOP_N = 10`) plus an "Other" rollup.
+- **Key insight**: The contracts (`TrendsQueryParams.breakdownBy`, `TrendsResponse.series[]`) and constants (`BREAKDOWN_TOP_N = 10`) are already in place. Only the route handler logic and tests need to be added.
+- **Only file modified**: `src/app/api/trends/route.ts`
+- **New file**: `src/app/api/trends/route.f19.test.ts`
+- **6 implementation steps**: top-N discovery query, then per-measure breakdown branches (total_events, unique_users, numeric aggs), response wiring, and tests
+- **Sprint contract**: 8 verifiable checks covering tests, lint, typecheck, build, file existence, and 3 HTTP checks
+✓ Session 'PLAN:F19' complete  ($0.9023)
+
+  ▶ TEST-WRITE — F19 sprint 1: Extend trends API to support property breakdown returning top-N series plus an Other series
+
+→ Session : TEST:F19:1  (budget: $10)
+
+  [Glob] **/*.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Glob] src/app/api/trends/**
+
+  [Glob] src/**/*.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.f16.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Glob] vitest.config*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+Now I have everything I need. Let me write the tests.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.f19.test.ts
+Now let me verify the tests fail as expected (since the implementation doesn't exist yet) and check for any import errors:
+
+  [Bash] bun run test -- --reporter=verbose src/app/api/trends/route.f19.test.ts 2>&1 | tail -60
+
+  [Bash] npx vitest run src/app/api/trends/route.f19.test.ts --reporter=verbose 2>&1 | tail -80
+Tests are failing as expected — the 2 regression tests pass (existing behavior works), and all 13 breakdown-specific tests fail because the implementation doesn't exist yet. That's the correct pre-implementation state.
+
+Now let me write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F19-tests-1.md
+Done. Here's a summary of what was written:
+
+## Test file: `src/app/api/trends/route.f19.test.ts`
+
+**Framework:** Vitest, calling the exported `GET` handler directly with a mocked `@/lib/db` returning an isolated in-memory SQLite DB — same pattern as `route.f16.test.ts`.
+
+**15 tests total, 13 failing (expected pre-implementation):**
+
+| Criterion | Test status |
+|---|---|
+| No `breakdownBy` → single series (regression) | **PASSES** (existing behavior) |
+| With `breakdownBy` → multiple series | Fails (not yet implemented) |
+| Each series named after its property value | Fails |
+| `"Other"` appears when values > `BREAKDOWN_TOP_N` (10) | Fails |
+| Total series count is `BREAKDOWN_TOP_N + 1` | Fails |
+| Events with null/missing property → `"Other"` | Fails |
+| All series gap-filled to full date range | Fails |
+| Gaps in individual series filled with `0` | Fails |
+| `total_events` measure: correct per-value counts | Fails |
+| `unique_users` measure: uses resolved identities | Fails |
+| `sum` measure: correct per-value sums | Fails |
+| `average` measure: correct per-value averages | Fails |
+| `min` measure: correct per-value minimums | Fails |
+| `max` measure: correct per-value maximums | Fails |
+| Top N selected by occurrence frequency | Fails |
+
+**No integration gaps** — all HTTP-check criteria from the sprint contract are exercisable through direct handler calls, so the Evaluator has no leftover work.
+✓ Session 'TEST:F19:1' complete  ($0.6305)
+
+  ▶ GENERATE — F19 sprint 1: Extend trends API to support property breakdown returning top-N series plus an Other series
+
+→ Session : GEN:F19:1  (budget: $30)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F19-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.f19.test.ts
+Now let me read the existing trends route to understand what's there:
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+Now let me run the existing tests to see the current state:
+
+  [Bash] bun run test --reporter=verbose 2>&1 | tail -50
+
+  [Bash] cat package.json | grep -E '"scripts"|"test"|"lint"|"build"|"typecheck"' | head -20
+
+  [Bash] npx vitest run src/app/api/trends/route.f19.test.ts 2>&1 | tail -40
+Now I understand the codebase. Let me implement the breakdown logic in `route.ts`:
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Grep] breakdownBy|TrendsQueryParams|TrendsMeasure
+Good. Now I'll implement the breakdown logic in `route.ts`:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+Now I'll replace the core GET handler to add the breakdown path. Let me replace from the `const db = getDb();` section to the end:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+Now let's run the tests:
+
+  [Bash] npx vitest run src/app/api/trends/route.f19.test.ts 2>&1 | tail -30
+All 15 tests pass. Now let's run the full test suite, lint, and typecheck:
+
+  [Bash] npx vitest run 2>&1 | tail -15
+All 331 tests pass. Now lint and typecheck:
+
+  [Bash] npx biome check src/app/api/trends/route.ts 2>&1 | tail -20
+
+  [Bash] npx tsc --noEmit 2>&1 | tail -20
+I need to fix the lint formatting issue. Let me read the specific line:
+
+  [Bash] npx biome check src/app/api/trends/route.ts 2>&1 | head -30
+Let me auto-fix formatting and address the non-null assertion:
+
+  [Bash] npx biome check --write src/app/api/trends/route.ts 2>&1 | tail -10
+The formatter is fixed. Now I need to fix the non-null assertion warning. Let me read the current state of that section:
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Bash] npx biome check src/app/api/trends/route.ts 2>&1 | tail -5
+Lint is clean. Now check the full lint and the typecheck pre-existing errors:
+
+  [Bash] npx biome check 2>&1 | tail -5
+
+  [Bash] npx tsc --noEmit 2>&1 | grep "route.ts" | head -10
+Lint passes (9 warnings, no errors). TypeScript errors are only in pre-existing `f10-seed-route.test.ts`. Let me confirm these errors existed before my changes:
+
+  [Bash] npx tsc --noEmit 2>&1 | grep -v "f10-seed-route" | grep "error TS" | head -5
+No TypeScript errors outside the pre-existing `f10-seed-route.test.ts`. Now let's do the build check:
+
+  [Bash] npx next build 2>&1 | tail -15
+Build passes. Now let me do the HTTP checks. I'll start the dev server and run the checks:
+
+  [Bash] npx next dev --port 3099 &
+DEV_PID=$!
+echo "PID: $DEV_PID"
+sleep 5
+curl -s "http://localhost:3099/api/trends?eventName=P
+All HTTP checks pass:
+- `breakdownBy=page` → series length 6 (> 1) ✅
+- No `breakdownBy` → series length 1 ✅  
+- `breakdownBy=plan` with sum → series length 4 (> 1) ✅
+
+Now let me write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F19-draft-1.md
+F19 Sprint 1 is complete. Here's a summary:
+
+## What was implemented
+
+Extended `src/app/api/trends/route.ts` with property breakdown support:
+
+1. **Top-N value discovery** — SQL query finds the top `BREAKDOWN_TOP_N` (10) most frequent values for the breakdown property within the event name and date range.
+
+2. **Per-value series** — For each top value, computes a time series using the appropriate aggregation (total_events, unique_users, or numeric sum/avg/min/max).
+
+3. **"Other" series** — Captures events with null/missing breakdown property OR values outside the top N, always included in the response.
+
+4. **Gap-filling** — All breakdown series are padded with 0 for buckets with no matching events, ensuring consistent length across all series.
+
+5. **No-breakdown regression** — When `breakdownBy` is absent, the existing single-series behavior is completely unchanged.
+
+## Sprint contract results
+
+| Criterion | Result |
+|---|---|
+| Test suite (331 tests) | ✅ 0 failures |
+| Lint (`biome check`) | ✅ 0 errors |
+| Type check | ✅ No errors in modified files |
+| Build (`next build`) | ✅ Passes |
+| HTTP check: breakdown → series > 1 | ✅ series length 6 |
+| HTTP check: no breakdown → series = 1 | ✅ series length 1 |
+| HTTP check: sum breakdown → series > 1 | ✅ series length 4 |
+✓ Session 'GEN:F19:1' complete  ($1.1609)
+
+  ▶ EVALUATE — F19 sprint 1: Extend trends API to support property breakdown returning top-N series plus an Other series
+
+→ Session : EVAL:F19:1  (budget: $10)
+
+  [Agent] 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.f19.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Bash] bun run test 2>&1 | tail -30
+
+  [Bash] bun run test 2>&1 | tail -30
+
+  [Bash] export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" && which bun && bun run test 2>&1 | tail -30
+
+  [Bash] ls /Users/riccardocaranfil/.bun/bin/ 2>/dev/null || echo "no bun dir"; ls /usr/local/bin/bun 2>/dev/null || echo "no loc
+
+  [Bash] cat /private/tmp/claude-501/-Users-riccardocaranfil-Desktop-minipanel-blank/bf2b1fb8-d69b-428a-a810-fe3a1f0e5c15/tasks/b
+
+  [Bash] find / -name "bun" -type f 2>/dev/null | head -10
+
+  [Bash] sleep 10 && cat /private/tmp/claude-501/-Users-riccardocaranfil-Desktop-minipanel-blank/bf2b1fb8-d69b-428a-a810-fe3a1f0e
+
+  [Bash] cat /private/tmp/claude-501/-Users-riccardocaranfil-Desktop-minipanel-blank/bf2b1fb8-d69b-428a-a810-fe3a1f0e5c15/tasks/b
+
+  [Bash] echo $PATH && which node && which npm && which npx 2>/dev/null; ls /Users/riccardocaranfil/Desktop/minipanel-blank/node_
+
+  [Bash] cat /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Bash] npx vitest run 2>&1 | tail -30
+
+  [Bash] npx biome check 2>&1 | tail -20
+
+  [Bash] npx tsc --noEmit 2>&1 | tail -20
+
+  [Bash] npx next build 2>&1 | tail -30
+
+  [Bash] npx next dev --port 3000 > /tmp/dev-server.log 2>&1 &
+DEV_PID=$!
+echo "DEV_PID=$DEV_PID"
+# Wait for server to be ready
+f
+
+  [Bash] curl -s "http://localhost:3000/api/trends?eventName=Page+Viewed&startDate=2026-03-15&endDate=2026-04-14&breakdownBy=page
+
+  [Bash] curl -s "http://localhost:3000/api/trends?eventName=Page+Viewed&startDate=2026-03-15&endDate=2026-04-14" 2>&1 | head -10
+
+  [Bash] curl -s "http://localhost:3000/api/trends?eventName=Purchase+Completed&measure=sum&property=amount&startDate=2026-03-15&
+
+  [Bash] kill $(lsof -ti:3000) 2>/dev/null; true
+Now I have all results. Let me write the eval file.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F19-eval-1.md
+All sprint contract criteria verified independently. Here's the summary:
+
+**F19 — Property Breakdown API: APPROVED (10/10)**
+
+| Criterion | Result |
+|-----------|--------|
+| 331 tests, 0 failures | ✅ |
+| Lint exit 0 | ✅ (9 pre-existing warnings) |
+| Type check (no new errors) | ✅ (10 pre-existing errors in unrelated file) |
+| Build passes | ✅ |
+| Test file exists (16 cases) | ✅ |
+| HTTP: breakdown → series.length > 1 | ✅ (returned 6 series) |
+| HTTP: no breakdown → series.length === 1 | ✅ |
+| HTTP: sum+breakdown → series.length > 1 | ✅ (returned 4 series) |
+
+One cosmetic note: sum responses show floating-point precision artifacts (e.g. `1474.3899999999999`) — not a spec issue, but worth rounding if it reaches user-facing output.
+✓ Session 'EVAL:F19:1' complete  ($0.6808)
+✓ Feature F19 approved after 1 sprint(s) ✅  ($3.3744)

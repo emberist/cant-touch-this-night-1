@@ -6,10 +6,11 @@
  * on the read path for unique_users.
  *
  * F14 scope: total_events and unique_users measures only.
- * Numeric aggregation (sum/average/min/max) and breakdowns are F15/F16.
+ * Numeric aggregation (sum/average/min/max) added in F16.
+ * Property breakdown (breakdownBy) added in F19.
  */
 
-import { DEFAULT_DATE_RANGE_DAYS } from "@/lib/constants";
+import { BREAKDOWN_TOP_N, DEFAULT_DATE_RANGE_DAYS } from "@/lib/constants";
 import { getDb } from "@/lib/db";
 import type {
   ApiErrorResponse,
@@ -85,6 +86,8 @@ function generateWeeklyBuckets(startDate: string, endDate: string): string[] {
 // ---------------------------------------------------------------------------
 
 type BucketRow = { bucket: string; value: number };
+type BucketBreakdownRow = { bucket: string; prop_val: string; value: number };
+type TopValueRow = { prop_val: string };
 
 // ---------------------------------------------------------------------------
 // GET handler
@@ -131,7 +134,310 @@ export async function GET(request: Request): Promise<Response> {
     daysAgoUTC(DEFAULT_DATE_RANGE_DAYS - 1);
   const endDate = url.searchParams.get("endDate") ?? today;
 
+  const breakdownBy = url.searchParams.get("breakdownBy") ?? null;
+
   const db = getDb();
+
+  // Generate the full ordered bucket list for gap-filling.
+  const buckets =
+    granularity === "daily"
+      ? generateDailyBuckets(startDate, endDate)
+      : generateWeeklyBuckets(startDate, endDate);
+
+  // Bucket SQL expression — varies by granularity, with or without table alias.
+  const bucketExpr =
+    granularity === "daily"
+      ? "date(timestamp)"
+      : "date(timestamp, '-' || ((strftime('%w', timestamp) + 6) % 7) || ' days')";
+
+  const bucketExprAlias =
+    granularity === "daily"
+      ? "date(e.timestamp)"
+      : "date(e.timestamp, '-' || ((strftime('%w', e.timestamp) + 6) % 7) || ' days')";
+
+  /** Fill gaps in a bucket→value map with 0 for every bucket in range. */
+  function gapFill(m: Map<string, number>): TrendsDataPoint[] {
+    return buckets.map((date) => ({ date, value: m.get(date) ?? 0 }));
+  }
+
+  // ---------------------------------------------------------------------------
+  // BREAKDOWN PATH
+  // ---------------------------------------------------------------------------
+
+  if (breakdownBy !== null) {
+    // Step 1: Discover top N distinct values for the breakdown property.
+    const topValueRows = db
+      .prepare<unknown[], TopValueRow>(
+        `SELECT json_extract(properties, '$.' || ?) AS prop_val
+         FROM events
+         WHERE event_name = ?
+           AND date(timestamp) >= ?
+           AND date(timestamp) <= ?
+           AND json_extract(properties, '$.' || ?) IS NOT NULL
+         GROUP BY prop_val
+         ORDER BY COUNT(*) DESC
+         LIMIT ?`,
+      )
+      .all(
+        breakdownBy,
+        eventName,
+        startDate,
+        endDate,
+        breakdownBy,
+        BREAKDOWN_TOP_N,
+      );
+
+    const topValues: string[] = topValueRows.map((r) => r.prop_val);
+    const inPlaceholders = topValues.map(() => "?").join(", ");
+
+    // Maps: series name → bucket → value
+    const seriesMaps = new Map<string, Map<string, number>>();
+    for (const val of topValues) {
+      seriesMaps.set(val, new Map());
+    }
+    const otherMap = new Map<string, number>();
+
+    if (measure === "total_events") {
+      // Per top-value series
+      if (topValues.length > 0) {
+        const rows = db
+          .prepare<unknown[], BucketBreakdownRow>(
+            `SELECT ${bucketExpr} AS bucket,
+                    json_extract(properties, '$.' || ?) AS prop_val,
+                    COUNT(*) AS value
+             FROM events
+             WHERE event_name = ?
+               AND date(timestamp) >= ?
+               AND date(timestamp) <= ?
+               AND json_extract(properties, '$.' || ?) IN (${inPlaceholders})
+             GROUP BY bucket, prop_val`,
+          )
+          .all(
+            breakdownBy,
+            eventName,
+            startDate,
+            endDate,
+            breakdownBy,
+            ...topValues,
+          );
+        for (const row of rows) {
+          seriesMaps.get(row.prop_val)?.set(row.bucket, row.value);
+        }
+      }
+
+      // "Other" series — null/missing or non-top-N values
+      const otherRows = db
+        .prepare<unknown[], BucketRow>(
+          topValues.length > 0
+            ? `SELECT ${bucketExpr} AS bucket, COUNT(*) AS value
+               FROM events
+               WHERE event_name = ?
+                 AND date(timestamp) >= ?
+                 AND date(timestamp) <= ?
+                 AND (json_extract(properties, '$.' || ?) IS NULL
+                      OR json_extract(properties, '$.' || ?) NOT IN (${inPlaceholders}))
+               GROUP BY bucket`
+            : `SELECT ${bucketExpr} AS bucket, COUNT(*) AS value
+               FROM events
+               WHERE event_name = ?
+                 AND date(timestamp) >= ?
+                 AND date(timestamp) <= ?
+               GROUP BY bucket`,
+        )
+        .all(
+          ...(topValues.length > 0
+            ? ([
+                eventName,
+                startDate,
+                endDate,
+                breakdownBy,
+                breakdownBy,
+                ...topValues,
+              ] as unknown[])
+            : ([eventName, startDate, endDate] as unknown[])),
+        );
+      for (const row of otherRows) {
+        otherMap.set(row.bucket, row.value);
+      }
+    } else if (measure === "unique_users") {
+      // Per top-value series
+      if (topValues.length > 0) {
+        const rows = db
+          .prepare<unknown[], BucketBreakdownRow>(
+            `SELECT ${bucketExprAlias} AS bucket,
+                    json_extract(e.properties, '$.' || ?) AS prop_val,
+                    COUNT(DISTINCT COALESCE(e.user_id, im.user_id, e.device_id)) AS value
+             FROM events e
+             LEFT JOIN identity_mappings im ON e.device_id = im.device_id
+             WHERE e.event_name = ?
+               AND date(e.timestamp) >= ?
+               AND date(e.timestamp) <= ?
+               AND json_extract(e.properties, '$.' || ?) IN (${inPlaceholders})
+             GROUP BY bucket, prop_val`,
+          )
+          .all(
+            breakdownBy,
+            eventName,
+            startDate,
+            endDate,
+            breakdownBy,
+            ...topValues,
+          );
+        for (const row of rows) {
+          seriesMaps.get(row.prop_val)?.set(row.bucket, row.value);
+        }
+      }
+
+      // "Other" series
+      const otherRows = db
+        .prepare<unknown[], BucketRow>(
+          topValues.length > 0
+            ? `SELECT ${bucketExprAlias} AS bucket,
+                      COUNT(DISTINCT COALESCE(e.user_id, im.user_id, e.device_id)) AS value
+               FROM events e
+               LEFT JOIN identity_mappings im ON e.device_id = im.device_id
+               WHERE e.event_name = ?
+                 AND date(e.timestamp) >= ?
+                 AND date(e.timestamp) <= ?
+                 AND (json_extract(e.properties, '$.' || ?) IS NULL
+                      OR json_extract(e.properties, '$.' || ?) NOT IN (${inPlaceholders}))
+               GROUP BY bucket`
+            : `SELECT ${bucketExprAlias} AS bucket,
+                      COUNT(DISTINCT COALESCE(e.user_id, im.user_id, e.device_id)) AS value
+               FROM events e
+               LEFT JOIN identity_mappings im ON e.device_id = im.device_id
+               WHERE e.event_name = ?
+                 AND date(e.timestamp) >= ?
+                 AND date(e.timestamp) <= ?
+               GROUP BY bucket`,
+        )
+        .all(
+          ...(topValues.length > 0
+            ? ([
+                eventName,
+                startDate,
+                endDate,
+                breakdownBy,
+                breakdownBy,
+                ...topValues,
+              ] as unknown[])
+            : ([eventName, startDate, endDate] as unknown[])),
+        );
+      for (const row of otherRows) {
+        otherMap.set(row.bucket, row.value);
+      }
+    } else {
+      // Numeric aggregation: sum / average / min / max with breakdown
+      const prop = property as string;
+
+      const sqlAgg =
+        measure === "sum"
+          ? "SUM(CAST(json_extract(properties, '$.' || ?) AS REAL))"
+          : measure === "average"
+            ? "AVG(CAST(json_extract(properties, '$.' || ?) AS REAL))"
+            : measure === "min"
+              ? "MIN(CAST(json_extract(properties, '$.' || ?) AS REAL))"
+              : "MAX(CAST(json_extract(properties, '$.' || ?) AS REAL))";
+
+      const numericFilter = `json_extract(properties, '$.' || ?) IS NOT NULL
+               AND typeof(json_extract(properties, '$.' || ?)) IN ('integer', 'real')`;
+
+      // Per top-value series
+      // SELECT params order: [breakdownBy, prop(agg), eventName, startDate, endDate, prop, prop, breakdownBy, ...topValues]
+      if (topValues.length > 0) {
+        const rows = db
+          .prepare<unknown[], BucketBreakdownRow>(
+            `SELECT ${bucketExpr} AS bucket,
+                    json_extract(properties, '$.' || ?) AS prop_val,
+                    ${sqlAgg} AS value
+             FROM events
+             WHERE event_name = ?
+               AND date(timestamp) >= ?
+               AND date(timestamp) <= ?
+               AND ${numericFilter}
+               AND json_extract(properties, '$.' || ?) IN (${inPlaceholders})
+             GROUP BY bucket, prop_val`,
+          )
+          .all(
+            breakdownBy,
+            prop,
+            eventName,
+            startDate,
+            endDate,
+            prop,
+            prop,
+            breakdownBy,
+            ...topValues,
+          );
+        for (const row of rows) {
+          const val =
+            measure === "average"
+              ? Math.round(row.value * 100) / 100
+              : row.value;
+          seriesMaps.get(row.prop_val)?.set(row.bucket, val);
+        }
+      }
+
+      // "Other" series for numeric
+      // SELECT params order: [prop(agg), eventName, startDate, endDate, prop, prop, breakdownBy, breakdownBy, ...topValues]
+      const otherRows = db
+        .prepare<unknown[], BucketRow>(
+          topValues.length > 0
+            ? `SELECT ${bucketExpr} AS bucket,
+                      ${sqlAgg} AS value
+               FROM events
+               WHERE event_name = ?
+                 AND date(timestamp) >= ?
+                 AND date(timestamp) <= ?
+                 AND ${numericFilter}
+                 AND (json_extract(properties, '$.' || ?) IS NULL
+                      OR json_extract(properties, '$.' || ?) NOT IN (${inPlaceholders}))
+               GROUP BY bucket`
+            : `SELECT ${bucketExpr} AS bucket,
+                      ${sqlAgg} AS value
+               FROM events
+               WHERE event_name = ?
+                 AND date(timestamp) >= ?
+                 AND date(timestamp) <= ?
+                 AND ${numericFilter}
+               GROUP BY bucket`,
+        )
+        .all(
+          ...(topValues.length > 0
+            ? ([
+                prop,
+                eventName,
+                startDate,
+                endDate,
+                prop,
+                prop,
+                breakdownBy,
+                breakdownBy,
+                ...topValues,
+              ] as unknown[])
+            : ([prop, eventName, startDate, endDate, prop, prop] as unknown[])),
+        );
+      for (const row of otherRows) {
+        otherMap.set(
+          row.bucket,
+          measure === "average" ? Math.round(row.value * 100) / 100 : row.value,
+        );
+      }
+    }
+
+    // Assemble series: named top-N series + "Other"
+    const series: TrendsSeries[] = topValues.map((val) => ({
+      name: val,
+      data: gapFill(seriesMaps.get(val) ?? new Map()),
+    }));
+    series.push({ name: "Other", data: gapFill(otherMap) });
+
+    return Response.json({ series } satisfies TrendsResponse);
+  }
+
+  // ---------------------------------------------------------------------------
+  // SINGLE-SERIES PATH (no breakdownBy — existing behaviour unchanged)
+  // ---------------------------------------------------------------------------
 
   // Build a map from bucket-date → value using a single SQL aggregation query.
   const resultMap = new Map<string, number>();
@@ -154,7 +460,6 @@ export async function GET(request: Request): Promise<Response> {
       }
     } else {
       // Weekly — bucket date is the Monday of the week.
-      // Formula: date(ts, '-N days') where N = (dow + 6) % 7
       const rows = db
         .prepare<unknown[], BucketRow>(
           `SELECT date(timestamp, '-' || ((strftime('%w', timestamp) + 6) % 7) || ' days') AS bucket,
@@ -172,7 +477,6 @@ export async function GET(request: Request): Promise<Response> {
     }
   } else if (measure === "unique_users") {
     // unique_users — resolved identity = COALESCE(e.user_id, im.user_id, e.device_id).
-    // Resolution order matches resolveUserId: explicit user_id first, then mapped, then device.
     if (granularity === "daily") {
       const rows = db
         .prepare<unknown[], BucketRow>(
@@ -266,16 +570,7 @@ export async function GET(request: Request): Promise<Response> {
     }
   }
 
-  // Generate the full ordered bucket list and fill gaps with 0.
-  const buckets =
-    granularity === "daily"
-      ? generateDailyBuckets(startDate, endDate)
-      : generateWeeklyBuckets(startDate, endDate);
-
-  const data: TrendsDataPoint[] = buckets.map((date) => ({
-    date,
-    value: resultMap.get(date) ?? 0,
-  }));
+  const data: TrendsDataPoint[] = gapFill(resultMap);
 
   const series: TrendsSeries[] = [{ name: eventName, data }];
 

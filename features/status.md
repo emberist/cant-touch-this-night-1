@@ -1,5 +1,9 @@
 # Loop Lab — Status Timeline
 
+- `2026-04-14T17:49:37.618Z` **EVALUATE** — F19 sprint 1 — Extend trends API to support property breakdown returning top-N series plus an Other series
+- `2026-04-14T17:44:49.028Z` **GENERATE** — F19 sprint 1 — Extend trends API to support property breakdown returning top-N series plus an Other series
+- `2026-04-14T17:42:04.718Z` **TEST-WRITE** — F19 sprint 1 — Extend trends API to support property breakdown returning top-N series plus an Other series
+- `2026-04-14T17:40:01.899Z` **PLAN** — F19 — Extend trends API to support property breakdown returning top-N series plus an Other series
 - `2026-04-14T17:37:37.243Z` **EVALUATE** — F18 sprint 1 — Add numeric aggregation measure selector and property dropdown to the Insights page
 - `2026-04-14T17:34:01.372Z` **GENERATE** — F18 sprint 1 — Add numeric aggregation measure selector and property dropdown to the Insights page
 - `2026-04-14T17:31:14.737Z` **TEST-WRITE** — F18 sprint 1 — Add numeric aggregation measure selector and property dropdown to the Insights page
