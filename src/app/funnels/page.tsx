@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import FunnelChart from "@/components/funnels/funnel-chart";
+import AutocompleteDropdown from "@/components/ui/autocomplete-dropdown";
 import ControlLabel from "@/components/ui/control-label";
 import EmptyState from "@/components/ui/empty-state";
 import ErrorBanner from "@/components/ui/error-banner";
@@ -41,6 +42,10 @@ function today(): string {
 
 export default function FunnelsPage(): React.ReactElement {
   const [eventNames, setEventNames] = useState<string[]>([]);
+  const eventNameOptions = useMemo(
+    () => eventNames.map((n) => ({ label: n, value: n })),
+    [eventNames],
+  );
   const [steps, setSteps] = useState<string[]>(["", ""]);
   const [startDate, setStartDate] = useState<string>(() =>
     daysAgo(DEFAULT_DATE_RANGE_DAYS),
@@ -190,18 +195,13 @@ export default function FunnelsPage(): React.ReactElement {
                 <span className="shrink-0 w-6 text-center text-xs font-semibold text-zinc-400 dark:text-zinc-500">
                   {index + 1}
                 </span>
-                <select
+                <AutocompleteDropdown
+                  options={eventNameOptions}
                   value={step}
-                  onChange={(e) => handleStepChange(index, e.target.value)}
-                  className="flex-1 text-sm border border-zinc-200 dark:border-zinc-700 rounded-md px-3 py-1.5 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-500"
-                >
-                  <option value="">Select an event…</option>
-                  {eventNames.map((name) => (
-                    <option key={name} value={name}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
+                  onChange={(value) => handleStepChange(index, value)}
+                  placeholder="Select an event…"
+                  className="flex-1"
+                />
                 {steps.length > FUNNEL_MIN_STEPS && (
                   <button
                     type="button"

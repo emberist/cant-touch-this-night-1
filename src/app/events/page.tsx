@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import AutocompleteDropdown from "@/components/ui/autocomplete-dropdown";
 import EmptyState from "@/components/ui/empty-state";
 import ErrorBanner from "@/components/ui/error-banner";
 import LoadingSpinner from "@/components/ui/loading-spinner";
@@ -173,6 +174,11 @@ export default function EventExplorerPage(): React.ReactElement {
 
   const limit = DEFAULT_PAGE_SIZE;
 
+  const eventNameOptions = useMemo(
+    () => eventNames.map((n) => ({ label: n, value: n })),
+    [eventNames],
+  );
+
   // Fetch distinct event names once on mount
   useEffect(() => {
     fetch("/api/events/names")
@@ -245,25 +251,17 @@ export default function EventExplorerPage(): React.ReactElement {
 
       {/* Toolbar */}
       <div className="mb-4 flex items-center gap-3">
-        <label
-          htmlFor="event-name-filter"
-          className="text-sm font-medium text-zinc-600 dark:text-zinc-400 shrink-0"
-        >
+        <span className="text-sm font-medium text-zinc-600 dark:text-zinc-400 shrink-0">
           Filter by event
-        </label>
-        <select
-          id="event-name-filter"
+        </span>
+        <AutocompleteDropdown
+          options={eventNameOptions}
           value={selectedEventName}
-          onChange={(e) => handleFilterChange(e.target.value)}
-          className="text-sm border border-zinc-200 dark:border-zinc-700 rounded-md px-3 py-1.5 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-500 min-w-[200px]"
-        >
-          <option value="">All Events</option>
-          {eventNames.map((name) => (
-            <option key={name} value={name}>
-              {name}
-            </option>
-          ))}
-        </select>
+          onChange={handleFilterChange}
+          placeholder="All Events"
+          allowEmpty
+          className="min-w-[200px]"
+        />
       </div>
 
       {/* Error banner */}

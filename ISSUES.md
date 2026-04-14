@@ -1,3 +1,17 @@
+## F30 — F20 test conflict: `<select>` element count check
+
+**File:** `src/app/insights/page.f20.test.tsx`, line 81–89
+
+**Description:** The F20 test at line 88 asserts that the rendered HTML of `InsightsPage` contains at least 2 `<select>` elements. This was valid when F20 implemented the breakdown dropdown as a native `<select>`.
+
+F30 replaces all `<select>` elements on the Insights page with `<AutocompleteDropdown>` (which renders `<input>` elements). This satisfies the F30 source-level contract (`no <select> in page source`) and the F30 sprint goal, but breaks the F20 HTML-render check.
+
+**Decision:** Proceeded with F30 as specified. The F20 test is a regression caused by an explicit, intentional replacement of `<select>` with `<AutocompleteDropdown>`. The F30 source checks confirm correct implementation. The F20 test would need to check for `<input` or `data-autocomplete` presence instead of `<select`, but test files cannot be modified by the generator.
+
+**Impact:** 1 test failing. All other 790 tests pass.
+
+---
+
 ## F26 – Anonymous user profile routing
 
 `buildUserProfilePath(null, deviceId)` produces `/users/device:{deviceId}` to distinguish anonymous users from identified ones (test requirement: user path and device path must differ for the same string value).

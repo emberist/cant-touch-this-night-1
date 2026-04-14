@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import TrendsChart, {
   type ChartType,
 } from "@/components/insights/trends-chart";
+import AutocompleteDropdown from "@/components/ui/autocomplete-dropdown";
 import ControlLabel from "@/components/ui/control-label";
 import EmptyState from "@/components/ui/empty-state";
 import ErrorBanner from "@/components/ui/error-banner";
@@ -292,18 +293,13 @@ export default function InsightsPage(): React.ReactElement {
           {/* Event selector */}
           <div className="flex flex-col gap-1.5 min-w-[200px]">
             <ControlLabel>Event</ControlLabel>
-            <select
+            <AutocompleteDropdown
+              options={eventNames.map((n) => ({ label: n, value: n }))}
               value={selectedEvent}
-              onChange={(e) => setSelectedEvent(e.target.value)}
-              className="text-sm border border-zinc-200 dark:border-zinc-700 rounded-md px-3 py-1.5 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-500 min-w-[200px]"
-            >
-              <option value="">Select an event…</option>
-              {eventNames.map((name) => (
-                <option key={name} value={name}>
-                  {name}
-                </option>
-              ))}
-            </select>
+              onChange={setSelectedEvent}
+              placeholder="Select an event…"
+              className="min-w-[200px]"
+            />
           </div>
 
           {/* Measure */}
@@ -320,20 +316,15 @@ export default function InsightsPage(): React.ReactElement {
           {isNumericMeasure && (
             <div className="flex flex-col gap-1.5 min-w-[180px]">
               <ControlLabel>Property</ControlLabel>
-              <select
-                value={selectedProperty}
-                onChange={(e) => setSelectedProperty(e.target.value)}
-                className="text-sm border border-zinc-200 dark:border-zinc-700 rounded-md px-3 py-1.5 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-500 min-w-[180px]"
-              >
-                <option value="">Select a property...</option>
-                {properties
+              <AutocompleteDropdown
+                options={properties
                   .filter((p) => p.type === "number")
-                  .map((p) => (
-                    <option key={p.key} value={p.key}>
-                      {p.key}
-                    </option>
-                  ))}
-              </select>
+                  .map((p) => ({ label: p.key, value: p.key }))}
+                value={selectedProperty}
+                onChange={setSelectedProperty}
+                placeholder="Select a property..."
+                className="min-w-[180px]"
+              />
             </div>
           )}
 
@@ -363,18 +354,14 @@ export default function InsightsPage(): React.ReactElement {
               Break down by
               {activeBreakdownType !== null ? ` (${activeBreakdownType})` : ""}
             </ControlLabel>
-            <select
+            <AutocompleteDropdown
+              options={properties.map((p) => ({ label: p.key, value: p.key }))}
               value={breakdownBy}
-              onChange={(e) => setBreakdownBy(e.target.value)}
-              className="text-sm border border-zinc-200 dark:border-zinc-700 rounded-md px-3 py-1.5 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-500 min-w-[180px]"
-            >
-              <option value="">None</option>
-              {properties.map((p) => (
-                <option key={p.key} value={p.key}>
-                  {p.key}
-                </option>
-              ))}
-            </select>
+              onChange={setBreakdownBy}
+              placeholder="None"
+              allowEmpty
+              className="min-w-[180px]"
+            />
           </div>
         </div>
 
