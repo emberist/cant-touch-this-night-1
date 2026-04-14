@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import FunnelChart from "@/components/funnels/funnel-chart";
+import ControlLabel from "@/components/ui/control-label";
 import EmptyState from "@/components/ui/empty-state";
 import ErrorBanner from "@/components/ui/error-banner";
 import LoadingSpinner from "@/components/ui/loading-spinner";
@@ -34,18 +35,6 @@ function today(): string {
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
-
-function ControlLabel({
-  children,
-}: {
-  children: React.ReactNode;
-}): React.ReactElement {
-  return (
-    <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">
-      {children}
-    </span>
-  );
-}
 
 // ─── Page component ───────────────────────────────────────────────────────────
 

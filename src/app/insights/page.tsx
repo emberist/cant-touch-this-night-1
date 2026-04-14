@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import TrendsChart, {
   type ChartType,
 } from "@/components/insights/trends-chart";
+import ControlLabel from "@/components/ui/control-label";
 import EmptyState from "@/components/ui/empty-state";
 import ErrorBanner from "@/components/ui/error-banner";
 import { DATE_RANGE_PRESETS, DEFAULT_DATE_RANGE_DAYS } from "@/lib/constants";
@@ -61,18 +62,6 @@ function ToggleGroup<T extends string>({
         </button>
       ))}
     </div>
-  );
-}
-
-function ControlLabel({
-  children,
-}: {
-  children: React.ReactNode;
-}): React.ReactElement {
-  return (
-    <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wide">
-      {children}
-    </span>
   );
 }
 

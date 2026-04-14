@@ -16,22 +16,8 @@ import {
   YAxis,
 } from "recharts";
 import LoadingSpinner from "@/components/ui/loading-spinner";
+import { CHART_COLORS } from "@/lib/colors";
 import type { TrendsSeries } from "@/lib/types/api";
-
-// ─── Chart palette ────────────────────────────────────────────────────────────
-
-const CHART_COLORS = [
-  "#6366f1",
-  "#22c55e",
-  "#f59e0b",
-  "#ef4444",
-  "#8b5cf6",
-  "#06b6d4",
-  "#f97316",
-  "#ec4899",
-  "#14b8a6",
-  "#84cc16",
-];
 
 // ─── Formatters ───────────────────────────────────────────────────────────────
 

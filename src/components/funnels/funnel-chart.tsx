@@ -1,19 +1,12 @@
 import type React from "react";
 import EmptyState from "@/components/ui/empty-state";
+import { FUNNEL_STEP_COLORS } from "@/lib/colors";
 import type { FunnelStep } from "@/lib/types/api";
 
 interface FunnelChartProps {
   steps: FunnelStep[];
   overallConversion: number;
 }
-
-const BAR_COLORS = [
-  "bg-indigo-500",
-  "bg-violet-500",
-  "bg-purple-500",
-  "bg-fuchsia-500",
-  "bg-pink-500",
-] as const;
 
 export default function FunnelChart({
   steps,
@@ -30,7 +23,7 @@ export default function FunnelChart({
       {steps.map((step, index) => {
         const barWidth =
           step1Count > 0 ? Math.round((step.count / step1Count) * 100) : 0;
-        const color = BAR_COLORS[index % BAR_COLORS.length];
+        const color = FUNNEL_STEP_COLORS[index % FUNNEL_STEP_COLORS.length];
 
         return (
           <div key={step.stepNumber}>

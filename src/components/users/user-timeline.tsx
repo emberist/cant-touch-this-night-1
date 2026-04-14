@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import ErrorBanner from "@/components/ui/error-banner";
 import LoadingSpinner from "@/components/ui/loading-spinner";
+import { eventBadgeColor } from "@/lib/colors";
 import { DEFAULT_PAGE_SIZE } from "@/lib/constants";
 import type { ResolvedEvent, UserProfileDetail } from "@/lib/types/api";
 import type { PropertyValue } from "@/lib/types/domain";
@@ -31,30 +32,6 @@ export function formatEventTimestamp(isoString: string): string {
 export function getSourceDeviceLabel(deviceId: string | null): string {
   if (deviceId !== null) return deviceId;
   return "Direct";
-}
-
-// ─── Event badge color mapping ────────────────────────────────────────────────
-
-const EVENT_COLORS: Record<string, string> = {
-  "Page Viewed":
-    "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
-  "Button Clicked":
-    "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400",
-  "Signup Started":
-    "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400",
-  "Signup Completed":
-    "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400",
-  "Purchase Completed":
-    "bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400",
-  "Feature Used":
-    "bg-orange-100 text-orange-700 dark:bg-orange-900/30 dark:text-orange-400",
-};
-
-const FALLBACK_COLOR =
-  "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300";
-
-function eventBadgeColor(name: string): string {
-  return EVENT_COLORS[name] ?? FALLBACK_COLOR;
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────

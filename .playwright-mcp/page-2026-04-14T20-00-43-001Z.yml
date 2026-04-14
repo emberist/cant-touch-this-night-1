@@ -1,0 +1,74 @@
+- generic [active] [ref=e1]:
+  - complementary [ref=e2]:
+    - generic [ref=e3]: MiniPanel
+    - navigation [ref=e4]:
+      - list [ref=e5]:
+        - listitem [ref=e6]:
+          - link "Event Explorer" [ref=e7] [cursor=pointer]:
+            - /url: /events
+        - listitem [ref=e8]:
+          - link "Insights" [ref=e9] [cursor=pointer]:
+            - /url: /insights
+        - listitem [ref=e10]:
+          - link "Funnels" [ref=e11] [cursor=pointer]:
+            - /url: /funnels
+        - listitem [ref=e12]:
+          - link "Users" [ref=e13] [cursor=pointer]:
+            - /url: /users
+  - main [ref=e14]:
+    - generic [ref=e15]:
+      - generic [ref=e16]:
+        - heading "Insights" [level=1] [ref=e17]
+        - paragraph [ref=e18]: Visualize event trends over time
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]:
+            - generic [ref=e22]: Event
+            - combobox [ref=e23]:
+              - option "Select an event…" [selected]
+              - option "Button Clicked"
+              - option "Feature Used"
+              - option "Page Viewed"
+              - option "Purchase Completed"
+              - option "Signup Completed"
+              - option "Signup Started"
+          - generic [ref=e24]:
+            - generic [ref=e25]: Measure
+            - generic [ref=e26]:
+              - button "Total Events" [ref=e27]
+              - button "Unique Users" [ref=e28]
+              - button "Sum" [ref=e29]
+              - button "Average" [ref=e30]
+              - button "Min" [ref=e31]
+              - button "Max" [ref=e32]
+          - generic [ref=e33]:
+            - generic [ref=e34]: Granularity
+            - generic [ref=e35]:
+              - button "Daily" [ref=e36]
+              - button "Weekly" [ref=e37]
+          - generic [ref=e38]:
+            - generic [ref=e39]: Chart type
+            - generic [ref=e40]:
+              - button "Line" [ref=e41]
+              - button "Bar" [ref=e42]
+              - button "Area" [ref=e43]
+          - generic [ref=e44]:
+            - generic [ref=e45]: Break down by
+            - combobox [ref=e46]:
+              - option "None" [selected]
+        - generic [ref=e47]:
+          - generic [ref=e48]: Date range
+          - generic [ref=e49]:
+            - button "7d" [ref=e50]
+            - button "30d" [ref=e51]
+            - button "90d" [ref=e52]
+          - generic [ref=e53]:
+            - textbox [ref=e54]: 2026-03-15
+            - generic [ref=e55]: —
+            - textbox [ref=e56]: 2026-04-14
+      - generic [ref=e58]:
+        - paragraph [ref=e59]: Select an event to view trends
+        - paragraph [ref=e60]: Choose an event from the selector above to begin
+  - button "Open Next.js Dev Tools" [ref=e66] [cursor=pointer]:
+    - img [ref=e67]
+  - alert [ref=e70]

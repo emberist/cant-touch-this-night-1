@@ -1,0 +1,64 @@
+- generic [active] [ref=e1]:
+  - complementary [ref=e2]:
+    - generic [ref=e3]: MiniPanel
+    - navigation [ref=e4]:
+      - list [ref=e5]:
+        - listitem [ref=e6]:
+          - link "Event Explorer" [ref=e7] [cursor=pointer]:
+            - /url: /events
+        - listitem [ref=e8]:
+          - link "Insights" [ref=e9] [cursor=pointer]:
+            - /url: /insights
+        - listitem [ref=e10]:
+          - link "Funnels" [ref=e11] [cursor=pointer]:
+            - /url: /funnels
+        - listitem [ref=e12]:
+          - link "Users" [ref=e13] [cursor=pointer]:
+            - /url: /users
+  - main [ref=e14]:
+    - generic [ref=e15]:
+      - generic [ref=e16]:
+        - heading "Funnels" [level=1] [ref=e17]
+        - paragraph [ref=e18]: Analyze conversion through sequences of events
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - text: Funnel steps
+          - generic [ref=e21]:
+            - generic [ref=e22]:
+              - generic [ref=e23]: "1"
+              - combobox [ref=e24]:
+                - option "Select an event…" [selected]
+                - option "Button Clicked"
+                - option "Feature Used"
+                - option "Page Viewed"
+                - option "Purchase Completed"
+                - option "Signup Completed"
+                - option "Signup Started"
+            - generic [ref=e25]:
+              - generic [ref=e26]: "2"
+              - combobox [ref=e27]:
+                - option "Select an event…" [selected]
+                - option "Button Clicked"
+                - option "Feature Used"
+                - option "Page Viewed"
+                - option "Purchase Completed"
+                - option "Signup Completed"
+                - option "Signup Started"
+          - button "+ Add Step" [ref=e28]
+        - generic [ref=e29]:
+          - generic [ref=e30]: Date range
+          - generic [ref=e31]:
+            - button "7d" [ref=e32]
+            - button "30d" [ref=e33]
+            - button "90d" [ref=e34]
+          - generic [ref=e35]:
+            - textbox [ref=e36]: 2026-03-15
+            - generic [ref=e37]: —
+            - textbox [ref=e38]: 2026-04-14
+        - button "Analyze" [disabled] [ref=e40]
+      - generic [ref=e42]:
+        - paragraph [ref=e43]: Define funnel steps and click Analyze
+        - paragraph [ref=e44]: Select at least 2 events to begin
+  - button "Open Next.js Dev Tools" [ref=e50] [cursor=pointer]:
+    - img [ref=e51]
+  - alert [ref=e54]

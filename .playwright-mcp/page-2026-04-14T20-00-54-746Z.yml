@@ -1,0 +1,31 @@
+- generic [active] [ref=e1]:
+  - complementary [ref=e2]:
+    - generic [ref=e3]: MiniPanel
+    - navigation [ref=e4]:
+      - list [ref=e5]:
+        - listitem [ref=e6]:
+          - link "Event Explorer" [ref=e7] [cursor=pointer]:
+            - /url: /events
+        - listitem [ref=e8]:
+          - link "Insights" [ref=e9] [cursor=pointer]:
+            - /url: /insights
+        - listitem [ref=e10]:
+          - link "Funnels" [ref=e11] [cursor=pointer]:
+            - /url: /funnels
+        - listitem [ref=e12]:
+          - link "Users" [ref=e13] [cursor=pointer]:
+            - /url: /users
+  - main [ref=e14]:
+    - generic [ref=e15]:
+      - generic [ref=e16]:
+        - heading "Users" [level=1] [ref=e17]
+        - paragraph [ref=e18]: Search for users by identity or device ID to view their profile and event history.
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic:
+            - img
+          - searchbox "Search by email, user ID, or device ID…" [ref=e21]
+        - paragraph [ref=e24]: Search by user identity (email, user ID) or device ID.
+  - button "Open Next.js Dev Tools" [ref=e30] [cursor=pointer]:
+    - img [ref=e31]
+  - alert [ref=e34]
