@@ -465,7 +465,7 @@ describe("GET /api/events", () => {
 
     const event = body.events.find((e) => e.id === "e1");
     expect(event).toBeDefined();
-    expect(Object.prototype.hasOwnProperty.call(event, "resolvedUserId")).toBe(true);
+    expect(Object.hasOwn(event, "resolvedUserId")).toBe(true);
     expect(event?.resolvedUserId).toBeNull();
   });
 
@@ -718,7 +718,7 @@ describe("GET /api/events", () => {
     const event = body.events[0];
     expect(event).toBeDefined();
     for (const field of ["id", "eventName", "deviceId", "userId", "properties", "timestamp", "resolvedUserId"]) {
-      expect(Object.prototype.hasOwnProperty.call(event, field), `missing field: ${field}`).toBe(true);
+      expect(Object.hasOwn(event, field), `missing field: ${field}`).toBe(true);
     }
   });
 });

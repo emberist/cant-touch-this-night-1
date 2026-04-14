@@ -153,7 +153,7 @@ describe("GET /api/events/names", () => {
     expect(res.status).toBe(200);
     const body = await res.json() as Record<string, unknown>;
 
-    expect(Object.prototype.hasOwnProperty.call(body, "names")).toBe(true);
+    expect(Object.hasOwn(body, "names")).toBe(true);
     expect(Array.isArray(body.names)).toBe(true);
     expect(typeof (body.names as string[])[0]).toBe("string");
   });

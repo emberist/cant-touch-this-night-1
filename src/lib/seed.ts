@@ -113,9 +113,10 @@ function paretoEventCount(
   rand: () => number,
 ): number {
   // Simple power-law: weight proportional to (totalUsers - userIndex)^1.5
-  const weight = Math.pow(totalUsers - userIndex, 1.5);
-  const totalWeight = Array.from({ length: totalUsers }, (_, i) =>
-    Math.pow(totalUsers - i, 1.5),
+  const weight = (totalUsers - userIndex) ** 1.5;
+  const totalWeight = Array.from(
+    { length: totalUsers },
+    (_, i) => (totalUsers - i) ** 1.5,
   ).reduce((a, b) => a + b, 0);
   const base = Math.floor((weight / totalWeight) * totalEvents);
   return Math.max(

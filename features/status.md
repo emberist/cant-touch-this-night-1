@@ -1,5 +1,9 @@
 # Loop Lab — Status Timeline
 
+- `2026-04-14T19:24:34.694Z` **EVALUATE** — F26 sprint 1 — Build Users page with search input, results list, and profile detail view with event timeline
+- `2026-04-14T19:19:28.208Z` **GENERATE** — F26 sprint 1 — Build Users page with search input, results list, and profile detail view with event timeline
+- `2026-04-14T19:17:00.119Z` **TEST-WRITE** — F26 sprint 1 — Build Users page with search input, results list, and profile detail view with event timeline
+- `2026-04-14T19:14:18.586Z` **PLAN** — F26 — Build Users page with search input, results list, and profile detail view with event timeline
 - `2026-04-14T19:11:42.907Z` **EVALUATE** — F25 sprint 1 — Create GET /api/users/:id endpoint returning identity cluster, metadata, and paginated event timeline
 - `2026-04-14T19:09:27.722Z` **GENERATE** — F25 sprint 1 — Create GET /api/users/:id endpoint returning identity cluster, metadata, and paginated event timeline
 - `2026-04-14T19:07:03.691Z` **TEST-WRITE** — F25 sprint 1 — Create GET /api/users/:id endpoint returning identity cluster, metadata, and paginated event timeline
