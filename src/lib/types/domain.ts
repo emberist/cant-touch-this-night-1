@@ -31,6 +31,23 @@ export interface IdentityMapping {
   createdAt: string;
 }
 
+/** The type of a saved query — either a trends analysis or a funnel. */
+export type SavedQueryType = "trends" | "funnel";
+
+/** A persisted analysis configuration that can be reloaded later. */
+export interface SavedQuery {
+  /** Unique identifier for this saved query. */
+  id: string;
+  /** Human-readable name for the saved query. */
+  name: string;
+  /** Whether this is a trends or funnel query. */
+  type: SavedQueryType;
+  /** The full set of parameters defining the query. */
+  config: Record<string, unknown>;
+  /** ISO 8601 timestamp of when the query was saved. */
+  createdAt: string;
+}
+
 /** Aggregated view of a resolved user and all their associated devices. */
 export interface UserProfile {
   /** The resolved user identity. */

@@ -1,0 +1,67 @@
+- generic [active] [ref=e1]:
+  - complementary [ref=e2]:
+    - generic [ref=e3]: MiniPanel
+    - navigation [ref=e4]:
+      - list [ref=e5]:
+        - listitem [ref=e6]:
+          - link "Event Explorer" [ref=e7] [cursor=pointer]:
+            - /url: /events
+        - listitem [ref=e8]:
+          - link "Insights" [ref=e9] [cursor=pointer]:
+            - /url: /insights
+        - listitem [ref=e10]:
+          - link "Funnels" [ref=e11] [cursor=pointer]:
+            - /url: /funnels
+        - listitem [ref=e12]:
+          - link "Users" [ref=e13] [cursor=pointer]:
+            - /url: /users
+  - main [ref=e14]:
+    - generic [ref=e15]:
+      - generic [ref=e16]:
+        - generic [ref=e17]:
+          - heading "Funnels" [level=1] [ref=e18]
+          - paragraph [ref=e19]: Analyze conversion through sequences of events
+        - button "Saved queries" [ref=e21]:
+          - img [ref=e22]
+          - text: Saved
+          - img [ref=e26]
+      - generic [ref=e28]:
+        - generic [ref=e29]:
+          - text: Funnel steps
+          - generic [ref=e30]:
+            - generic [ref=e31]:
+              - generic [ref=e32]: "1"
+              - combobox [ref=e33]:
+                - option "Select an event…" [selected]
+                - option "Button Clicked"
+                - option "Feature Used"
+                - option "Page Viewed"
+                - option "Purchase Completed"
+                - option "Signup Completed"
+                - option "Signup Started"
+            - generic [ref=e34]:
+              - generic [ref=e35]: "2"
+              - combobox [ref=e36]:
+                - option "Select an event…" [selected]
+                - option "Button Clicked"
+                - option "Feature Used"
+                - option "Page Viewed"
+                - option "Purchase Completed"
+                - option "Signup Completed"
+                - option "Signup Started"
+          - button "+ Add Step" [ref=e37]
+        - generic [ref=e38]:
+          - generic [ref=e39]: Date range
+          - generic [ref=e40]:
+            - button "7d" [ref=e41]
+            - button "30d" [ref=e42]
+            - button "90d" [ref=e43]
+          - generic [ref=e44]:
+            - textbox [ref=e45]: 2026-03-15
+            - generic [ref=e46]: —
+            - textbox [ref=e47]: 2026-04-14
+        - button "Analyze" [disabled] [ref=e49]
+      - generic [ref=e51]:
+        - paragraph [ref=e52]: Define funnel steps and click Analyze
+        - paragraph [ref=e53]: Select at least 2 events to begin
+  - alert [ref=e54]

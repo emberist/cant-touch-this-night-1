@@ -16,6 +16,9 @@ export type {
   PropertyMeta,
   PropertyMetaResponse,
   ResolvedEvent,
+  SavedQueryCreateRequest,
+  SavedQueryListResponse,
+  SavedQueryResponse,
   TrendsDataPoint,
   TrendsGranularity,
   TrendsMeasure,
@@ -32,5 +35,7 @@ export type {
   Event,
   IdentityMapping,
   PropertyValue,
+  SavedQuery,
+  SavedQueryType,
   UserProfile,
 } from "./domain";

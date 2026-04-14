@@ -6,6 +6,7 @@ import ControlLabel from "@/components/ui/control-label";
 import EmptyState from "@/components/ui/empty-state";
 import ErrorBanner from "@/components/ui/error-banner";
 import LoadingSpinner from "@/components/ui/loading-spinner";
+import SavedQueriesDropdown from "@/components/ui/saved-queries-dropdown";
 import {
   DATE_RANGE_PRESETS,
   DEFAULT_DATE_RANGE_DAYS,
@@ -97,6 +98,33 @@ export default function FunnelsPage(): React.ReactElement {
   const filledSteps = steps.filter((s) => s.trim() !== "");
   const canAnalyze = filledSteps.length >= FUNNEL_MIN_STEPS;
 
+  function getCurrentConfig(): Record<string, unknown> {
+    return { steps, startDate, endDate };
+  }
+
+  function handleLoad(config: Record<string, unknown>): void {
+    const defaults: Record<string, unknown> = {
+      steps: ["", ""],
+      startDate: daysAgo(DEFAULT_DATE_RANGE_DAYS),
+      endDate: today(),
+    };
+    const restored = { ...defaults, ...config };
+
+    if (Array.isArray(restored.steps)) {
+      const loaded = (restored.steps as unknown[]).filter(
+        (s) => typeof s === "string",
+      );
+      if (loaded.length >= FUNNEL_MIN_STEPS) {
+        setSteps(loaded as string[]);
+      }
+    }
+    if (typeof restored.startDate === "string")
+      setStartDate(restored.startDate);
+    if (typeof restored.endDate === "string") setEndDate(restored.endDate);
+    setActivePreset(0);
+    setResult(null);
+  }
+
   const analyze = useCallback(() => {
     if (!canAnalyze) return;
 
@@ -131,16 +159,23 @@ export default function FunnelsPage(): React.ReactElement {
   return (
     <div className="p-8 max-w-[900px]">
       {/* Header */}
-      <div className="mb-6">
-        <h1
-          className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100"
-          data-testid="page-funnels"
-        >
-          Funnels
-        </h1>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-          Analyze conversion through sequences of events
-        </p>
+      <div className="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h1
+            className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100"
+            data-testid="page-funnels"
+          >
+            Funnels
+          </h1>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            Analyze conversion through sequences of events
+          </p>
+        </div>
+        <SavedQueriesDropdown
+          type="funnel"
+          getCurrentConfig={getCurrentConfig}
+          onLoad={handleLoad}
+        />
       </div>
 
       {/* Controls card */}

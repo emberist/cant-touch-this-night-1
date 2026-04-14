@@ -33,6 +33,16 @@ function initSchema(db: Database.Database): void {
     );
 
     CREATE INDEX IF NOT EXISTS idx_identity_mappings_user_id ON identity_mappings (user_id);
+
+    CREATE TABLE IF NOT EXISTS saved_queries (
+      id         TEXT PRIMARY KEY,
+      name       TEXT NOT NULL,
+      type       TEXT NOT NULL,
+      config     TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_saved_queries_type ON saved_queries (type);
   `);
 }
 
@@ -66,6 +76,7 @@ export function clearAllData(db: Database.Database = getDb()): void {
   const doDelete = db.transaction(() => {
     db.prepare("DELETE FROM events").run();
     db.prepare("DELETE FROM identity_mappings").run();
+    db.prepare("DELETE FROM saved_queries").run();
   });
   doDelete();
 }

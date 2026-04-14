@@ -7,6 +7,7 @@ import TrendsChart, {
 import ControlLabel from "@/components/ui/control-label";
 import EmptyState from "@/components/ui/empty-state";
 import ErrorBanner from "@/components/ui/error-banner";
+import SavedQueriesDropdown from "@/components/ui/saved-queries-dropdown";
 import { DATE_RANGE_PRESETS, DEFAULT_DATE_RANGE_DAYS } from "@/lib/constants";
 import type {
   EventNamesResponse,
@@ -217,6 +218,37 @@ export default function InsightsPage(): React.ReactElement {
     }
   }
 
+  function getCurrentConfig(): Record<string, unknown> {
+    return {
+      selectedEvent,
+      measure,
+      granularity,
+      startDate,
+      endDate,
+      chartType,
+      selectedProperty,
+      breakdownBy,
+    };
+  }
+
+  function handleLoad(config: Record<string, unknown>): void {
+    if (typeof config.selectedEvent === "string")
+      setSelectedEvent(config.selectedEvent);
+    if (typeof config.measure === "string")
+      setMeasure(config.measure as TrendsMeasure);
+    if (typeof config.granularity === "string")
+      setGranularity(config.granularity as TrendsGranularity);
+    if (typeof config.startDate === "string") setStartDate(config.startDate);
+    if (typeof config.endDate === "string") setEndDate(config.endDate);
+    if (typeof config.chartType === "string")
+      setChartType(config.chartType as ChartType);
+    if (typeof config.selectedProperty === "string")
+      setSelectedProperty(config.selectedProperty);
+    if (typeof config.breakdownBy === "string")
+      setBreakdownBy(config.breakdownBy);
+    setActivePreset(0);
+  }
+
   function applyPreset(days: number): void {
     setActivePreset(days);
     setStartDate(daysAgo(days));
@@ -235,16 +267,23 @@ export default function InsightsPage(): React.ReactElement {
   return (
     <div className="p-8 max-w-[1200px]">
       {/* Header */}
-      <div className="mb-6">
-        <h1
-          className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100"
-          data-testid="page-insights"
-        >
-          Insights
-        </h1>
-        <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-          Visualize event trends over time
-        </p>
+      <div className="mb-6 flex items-start justify-between gap-4">
+        <div>
+          <h1
+            className="text-2xl font-semibold text-zinc-900 dark:text-zinc-100"
+            data-testid="page-insights"
+          >
+            Insights
+          </h1>
+          <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+            Visualize event trends over time
+          </p>
+        </div>
+        <SavedQueriesDropdown
+          type="trends"
+          getCurrentConfig={getCurrentConfig}
+          onLoad={handleLoad}
+        />
       </div>
 
       {/* Controls card */}

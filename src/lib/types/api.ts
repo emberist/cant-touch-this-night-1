@@ -2,7 +2,13 @@
  * API request and response contracts for MiniPanel.
  */
 
-import type { Event, PropertyValue, UserProfile } from "./domain";
+import type {
+  Event,
+  PropertyValue,
+  SavedQuery,
+  SavedQueryType,
+  UserProfile,
+} from "./domain";
 
 // ─── Shared ───────────────────────────────────────────────────────────────────
 
@@ -186,4 +192,24 @@ export interface UserProfileDetail extends UserProfile {
 export interface UserProfileParams {
   limit?: number;
   offset?: number;
+}
+
+// ─── Saved Queries ────────────────────────────────────────────────────────────
+
+/** Request body for creating a saved query. */
+export interface SavedQueryCreateRequest {
+  /** Human-readable name for the saved query. */
+  name: string;
+  /** Whether this is a trends or funnel query. */
+  type: SavedQueryType;
+  /** The full set of parameters defining the query. */
+  config: Record<string, unknown>;
+}
+
+/** Response returned when creating or retrieving a saved query. */
+export type SavedQueryResponse = SavedQuery;
+
+/** Response from the saved queries list endpoint. */
+export interface SavedQueryListResponse {
+  queries: SavedQuery[];
 }
