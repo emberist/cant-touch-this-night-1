@@ -1,5 +1,9 @@
 # Loop Lab — Status Timeline
 
+- `2026-04-14T16:14:25.434Z` **EVALUATE** — F12 sprint 1 — Create GET /api/events/names endpoint returning all distinct event names in the system
+- `2026-04-14T16:13:05.708Z` **GENERATE** — F12 sprint 1 — Create GET /api/events/names endpoint returning all distinct event names in the system
+- `2026-04-14T16:12:08.335Z` **TEST-WRITE** — F12 sprint 1 — Create GET /api/events/names endpoint returning all distinct event names in the system
+- `2026-04-14T16:10:55.317Z` **PLAN** — F12 — Create GET /api/events/names endpoint returning all distinct event names in the system
 - `2026-04-14T16:09:28.773Z` **EVALUATE** — F11 sprint 1 — Create GET /api/events endpoint with reverse-chronological ordering, event name filter, and pagination
 - `2026-04-14T16:07:21.908Z` **GENERATE** — F11 sprint 1 — Create GET /api/events endpoint with reverse-chronological ordering, event name filter, and pagination
 - `2026-04-14T16:04:55.573Z` **TEST-WRITE** — F11 sprint 1 — Create GET /api/events endpoint with reverse-chronological ordering, event name filter, and pagination

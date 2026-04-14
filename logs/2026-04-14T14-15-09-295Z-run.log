@@ -3685,3 +3685,225 @@ All HTTP checks verified. Let me write the eval file.
 The only failing criterion is the pre-existing typecheck failure in `tests/integration/f10-seed-route.test.ts` — not introduced by this sprint. Implementation is correct and complete. No integration tests were needed (pure API feature, no e2e infrastructure exists).
 ✓ Session 'EVAL:F11:1' complete  ($0.4467)
 ✓ Feature F11 approved after 1 sprint(s) ✅  ($2.8270)
+✓ Git commit created for F11
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  F12: Create GET /api/events/names endpoint returning all distinct event names in the system
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+  ▶ PLAN — F12: Create GET /api/events/names endpoint returning all distinct event names in the system
+
+→ Session : PLAN:F12  (budget: $20)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+
+  [Glob] features/F*-done
+
+  [Glob] features/F*-done.*
+
+  [Glob] src/**/*.ts
+
+  [Glob] app/**/*.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+Now I have a clear picture of the codebase. The `GET /api/events/names` endpoint already exists at `src/app/api/events/names/route.ts` with tests at `src/app/api/events/names/route.test.ts`. Let me also check the F11 plan to understand what it covered vs what F12 needs.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F11-done.md
+
+  [Glob] vitest.config.*
+
+  [Glob] playwright.config.*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F11-plan.md
+The endpoint already exists — it was built as part of F11. Let me verify the existing implementation is complete, then write the plan accordingly.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+Good. I have everything I need. The endpoint and tests already exist from F11. Now I'll write the plan.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F12-plan.md
+Plan written to `features/F12-plan.md`.
+
+**Key finding:** F12 (`GET /api/events/names`) is already fully implemented. The endpoint was created during F11 (Event Explorer API) as step 2 of that sprint. The existing code at `src/app/api/events/names/route.ts` queries `SELECT DISTINCT event_name FROM events ORDER BY event_name ASC` and returns `{ names: string[] }`. Five unit tests exist covering empty DB, deduplication, alphabetical ordering, response shape, and single-element arrays.
+
+No new code is needed — F12 is a validation-only task. The sprint contract contains 9 binary checks (test suite, lint, typecheck, build, file existence, and 3 HTTP checks) that the evaluator can run against the existing implementation.
+
+No MEMORY.md entry needed — this is fully derivable from the project files and feature history.
+✓ Session 'PLAN:F12' complete  ($0.5238)
+
+  ▶ TEST-WRITE — F12 sprint 1: Create GET /api/events/names endpoint returning all distinct event names in the system
+
+→ Session : TEST:F12:1  (budget: $10)
+
+  [Bash] cat /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Glob] **/*.test.ts
+
+  [Glob] vitest.config.*
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/ 2>/dev/null && echo "---" && ls /Users/ricc
+The test file already exists with 5 tests. Let me check the route implementation and one existing tests file for pattern reference before writing the handoff.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F11-tests-1.md
+The tests for F12 were already written as part of F11 (all 5 tests exist in `src/app/api/events/names/route.test.ts`). Now I'll create the F12 handoff file documenting the coverage.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F12-tests-1.md
+`features/F12-tests-1.md` is written. Here's a summary of findings:
+
+**Test file status:** `src/app/api/events/names/route.test.ts` was already created during F11 and contains 5 complete unit tests — no new tests were needed.
+
+**Coverage map:**
+
+| Sprint criterion | Covered by |
+|---|---|
+| Empty DB → `[]` | test 1 |
+| Deduplication | test 3 |
+| Alphabetical ordering | test 2 |
+| Response shape (`names: string[]`) | test 4 |
+| Single-element array | test 5 |
+| ≥2 test cases exist | satisfied (5 tests) |
+| `GET` export exists | implicitly verified — import would fail if absent |
+
+**Integration gaps** (left to the Evaluator):
+- HTTP-level checks (`GET http://localhost:3000/api/events/names`) require a running server
+- `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm build` are CI/shell-level checks, not unit tests
+✓ Session 'TEST:F12:1' complete  ($0.2529)
+
+  ▶ GENERATE — F12 sprint 1: Create GET /api/events/names endpoint returning all distinct event names in the system
+
+→ Session : GEN:F12:1  (budget: $30)
+Let me start by reading the relevant files to understand the current state.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F12-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F12-tests-1.md
+
+  [Glob] src/app/api/events/names/**
+
+  [Bash] cat package.json | grep -E '"(test|lint|typecheck|build)"'
+Both files exist. Let me read them and run the test suite.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.test.ts
+Both files look good. Now let me run the full test suite, linter, type checker, and build to verify the sprint contract.
+
+  [Bash] pnpm test 2>&1 | tail -30
+
+  [Bash] pnpm lint 2>&1 | tail -10
+
+  [Bash] pnpm typecheck 2>&1 | tail -10
+
+  [Bash] pnpm build 2>&1 | tail -15
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f10-seed-route.test.ts
+
+  [Bash] pnpm lint; echo "EXIT: $?"
+
+  [Bash] pnpm build; echo "EXIT: $?"
+Now let me do the HTTP checks by starting the dev server temporarily.
+
+  [Bash] pnpm dev &
+DEV_PID=$!
+echo "DEV_PID=$DEV_PID"
+sleep 5
+curl -s http://localhost:3000/api/events/names
+echo ""
+echo "---"
+
+All HTTP checks pass. The response returns `{"names":[...]}` with a `names` key containing an array of strings sorted alphabetically. Now let me write the handoff file.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F12-draft-1.md
+F12 Sprint 1 complete. Summary:
+
+**F12 is a validation-only sprint** — the `GET /api/events/names` endpoint was fully implemented during F11. No code was written.
+
+**Sprint contract results:**
+
+| Criterion | Result |
+|---|---|
+| Test suite (185 tests, 13 files) | ✅ 0 failures |
+| Lint | ✅ exit 0 (7 pre-existing warnings) |
+| Type check | ❌ 9 pre-existing errors in `f10-seed-route.test.ts` (unrelated to F12) |
+| Build | ✅ exit 0 |
+| `route.ts` exists with `GET` export | ✅ |
+| `route.test.ts` exists with ≥ 2 tests | ✅ (5 tests) |
+| HTTP: returns `{"names":[...]}` sorted alphabetically | ✅ |
+
+**Known gap:** `pnpm typecheck` fails with pre-existing errors in `tests/integration/f10-seed-route.test.ts` that were introduced before F12. The Next.js `pnpm build` type check passes cleanly.
+✓ Session 'GEN:F12:1' complete  ($0.3420)
+
+  ▶ EVALUATE — F12 sprint 1: Create GET /api/events/names endpoint returning all distinct event names in the system
+
+→ Session : EVAL:F12:1  (budget: $10)
+
+  [Bash] cat features/F12-plan.md
+
+  [Bash] ls src/app/api/events/names/ 2>/dev/null && cat src/app/api/events/names/route.ts 2>/dev/null && cat src/app/api/events/
+
+  [Bash] pnpm test 2>&1 | tail -30
+
+  [Bash] pnpm lint 2>&1; echo "EXIT: $?"
+
+  [Bash] pnpm typecheck 2>&1; echo "EXIT: $?"
+
+  [Bash] pnpm build 2>&1 | tail -20; echo "EXIT: $?"
+Now let me run the HTTP checks by starting the dev server:
+
+  [Bash] pnpm dev --port 3099 > /tmp/f12-dev.log 2>&1 & DEV_PID=$!
+echo "DEV_PID=$DEV_PID"
+# Wait for server ready
+for i in $(seq
+
+  [Bash] # HTTP check 1: returns JSON with a 'names' key containing an array
+RESPONSE=$(curl -s http://localhost:3099/api/events/
+
+  [Bash] # Check file existence and GET export
+ls -la src/app/api/events/names/route.ts
+grep -n "export.*GET\|export async functi
+
+  [Bash] # Kill the dev server
+kill $DEV_PID 2>/dev/null; kill $(lsof -ti:3099) 2>/dev/null; echo "Server stopped"
+
+  [Bash] cat package.json | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps({**d.get('devDependencies',{}),
+
+  [Bash] find . -name "*.spec.ts" -o -name "*.e2e.ts" 2>/dev/null | grep -v node_modules | head -10
+ls tests/ 2>/dev/null
+Now I have all the data I need. Let me write the eval file.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F12-eval-1.md
+**F12 Eval complete — APPROVED (9/10)**
+
+Here's the summary:
+
+| Criterion | Result |
+|-----------|--------|
+| `pnpm test` — 0 failures | ✅ 185 passed |
+| `pnpm lint` — exit 0 | ✅ (7 pre-existing warnings, no errors) |
+| `pnpm typecheck` — exit 0 | ❌ 9 pre-existing errors in `f10-seed-route.test.ts`, unrelated to F12 |
+| `pnpm build` — exit 0 | ✅ |
+| `route.ts` exists + exports `GET` | ✅ |
+| `route.test.ts` exists with ≥ 2 tests | ✅ (5 tests) |
+| HTTP: `names` key is an array | ✅ returns 6 event names |
+| HTTP: all elements are strings | ✅ |
+| HTTP: sorted alphabetically | ✅ |
+
+**Score: 9/10 — APPROVED.** The one-point deduction is for the unresolved typecheck regression in `tests/integration/f10-seed-route.test.ts` (9 `Expected 0 arguments, but got 1` errors inherited from F10). This is not a F12 failure — the build passes TypeScript validation and every F12-specific criterion is green.
+✓ Session 'EVAL:F12:1' complete  ($0.3615)
+✓ Feature F12 approved after 1 sprint(s) ✅  ($1.4801)
