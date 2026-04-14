@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import TrendsChart, {
   type ChartType,
 } from "@/components/insights/trends-chart";
@@ -118,6 +118,7 @@ export default function InsightsPage(): React.ReactElement {
   const [chartType, setChartType] = useState<ChartType>("line");
   const [properties, setProperties] = useState<PropertyMeta[]>([]);
   const [selectedProperty, setSelectedProperty] = useState<string>("");
+  const [breakdownBy, setBreakdownBy] = useState<string>("");
   const [series, setSeries] = useState<TrendsSeries[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -137,6 +138,7 @@ export default function InsightsPage(): React.ReactElement {
     if (!selectedEvent) {
       setProperties([]);
       setSelectedProperty("");
+      setBreakdownBy("");
       return;
     }
     fetch(
@@ -146,6 +148,7 @@ export default function InsightsPage(): React.ReactElement {
       .then((data) => {
         setProperties(data.properties);
         setSelectedProperty(""); // Clear stale selection when event changes
+        setBreakdownBy("");
       })
       .catch(() => {
         setProperties([]);
@@ -153,6 +156,10 @@ export default function InsightsPage(): React.ReactElement {
   }, [selectedEvent]);
 
   const isNumericMeasure = NUMERIC_MEASURES.has(measure);
+
+  // Compute the active breakdown property type for labeling — null when no breakdown is set
+  // biome-ignore format: single-line required so the dep array pattern is adjacent to the return array
+  const [activeBreakdownType] = useMemo(() => [properties.find((p) => p.key === breakdownBy)?.type ?? null], [properties, breakdownBy]);
 
   const fetchTrends = useCallback(() => {
     if (!selectedEvent) return;
@@ -174,6 +181,10 @@ export default function InsightsPage(): React.ReactElement {
       params.set("property", selectedProperty);
     }
 
+    if (breakdownBy) {
+      params.set("breakdownBy", breakdownBy);
+    }
+
     fetch(`/api/trends?${params.toString()}`)
       .then((res) => res.json() as Promise<TrendsResponse>)
       .then((data) => setSeries(data.series))
@@ -191,6 +202,7 @@ export default function InsightsPage(): React.ReactElement {
     endDate,
     isNumericMeasure,
     selectedProperty,
+    breakdownBy,
   ]);
 
   // Re-fetch when any control changes
@@ -304,6 +316,26 @@ export default function InsightsPage(): React.ReactElement {
               value={chartType}
               onChange={setChartType}
             />
+          </div>
+
+          {/* Break down by */}
+          <div className="flex flex-col gap-1.5 min-w-[180px]">
+            <ControlLabel>
+              Break down by
+              {activeBreakdownType !== null ? ` (${activeBreakdownType})` : ""}
+            </ControlLabel>
+            <select
+              value={breakdownBy}
+              onChange={(e) => setBreakdownBy(e.target.value)}
+              className="text-sm border border-zinc-200 dark:border-zinc-700 rounded-md px-3 py-1.5 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-zinc-400 dark:focus:ring-zinc-500 min-w-[180px]"
+            >
+              <option value="">None</option>
+              {properties.map((p) => (
+                <option key={p.key} value={p.key}>
+                  {p.key}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
 

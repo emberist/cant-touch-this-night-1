@@ -1,5 +1,9 @@
 # Loop Lab — Status Timeline
 
+- `2026-04-14T18:12:19.047Z` **EVALUATE** — F20 sprint 1 — Add break-down-by dropdown to Insights page and render multi-series chart with legend and colored lines
+- `2026-04-14T17:59:52.374Z` **GENERATE** — F20 sprint 1 — Add break-down-by dropdown to Insights page and render multi-series chart with legend and colored lines
+- `2026-04-14T17:57:17.001Z` **TEST-WRITE** — F20 sprint 1 — Add break-down-by dropdown to Insights page and render multi-series chart with legend and colored lines
+- `2026-04-14T17:54:41.351Z` **PLAN** — F20 — Add break-down-by dropdown to Insights page and render multi-series chart with legend and colored lines
 - `2026-04-14T17:49:37.618Z` **EVALUATE** — F19 sprint 1 — Extend trends API to support property breakdown returning top-N series plus an Other series
 - `2026-04-14T17:44:49.028Z` **GENERATE** — F19 sprint 1 — Extend trends API to support property breakdown returning top-N series plus an Other series
 - `2026-04-14T17:42:04.718Z` **TEST-WRITE** — F19 sprint 1 — Extend trends API to support property breakdown returning top-N series plus an Other series
