@@ -58,6 +58,19 @@ export function getDb(dbPath: string = DEFAULT_DB_PATH): Database.Database {
 }
 
 /**
+ * Deletes all rows from the `events` and `identity_mappings` tables in a
+ * single transaction. Used by the seed generator to reset state before
+ * re-populating the database.
+ */
+export function clearAllData(db: Database.Database = getDb()): void {
+  const doDelete = db.transaction(() => {
+    db.prepare("DELETE FROM events").run();
+    db.prepare("DELETE FROM identity_mappings").run();
+  });
+  doDelete();
+}
+
+/**
  * Closes the database connection for the given path and removes it from
  * the singleton registry so that a subsequent `getDb()` call opens a fresh
  * connection. Primarily useful for test teardown and graceful shutdown.
