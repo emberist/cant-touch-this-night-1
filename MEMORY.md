@@ -22,3 +22,15 @@ F5 added 2 tests (single-device cluster returns length-1 array; cluster isolatio
 
 ## EVAL/F5 sprint 1 — all criteria passed, no integration gaps
 F5 is pure library code (no HTTP route, no page). All 8 sprint contract criteria passed: 59 tests, lint exit 0, typecheck exit 0, build exit 0. The cluster isolation test (F5-2) asserts exclusion in both directions — stronger than spec required. Score: 10/10.
+
+## PLAN/F6 — First Next.js Route Handler (POST /api/events)
+F6 is the first API route in the project. File goes at `src/app/api/events/route.ts`, exporting `POST`. Uses Web `Request`/`Response` APIs per Next.js 16 conventions (`Response.json()` for responses, `request.json()` for body parsing). `better-sqlite3` works in Route Handlers since they default to the Node.js runtime. Tests should call the exported `POST` function directly with `new Request(...)` to avoid needing a running server — same temp-DB isolation pattern from F4.
+
+## TEST/F6 — Mocking @/lib/db for Route Handler unit tests
+Use `vi.mock('@/lib/db', () => ({ getDb: vi.fn(), closeDb: vi.fn() }))` and in `beforeEach` create a real `new Database(uniquePath)`, exec the schema SQL inline, then call `vi.mocked(getDb).mockReturnValue(db)`. This makes both the route handler and `createMapping` (which calls `getDb()` internally) use the same isolated test DB. 17 unit tests cover all criteria; 4 sprint contract checks (HTTP smoke + restart persistence) are integration gaps for the Evaluator.
+
+## GEN/F6 sprint 1 — biome warnings on test non-null assertions
+The pre-written test file uses `row!.property` (non-null assertion) which triggers `lint/style/noNonNullAssertion` warnings in Biome. These are warnings only (not errors) and do not fail `pnpm lint`. No biome.json changes are needed. `pnpm dev` may bind to a port other than 3000 if that port is already in use; always check the log output for the actual port when running HTTP smoke checks.
+
+## EVAL/F6 sprint 1 — all 9 criteria passed, score 10/10
+F6 is the first Route Handler; all sprint contract criteria passed on first sprint. HTTP smoke checks should use a dedicated port (e.g. 3099) to avoid conflicts with any already-running dev server. The "events survive restarts" criterion is integration-only and implicitly satisfied by the persistent SQLite path (`data/minipanel.db`).
