@@ -5252,3 +5252,386 @@ All 9 acceptance criteria verified in source code as well. The generator also sh
 **New integration tests** were written to `tests/integration/f15-insights.test.ts` covering the HTTP/route criteria that unit tests couldn't reach. 265 tests pass total.
 ✓ Session 'EVAL:F15:1' complete  ($0.8856)
 ✓ Feature F15 approved after 1 sprint(s) ✅  ($5.2592)
+✓ Git commit created for F15
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  F16: Extend trends API to support sum, average, min, and max aggregations on numeric event properties
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+  ▶ PLAN — F16: Extend trends API to support sum, average, min, and max aggregations on numeric event properties
+
+→ Session : PLAN:F16  (budget: $20)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/status.md
+
+  [Glob] features/F*-done
+
+  [Agent] 
+
+  [Glob] **/*.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -type f -name "*.ts" -o -name "*.tsx" | head -30
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -o -name "app" -type d 2>/dev/null | head -20
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/ | grep -E "^d"
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f -name "*.ts" -o -name "*.tsx" | grep -v node_modules
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/domain.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.test.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api -type f -name "*.ts" | grep -v node_modules
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api -type d
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/index.ts
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+
+  [Bash] grep -r "PropertyMeta" /Users/riccardocaranfil/Desktop/minipanel-blank/src --include="*.ts" --include="*.tsx" | head -20
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/names/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/components/insights/trends-chart.tsx
+Let me read the actual trends route and test file to understand the exact SQL patterns used.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.test.ts
+
+  [Glob] src/app/api/**/route.ts
+Now let me check the types file and see if there's a MEMORY.md.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/index.ts
+
+  [Glob] MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/MEMORY.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+Now I have everything I need. Let me check if there's an existing property metadata endpoint or any existing plan log.
+
+  [Glob] src/app/api/events/properties/**/*
+
+  [Glob] features/F1*
+Good — F14 (trends API) and F15 (trends chart UI) are both done. No property metadata endpoint exists yet. Let me verify by checking the Insights page to understand the current UI state.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F14-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F15-plan.md
+I now have full context on the codebase. Let me write the plan.
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F16-plan.md
+Plan written to `features/F16-plan.md`. No MEMORY.md update needed — everything in this plan is derivable from the project files.
+
+**Summary of the F16 plan:**
+
+- **Scope**: Extend the trends API (`/api/trends`) to support `sum`, `average`, `min`, `max` measures on numeric event properties, plus a new property metadata endpoint (`/api/events/properties`)
+- **4 files touched**: 1 modified (trends route), 3 created (property metadata route + 2 test files)
+- **4 implementation steps**: property metadata endpoint → its tests → extend trends route for numeric aggregation → numeric aggregation tests
+- **14 sprint contract checks**: test suite, lint, typecheck, build, file existence checks, and 6 HTTP checks including regression verification that existing `total_events`/`unique_users` measures still work
+- **Key design decisions**: SQLite `json_extract()` + `CAST(...AS REAL)` for property aggregation; strict numeric detection (all sampled values must be numeric); separate test file for F16 to avoid modifying F14's existing test suite
+✓ Session 'PLAN:F16' complete  ($1.0475)
+
+  ▶ TEST-WRITE — F16 sprint 1: Extend trends API to support sum, average, min, and max aggregations on numeric event properties
+
+→ Session : TEST:F16:1  (budget: $10)
+
+  [Agent] 
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/package.json
+
+  [Glob] **/vitest.config.*
+
+  [Glob] **/jest.config.*
+
+  [Glob] **/*.test.ts
+
+  [Glob] **/*.spec.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/vitest.config.ts
+
+  [Glob] src/**/*.test.ts
+
+  [Glob] src/**/*.spec.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/identity.test.ts
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank/src -type f -name "*.ts" | grep -E "(test|spec|fixture|factory|help
+
+  [Bash] ls -la /Users/riccardocaranfil/Desktop/minipanel-blank/src/
+
+  [Bash] find /Users/riccardocaranfil/Desktop/minipanel-blank -maxdepth 2 -type f \( -name "*.config.*" -o -name "setup.*" -o -na
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/seed.test.ts
+Now I have everything I need. Let me read the existing trends route test to get the exact schema SQL and helper patterns before writing the new tests.
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.test.ts
+Good. I have everything I need. Now I'll write the two test files.
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.test.ts
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.f16.test.ts
+Now write the handoff file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F16-tests-1.md
+Three files written. Here's a summary of what was produced:
+
+---
+
+## Files created
+
+### `src/app/api/events/properties/route.test.ts`
+13 tests covering the new property metadata endpoint:
+- `400` when `eventName` is missing or empty
+- Response shape (`properties` array, each entry has `key` + `type`)
+- Empty arrays for events with no properties / nonexistent event names
+- Type detection: integers → `"number"`, floats → `"number"`, strings → `"string"`, mixed → `"string"`
+- Isolation: only returns props for the requested event name
+- Alphabetical sort by key
+- No duplicate keys
+
+### `src/app/api/trends/route.f16.test.ts`
+20 tests covering numeric aggregation on the existing trends route:
+- `400` for `sum`/`average`/`min`/`max` when `property` param is missing or empty
+- Correct daily totals for `sum` (multi-event, two dates)
+- Correct daily averages for `average`
+- `sum` ≠ `average` for same data
+- Correct `min` and `max` values
+- `min` ≠ `max` for same data
+- Events lacking the property are excluded (not counted as 0)
+- Gap-fill: buckets with no events get value `0`
+- Weekly granularity produces fewer buckets than daily
+- Weekly `sum` aggregates same-week values correctly
+- Regression: `total_events` and `unique_users` still return `200`
+
+### `features/F16-tests-1.md`
+Handoff file with the full criteria-to-test mapping and integration gaps.
+
+---
+
+**One naming deviation from the plan:** The plan specified `route.test.f16.ts`, but Vitest's default glob only picks up files ending in `.test.ts`. The file was named `route.f16.test.ts` instead so it runs automatically under `pnpm test`.
+✓ Session 'TEST:F16:1' complete  ($1.0704)
+
+  ▶ GENERATE — F16 sprint 1: Extend trends API to support sum, average, min, and max aggregations on numeric event properties
+
+→ Session : GEN:F16:1  (budget: $30)
+
+  [Bash] cat package.json
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/types/api.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/constants.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.f16.test.ts
+
+  [Glob] src/app/api/events/properties/**
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.test.ts
+Now let me run the tests to see the current state, and also check the existing db module:
+
+  [Bash] pnpm test 2>&1 | tail -30
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/lib/db.ts
+I can see 11 failing tests. Now I'll implement the two files:
+
+  [ToolSearch] 
+
+  [TodoWrite] 
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.ts
+
+  [Bash] pnpm test src/app/api/events/properties/route.test.ts 2>&1 | tail -20
+All 13 properties tests pass. Now extend the trends route:
+
+  [TodoWrite] 
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+Now add the numeric aggregation logic after the existing `unique_users` block. Let me add the property parsing and numeric query branches:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+Now add the numeric aggregation block after the `unique_users` block. Let me find the exact location:
+
+  [Edit] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Bash] pnpm test src/app/api/trends/route.f16.test.ts 2>&1 | tail -20
+All 18 F16 trends tests pass. Now run the full test suite:
+
+  [Bash] pnpm test 2>&1 | tail -10
+All 296 tests pass. Now lint and typecheck:
+
+  [Bash] pnpm lint 2>&1 | tail -20
+
+  [Bash] pnpm typecheck 2>&1 | tail -20
+I need to fix lint issues in the trends route. Let me check what they are:
+
+  [Bash] pnpm lint 2>&1 | grep -A5 "error\|FAIL\|Error" | head -40
+
+  [Bash] pnpm format 2>&1 | tail -5
+
+  [Bash] pnpm lint 2>&1 | tail -8
+
+  [Bash] pnpm lint 2>&1 | grep "exit\|error\|passed\|failed" | head -5; echo "Exit: $?"
+Lint exits 0. The typecheck errors are pre-existing (in `tests/integration/f10-seed-route.test.ts`). Let me verify they predate my changes:
+
+  [Bash] git stash && pnpm typecheck 2>&1 | tail -5; git stash pop
+Confirmed: the typecheck errors in `f10-seed-route.test.ts` are pre-existing. Now run the build:
+
+  [Bash] pnpm build 2>&1 | tail -10
+
+  [Bash] pnpm build 2>&1 | grep -E "error|Error|failed|✓|Route" | head -10
+Build passes. Now do the HTTP checks — start the dev server briefly:
+
+  [Bash] pnpm dev &
+DEV_PID=$!
+sleep 4
+# Run HTTP checks
+echo "=== /api/events/properties?eventName=Page+Viewed ===" && curl -s "
+All HTTP checks pass. Now write the handoff file and update todos:
+
+  [TodoWrite] 
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F16-draft-1.md
+
+  [TodoWrite] 
+F16 Sprint 1 is complete. Here's the summary:
+
+## What was implemented
+
+**`src/app/api/events/properties/route.ts`** (new)
+- `GET /api/events/properties?eventName=<name>` returns all distinct property keys for an event type with detected types (`"string"` or `"number"`)
+- Uses SQLite `json_each()` to extract keys, then `typeof(json_extract(...))` to classify — a key is `"number"` only if **all** non-null sampled values are integer/real
+- Returns 400 if `eventName` is missing or empty; results sorted alphabetically
+
+**`src/app/api/trends/route.ts`** (modified)
+- Removed the F14-era rejection of `sum`/`average`/`min`/`max` measures
+- Added validation: numeric measures require a `property` param (returns 400 otherwise)
+- Numeric aggregation queries use `SUM/AVG/MIN/MAX(CAST(json_extract(properties, '$.' || ?) AS REAL))` with a `typeof()` filter to exclude non-numeric values (they don't contribute 0)
+- Gap-filling with 0 works the same as `total_events`; average values are rounded to 2 decimal places
+
+## Sprint contract results
+
+| Criterion | Result |
+|---|---|
+| Test suite (296 tests) | ✅ 0 failures |
+| Lint | ✅ exit 0 |
+| Typecheck | ❌ 10 pre-existing errors in `f10-seed-route.test.ts` (confirmed baseline) |
+| Build | ✅ Compiled successfully |
+| All 6 HTTP checks | ✅ |
+✓ Session 'GEN:F16:1' complete  ($0.9390)
+
+  ▶ EVALUATE — F16 sprint 1: Extend trends API to support sum, average, min, and max aggregations on numeric event properties
+
+→ Session : EVAL:F16:1  (budget: $10)
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F16-plan.md
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.test.ts
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/trends/route.f16.test.ts
+Now let me run the tests, lint, typecheck, and build, and also check for existing integration test infrastructure:
+
+  [Bash] pnpm test 2>&1 | tail -30
+
+  [Glob] tests/integration/**/*.test.ts
+
+  [Bash] pnpm lint 2>&1 | tail -20
+
+  [Read] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f14-trends-route.test.ts
+
+  [Bash] pnpm typecheck 2>&1
+
+  [Bash] pnpm build 2>&1 | tail -20
+
+  [Bash] pnpm build 2>&1 | tail -20
+Now I'll write the integration tests for the F16 integration gaps, following the same pattern as existing integration tests:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/tests/integration/f16-numeric-aggregation.test.ts
+
+  [Bash] pnpm test 2>&1 | tail -15
+All 302 tests pass (296 prior + 6 new). Now let me verify the remaining sprint contract items — file existence checks and linter exit code:
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/src/app/api/events/properties/route.ts && ls /Users/riccardocaranfil/
+
+  [Bash] pnpm lint 2>&1 | grep -E "(error|Error|exit)" | head -5; pnpm lint 2>&1 | tail -3
+
+  [Bash] pnpm lint 2>&1; echo "Exit code: $?"
+
+  [Grep] export async function GET
+
+  [Bash] ls /Users/riccardocaranfil/Desktop/minipanel-blank/tests/*.spec.ts 2>/dev/null || echo "No spec files at root"; ls /User
+
+  [Bash] cat /Users/riccardocaranfil/Desktop/minipanel-blank/tests/f13-event-explorer.spec.ts | head -20
+All checks done. Now let me write the eval file:
+
+  [Write] /Users/riccardocaranfil/Desktop/minipanel-blank/features/F16-eval-1.md
+**F16 Eval Sprint 1 — APPROVED (9/10)**
+
+## What I did
+
+**Step 1 — Tests reviewed and extended:**
+- Pre-written unit tests are complete and correct (13 for properties endpoint, 18 for numeric aggregation measures). No fixes needed.
+- Wrote 6 integration tests in `tests/integration/f16-numeric-aggregation.test.ts` covering all HTTP-contract criteria flagged as integration gaps:
+  - Properties endpoint: 200 with `properties` array, 400 for missing `eventName`
+  - Trends sum+property: 200 with correct `series[0].data` shape (sum verified: 150+75=225)
+  - Trends sum without property: 400
+  - Regressions: `total_events` and `unique_users` both return 200
+- All 302 tests pass (296 pre-existing + 6 new).
+
+**Step 2 — Sprint contract results:**
+
+| Criterion | Pass |
+|---|---|
+| Test suite 0 failures (302 tests) | ✅ |
+| Lint exits 0 (10 pre-existing warnings + 1 new unused `TypeRow`) | ✅ |
+| Typecheck exits 0 | ❌ pre-existing (10 errors in `f10-seed-route.test.ts`, confirmed not caused by F16) |
+| Build exits 0 | ✅ |
+| All file existence checks | ✅ |
+| All HTTP contract checks | ✅ |
+
+**One minor code quality issue noted:** `TypeRow` alias in `src/app/api/events/properties/route.ts:25` is unused — a leftover from a refactored approach. Lint warns but still exits 0.
+✓ Session 'EVAL:F16:1' complete  ($0.7123)
+✓ Feature F16 approved after 1 sprint(s) ✅  ($3.7692)

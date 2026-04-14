@@ -1,5 +1,9 @@
 # Loop Lab — Status Timeline
 
+- `2026-04-14T17:19:34.022Z` **EVALUATE** — F16 sprint 1 — Extend trends API to support sum, average, min, and max aggregations on numeric event properties
+- `2026-04-14T17:16:42.542Z` **GENERATE** — F16 sprint 1 — Extend trends API to support sum, average, min, and max aggregations on numeric event properties
+- `2026-04-14T17:10:56.801Z` **TEST-WRITE** — F16 sprint 1 — Extend trends API to support sum, average, min, and max aggregations on numeric event properties
+- `2026-04-14T17:08:29.881Z` **PLAN** — F16 — Extend trends API to support sum, average, min, and max aggregations on numeric event properties
 - `2026-04-14T17:01:56.788Z` **EVALUATE** — F15 sprint 1 — Build Insights page with event selector, measure toggle, date range picker, granularity toggle, and line chart
 - `2026-04-14T16:53:31.808Z` **GENERATE** — F15 sprint 1 — Build Insights page with event selector, measure toggle, date range picker, granularity toggle, and line chart
 - `2026-04-14T16:47:34.542Z` **TEST-WRITE** — F15 sprint 1 — Build Insights page with event selector, measure toggle, date range picker, granularity toggle, and line chart

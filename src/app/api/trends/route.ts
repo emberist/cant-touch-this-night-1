@@ -106,15 +106,21 @@ export async function GET(request: Request): Promise<Response> {
   const rawMeasure = url.searchParams.get("measure") ?? "total_events";
   const measure = rawMeasure as TrendsMeasure;
 
-  // F14 scope: only total_events and unique_users are implemented.
-  if (measure !== "total_events" && measure !== "unique_users") {
-    return Response.json(
-      {
-        error: `Measure '${measure}' is not yet implemented in this version`,
-      } satisfies ApiErrorResponse,
-      { status: 400 },
-    );
+  // For numeric aggregation measures, a property parameter is required.
+  const numericMeasures: TrendsMeasure[] = ["sum", "average", "min", "max"];
+  if (numericMeasures.includes(measure)) {
+    const property = url.searchParams.get("property");
+    if (property === null || property.trim() === "") {
+      return Response.json(
+        {
+          error: `Measure '${measure}' requires a 'property' query parameter`,
+        } satisfies ApiErrorResponse,
+        { status: 400 },
+      );
+    }
   }
+
+  const property = url.searchParams.get("property") ?? null;
 
   const rawGranularity = url.searchParams.get("granularity") ?? "daily";
   const granularity = rawGranularity as TrendsGranularity;
@@ -164,7 +170,7 @@ export async function GET(request: Request): Promise<Response> {
         resultMap.set(row.bucket, row.value);
       }
     }
-  } else {
+  } else if (measure === "unique_users") {
     // unique_users — resolved identity = COALESCE(e.user_id, im.user_id, e.device_id).
     // Resolution order matches resolveUserId: explicit user_id first, then mapped, then device.
     if (granularity === "daily") {
@@ -198,6 +204,64 @@ export async function GET(request: Request): Promise<Response> {
         .all(eventName, startDate, endDate);
       for (const row of rows) {
         resultMap.set(row.bucket, row.value);
+      }
+    }
+  } else {
+    // Numeric aggregation: sum / average / min / max
+    // property is guaranteed non-null here (validated above).
+    const prop = property as string;
+
+    const sqlAgg =
+      measure === "sum"
+        ? "SUM(CAST(json_extract(properties, '$.' || ?) AS REAL))"
+        : measure === "average"
+          ? "AVG(CAST(json_extract(properties, '$.' || ?) AS REAL))"
+          : measure === "min"
+            ? "MIN(CAST(json_extract(properties, '$.' || ?) AS REAL))"
+            : "MAX(CAST(json_extract(properties, '$.' || ?) AS REAL))";
+
+    // Only include rows where the property exists and is numeric.
+    const numericFilter = `json_extract(properties, '$.' || ?) IS NOT NULL
+             AND typeof(json_extract(properties, '$.' || ?)) IN ('integer', 'real')`;
+
+    if (granularity === "daily") {
+      const rows = db
+        .prepare<unknown[], BucketRow>(
+          `SELECT date(timestamp) AS bucket,
+                  ${sqlAgg} AS value
+           FROM events
+           WHERE event_name = ?
+             AND date(timestamp) >= ?
+             AND date(timestamp) <= ?
+             AND ${numericFilter}
+           GROUP BY bucket`,
+        )
+        .all(prop, eventName, startDate, endDate, prop, prop);
+      for (const row of rows) {
+        // Round average to 2 decimal places for cleaner output
+        resultMap.set(
+          row.bucket,
+          measure === "average" ? Math.round(row.value * 100) / 100 : row.value,
+        );
+      }
+    } else {
+      const rows = db
+        .prepare<unknown[], BucketRow>(
+          `SELECT date(timestamp, '-' || ((strftime('%w', timestamp) + 6) % 7) || ' days') AS bucket,
+                  ${sqlAgg} AS value
+           FROM events
+           WHERE event_name = ?
+             AND date(timestamp) >= ?
+             AND date(timestamp) <= ?
+             AND ${numericFilter}
+           GROUP BY bucket`,
+        )
+        .all(prop, eventName, startDate, endDate, prop, prop);
+      for (const row of rows) {
+        resultMap.set(
+          row.bucket,
+          measure === "average" ? Math.round(row.value * 100) / 100 : row.value,
+        );
       }
     }
   }
