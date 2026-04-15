@@ -12615,3 +12615,39 @@ Removed the stale `@ts-expect-error` directive from `tests/unit/f31-constants.te
 The one point deduction is for the type check failing at exit code level, though all type failures are pre-existing and F31 itself is type-clean.
 ✓ Session 'EVAL:F31:1' complete  ($2.4610)
 ✓ Feature F31 approved after 1 sprint(s) ✅  ($5.8746)
+✓ Git commit created for F31
+
+  Cost summary
+  F1   $  4.1295  Define TypeScript data contracts for Event, 
+  F2   $  1.6930  Define shared constants for pagination limit
+  F3   $  3.6925  Set up embedded SQLite storage with events a
+  F4   $  1.8768  Implement identity resolution engine: create
+  F5   $  1.6570  Implement identity cluster lookup returning 
+  F6   $  2.6930  Create POST /api/events endpoint for event i
+  F7   $  2.1965  Write automated tests verifying retroactive 
+  F8   $  2.7614  Build persistent sidebar navigation with lin
+  F9   $  2.2518  Create placeholder pages for all four sectio
+  F10  $  3.0658  Build sample data generator producing 10k+ e
+  F11  $  2.8270  Create GET /api/events endpoint with reverse
+  F12  $  1.4801  Create GET /api/events/names endpoint return
+  F13  $  3.7445  Build Event Explorer UI with event table, ev
+  F14  $  3.5186  Create GET /api/trends endpoint computing to
+  F15  $  5.2592  Build Insights page with event selector, mea
+  F16  $  3.7692  Extend trends API to support sum, average, m
+  F17  $  1.8288  Create GET /api/events/properties endpoint r
+  F18  $  3.5553  Add numeric aggregation measure selector and
+  F19  $  3.3744  Extend trends API to support property breakd
+  F20  $  4.6645  Add break-down-by dropdown to Insights page 
+  F21  $  2.5512  Add chart type switcher to Insights page sup
+  F22  $  2.9661  Create POST /api/funnels endpoint computing 
+  F23  $  3.8459  Build Funnels page with step builder, date r
+  F24  $  3.6420  Create GET /api/users search endpoint matchi
+  F25  $  2.6669  Create GET /api/users/:id endpoint returning
+  F26  $  4.5132  Build Users page with search input, results 
+  F27  $  5.0911  Add empty states, loading indicators, and us
+  F28  $  4.2861  Apply consistent color palette, typography h
+  F29  $ 12.2618  Implement saved queries storage and save/loa
+  F30  $  5.1054  Build searchable autocomplete dropdown compo
+  F31  $  5.8746  Extend Insights event selector to support mu
+  ──────────────────────────────────────────────────
+  TOTAL $112.8432

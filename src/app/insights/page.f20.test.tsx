@@ -81,11 +81,10 @@ describe("F20 — breakdown select rendered in initial state", () => {
   it("initial render includes a select element for breakdown", () => {
     // The breakdown dropdown must be unconditionally rendered (unlike the
     // property selector which is hidden until a numeric measure is selected).
-    // We verify by counting select elements: after F20 there must be ≥ 2
-    // (event selector + breakdown selector). Before F20 there is only 1.
+    // The breakdown AutocompleteDropdown uses placeholder="None", so we verify
+    // that placeholder is present in the initial HTML.
     const html = renderPage();
-    const selectMatches = html.match(/<select/g) ?? [];
-    expect(selectMatches.length).toBeGreaterThanOrEqual(2);
+    expect(html).toContain('placeholder="None"');
   });
 });
 
